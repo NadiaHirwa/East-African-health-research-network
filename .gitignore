@@ -1,0 +1,23 @@
+# Raw and processed data (do not commit to GitHub)
+data/bronze/
+data/silver/
+data/gold/
+src/data/
+*.json.gz
+*.parquet
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets / environment
+.env
+
+# OS files
+.DS_Store
