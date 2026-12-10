@@ -9,7 +9,9 @@ This repository maps health research across five East African countries (**Rwand
 ## Repository structure
 
 - `src/collect.py` — Stage 1 collector. Queries the Europe PMC REST API by country affiliation and publication year (2015–2025), pages through results with `cursorMark`, removes email addresses from affiliation strings before saving, and stores compressed raw responses in the bronze layer.
-- `data/README.md` — Details on data sources, licensing, folder layout, and how to reproduce the downloads. (Raw data files are kept out of Git.)
+- `data/logs/query_log.csv` — Audit log recording hit counts, saved records, page counts, and completion status for all 55 country-year queries.
+- `data/README.md` — Details on data sources, licensing, folder layout, Stage 1 collection summary, and how to reproduce the downloads. (Raw data files are kept out of Git.)
+- `requirements.txt` — Pinned Python dependencies.
 - `notebooks/` — Exploratory and analysis notebooks (to be added in later stages).
 - `CONTRIBUTIONS.md` — Breakdown of who worked on each stage.
 
@@ -20,10 +22,8 @@ This repository maps health research across five East African countries (**Rwand
 Python 3.10+ is recommended. Install dependencies:
 
 ```bash
-pip install requests
+pip install -r requirements.txt
 ```
-
-*(A full `requirements.txt` with pinned versions will be kept up to date as Spark and scraping stages are added.)*
 
 Set your contact email in the environment so the collector identifies the group in its `User-Agent` header:
 
@@ -53,7 +53,7 @@ python src/collect.py
 
 ## Project status
 
-- [x] **Stage 1 — Collect:** Europe PMC cursor-based collector implemented and running.
+- [x] **Stage 1 — Collect:** Complete. 55/55 Europe PMC queries collected and verified (175 bronze `.json.gz` files, 123 MB compressed, 69,490 country-year hits / 62,634 unique papers).
 - [ ] **Stage 2 — Scrape:** Wikipedia lists and institution infoboxes for the five countries.
 - [ ] **Stage 3 — Process with Spark:** Deduplication, affiliation matching, co-authorship graph (PageRank), collaboration shares, and TF-IDF.
 - [ ] **Stage 4 — Research questions:** Growth, institutional centrality, and research topics.

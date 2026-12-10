@@ -52,7 +52,23 @@ Each `.json.gz` file stores a JSON object with `collected_at` (UTC ISO timestamp
 
 ### Collection summary
 
-*To be filled in once the full 55-query run completes.*
+Completed on **2026-12-10** (20:09–21:06 UTC, ~57 minutes total). All 55 country-year queries finished cleanly and were verified directly against the saved `.json.gz` files (**175 files**, **123 MB** compressed on disk):
+
+| Country | Queries | Pages / Files | API `hitCount` | Records saved | Unique papers | With abstract | With affiliation |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Rwanda | 11 | 18 | 5,579 | 5,581 | 5,579 | 90.7% | 99.6% |
+| Kenya | 11 | 62 | 27,251 | 27,258 | 27,251 | 92.7% | 99.9% |
+| Uganda | 11 | 46 | 20,612 | 20,615 | 20,612 | 93.4% | 99.9% |
+| Tanzania | 11 | 38 | 15,478 | 15,482 | 15,478 | 95.1% | 99.8% |
+| Burundi | 11 | 11 | 570 | 570 | 570 | 91.8% | 99.3% |
+| **Total** | **55** | **175** | **69,490** | **69,506** | **62,634\*** | — | — |
+
+*\*62,634 is the deduplicated count across all five countries combined (the difference from 69,490 comes from papers co-authored across two or more East African countries).*
+
+Two-way verification checks passed:
+- Every country's unique paper count matches Europe PMC's `hitCount` exactly (the 16 extra raw rows across all 55 queries are cursor-boundary duplicates).
+- The number of bronze `.json.gz` files (175) and total parsed records (69,506) match `data/logs/query_log.csv` exactly.
+- A post-collection pass removed 8 remaining spaced email addresses across 4 files so no email addresses remain in the bronze layer.
 
 ---
 
