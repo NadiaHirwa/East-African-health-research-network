@@ -3,9 +3,12 @@
 Step 1 (lists): read the "List of universities in <country>" pages and the
 "Research institutes in <country>" categories, and keep each institution's
 name and link.
+Step 2 (pages): visit each institution's page and read its city, year
+founded, type (public or private) and other names from the infobox.
 
 Test first, then run everything (pages already saved are never fetched again):
     python src/scrape.py --step lists
+    python src/scrape.py --step pages --max-pages 20
     python src/scrape.py
 """
 import argparse
@@ -306,6 +309,171 @@ def scrape_lists():
 
 
 # --------------------------------------------------------------------------
+# Step 2: each institution's own page, and its infobox
+# --------------------------------------------------------------------------
+
+PAGES_CSV = SILVER / "institution_pages.csv"
+LABELS = {
+    "city": ["city", "location", "headquarters", "address"],
+    "founded": ["established", "founded", "formation", "opened", "founded in"],
+    "type": ["type"],
+    "other_names": ["other name", "other names", "former name", "former names",
+                    "formerly called", "formerly", "abbreviation", "acronym",
+                    "native name", "also known as"],
+}
+COUNTRY_WORDS = set(COUNTRIES) | {"Tanganyika", "Zanzibar", "Africa", "East Africa"}
+# Parts of a location that are a street address rather than a town.
+ADDRESS_WORDS = re.compile(
+    r"(?i)\b(rd|road|street|st|wy|way|avenue|ave|boulevard|blvd|drive|highway|hwy|lane|"
+    r"plot|box|p\.?\s?o|b\.?p|floor|building|house|district|county|region|province)\b")
+
+
+def infobox_fields(soup):
+    """Label -> text of every row of the page's infobox (empty dict if none)."""
+    box = soup.select_one("table.infobox")
+    if box is None:
+        return {}
+    for junk in box.select(".geo-inline, .geo, .geo-dec, .geo-dms, .plainlinks, "
+                           "style, .noprint, sup"):
+        junk.decompose()
+    fields = {}
+    for tr in box.select("tr"):
+        th, td = tr.find("th"), tr.find("td")
+        if th and td:
+            label = clean_text(th).lower().rstrip(":")
+            fields.setdefault(label, td)
+    return fields
+
+
+def pick(fields, kind):
+    for label in LABELS[kind]:
+        if label in fields:
+            return fields[label]
+    return None
+
+
+def parse_city(td):
+    """'B.P. 1550, Bujumbura, Burundi' -> 'Bujumbura'."""
+    if td is None:
+        return ""
+    for br in td.find_all("br"):
+        br.replace_with(", ")
+    for part in re.split(r"[,;\n]| - ", clean_text(td)):
+        part = re.sub(r"^[^:]{0,30}:\s*", "", part).strip(" .()")   # 'Main campus: X'
+        if (len(part) > 2 and not re.search(r"\d", part) and part not in COUNTRY_WORDS
+                and not ADDRESS_WORDS.search(part)
+                and not any(re.search(rf"\b{c}\b", part) for c in COUNTRIES)):
+            return part
+    return ""
+
+
+def parse_year(td):
+    if td is None:
+        return ""
+    m = re.search(r"\b(1[6-9]\d\d|20[0-2]\d)\b", clean_text(td))
+    return m.group(1) if m else ""
+
+
+def parse_type(td):
+    """('public' | 'private' | other, raw text)."""
+    if td is None:
+        return "", ""
+    raw = clean_text(td)
+    low = raw.lower()
+    has_public = re.search(r"\b(public|government|state|national)\b", low)
+    has_private = re.search(r"\b(private|non-profit|nonprofit|church|catholic|faith)\b", low)
+    if has_public and not has_private:
+        return "public", raw
+    if has_private and not has_public:
+        return "private", raw
+    return "", raw
+
+
+def parse_other_names(fields):
+    names = []
+    for label in LABELS["other_names"]:
+        td = fields.get(label)
+        if td is None:
+            continue
+        for br in td.find_all("br"):
+            br.replace_with(" | ")
+        for li in td.find_all("li"):
+            li.insert_after(" | ")
+        for part in re.split(r"\s*[|;]\s*|\s+/\s+", clean_text(td)):
+            part = re.sub(r"\(\s*\d{4}\s*[–-]\s*\d{0,4}\s*\)", "", part)   # (1964–77)
+            part = re.sub(r"^[^:]{0,30}:\s*", "", part).strip(" ,.()")         # 'Formerly: X'
+            if part and len(part) <= 120:
+                names.append(part)
+    return names
+
+
+def lead_paragraph(soup):
+    body = soup.select_one("div.mw-parser-output")
+    if body is None:
+        return None
+    for p in body.find_all("p"):
+        if p.find_parent("table") or "mw-empty-elt" in (p.get("class") or []):
+            continue
+        if p.get_text(strip=True):
+            return p
+    return None
+
+
+def parse_page(html):
+    soup = BeautifulSoup(html, "html.parser")
+    canonical = soup.select_one('link[rel="canonical"]')
+    resolved = article_title(canonical["href"]) if canonical else None
+    categories = [a.get_text(strip=True) for a in soup.select("#mw-normal-catlinks ul li a")]
+    lead = lead_paragraph(soup)
+    bold = [clean_text(b).strip(" ,.()") for b in lead.find_all("b")] if lead is not None else []
+    lead_text = clean_text(BeautifulSoup(str(lead), "html.parser")) if lead is not None else ""
+    fields = infobox_fields(soup)
+    location_text = clean_text(BeautifulSoup(str(pick(fields, "city")), "html.parser")) \
+        if pick(fields, "city") is not None else ""
+    type_class, type_raw = parse_type(pick(fields, "type"))
+    # Which of our five countries the page itself mentions: used later to catch
+    # list links that point to the wrong article.
+    evidence = " ".join([location_text, lead_text, " ".join(categories)])
+    mentioned = [c for c in COUNTRIES if c in evidence]
+    return {
+        "resolved_title": resolved or "",
+        "has_infobox": bool(fields),
+        "city": parse_city(pick(fields, "city")),
+        "founded": parse_year(pick(fields, "founded")),
+        "type": type_class, "type_raw": type_raw[:120],
+        "other_names": " | ".join(dict.fromkeys(parse_other_names(fields))),
+        "lead_names": " | ".join(dict.fromkeys(b for b in bold if len(b) > 1)),
+        "countries_mentioned": " | ".join(mentioned),
+    }
+
+
+def scrape_pages(max_pages=None):
+    links = read_csv(LINKS_CSV)
+    titles = list(dict.fromkeys(r["wiki_title"] for r in links if r["wiki_title"]))
+    if max_pages:                                  # testing only
+        titles = titles[:max_pages]
+    rows = []
+    for i, title in enumerate(titles, 1):
+        page = get_page("page", title)
+        row = {"wiki_title": title, "status": page["status"]}
+        if page["html"]:
+            row.update(parse_page(page["html"]))
+        rows.append(row)
+        if i % 25 == 0:
+            print(f"  {i}/{len(titles)} pages")
+    fieldnames = ["wiki_title", "status", "resolved_title", "has_infobox", "city", "founded",
+                  "type", "type_raw", "other_names", "lead_names", "countries_mentioned"]
+    rows = [{k: r.get(k, "") for k in fieldnames} for r in rows]
+    write_csv(PAGES_CSV, rows)
+    ok = [r for r in rows if r["status"] == 200]
+    print(f"\n{len(rows)} pages ({len(ok)} found), "
+          f"{sum(1 for r in ok if r['has_infobox'])} with an infobox: "
+          f"city {sum(1 for r in ok if r['city'])}, founded {sum(1 for r in ok if r['founded'])}, "
+          f"type {sum(1 for r in ok if r['type'])} -> {PAGES_CSV}")
+    return rows
+
+
+# --------------------------------------------------------------------------
 
 def write_csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -320,17 +488,19 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-STEPS = {"lists": scrape_lists}
+STEPS = {"lists": scrape_lists, "pages": scrape_pages}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--step", choices=list(STEPS), help="run one step only (default: all)")
+    ap.add_argument("--max-pages", type=int, default=None,
+                    help="pages step: visit only the first N institution pages (testing)")
     args = ap.parse_args()
     for name, step in STEPS.items():
         if args.step in (None, name):
             print(f"== {name}")
-            step()
+            step(max_pages=args.max_pages) if name == "pages" else step()
 
 
 if __name__ == "__main__":
