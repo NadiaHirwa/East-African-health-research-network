@@ -5,6 +5,9 @@ Step 1 (lists): read the "List of universities in <country>" pages and the
 name and link.
 Step 2 (pages): visit each institution's page and read its city, year
 founded, type (public or private) and other names from the infobox.
+Step 3 (reference): merge both into one table of institutions
+(data/silver/institutions.csv) and a table of their name variants
+(data/silver/institution_aliases.csv), used in Stage 3 to match affiliations.
 
 Test first, then run everything (pages already saved are never fetched again):
     python src/scrape.py --step lists
@@ -12,6 +15,7 @@ Test first, then run everything (pages already saved are never fetched again):
     python src/scrape.py
 """
 import argparse
+import collections
 import csv
 import glob
 import gzip
@@ -19,7 +23,7 @@ import hashlib
 import json
 import re
 import time
-from pathlib import Path
+import unicodedata
 from urllib.parse import unquote, urljoin, urlparse
 
 import requests
@@ -162,6 +166,21 @@ def split_name(text):
     return text.strip(" -–—,"), acronym
 
 
+INSTITUTION_WORD = r"(?:Institute|College|Polytechnic|School|University|Centre|Center|Academy)"
+
+
+def split_town(name):
+    """'Intraglobal Training Institute - Kisumu' -> ('Intraglobal Training Institute', 'Kisumu').
+
+    Kenya's list adds the town of each branch after a dash; without it the
+    branches of one institution share one name.
+    """
+    m = re.match(rf"^(.*\b{INSTITUTION_WORD}\b[^-–—]*?)\s+[-–—]\s*([A-Z][\w'’ ,.]+)$", name)
+    if m and not re.search(INSTITUTION_WORD, m.group(2)):
+        return m.group(1).strip(), m.group(2).strip(" ,.")
+    return name, ""
+
+
 def section_of(node):
     heading = node.find_previous(["h2", "h3"])
     text = clean_text(BeautifulSoup(str(heading), "html.parser")) if heading else ""
@@ -249,6 +268,7 @@ def parse_bullets(body, country, source):
             continue
         li_own, text = own_text(li)
         name, acronym = split_name(text)
+        name, place = split_town(name)
         if len(name) < 4:
             continue
         parent_li = li.find_parent("li")
@@ -256,7 +276,7 @@ def parse_bullets(body, country, source):
         rows.append({
             "country": country, "name": name, "acronym": acronym or "",
             "wiki_title": first_article_link(li_own, name) or "", "parent": parent,
-            "list_location": "", "list_founded": "", "list_type": "",
+            "list_location": place, "list_founded": "", "list_type": "",
             "section": section, "source_page": source})
     return rows
 
@@ -474,6 +494,187 @@ def scrape_pages(max_pages=None):
 
 
 # --------------------------------------------------------------------------
+# Step 3: one reference table of institutions, and a table of their name variants
+# --------------------------------------------------------------------------
+
+INSTITUTIONS_CSV = ROOT / "data" / "silver" / "institutions.csv"
+ALIASES_CSV = ROOT / "data" / "silver" / "institution_aliases.csv"
+
+
+def normalize(name):
+    """Lower case, no accents, no punctuation: used to compare names."""
+    name = re.sub(r"['’`.]", "", name)                     # K.A.G -> KAG, Paul's -> Pauls
+    name = re.sub(r"[-–—/,()]", " ", name)
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    name = name.lower().replace("&", " and ")
+    name = re.sub(r"[^a-z0-9]+", " ", name)
+    name = re.sub(r"^the ", "", name.strip())
+    return re.sub(r"\s+", " ", name).strip()
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", normalize(text)).strip("-")
+
+
+def kind_of(section):
+    s = section.lower()
+    if "research" in s:
+        return "research institute"
+    if "technical" in s or "vocational" in s or "polytechnic" in s:
+        return "technical college"
+    if "nursing" in s:
+        return "nursing school"
+    return "university or college"
+
+
+def type_from_list(row):
+    for text in (row["list_type"], row["section"]):
+        t = text.lower()
+        if "public" in t or "military" in t:
+            return "public"
+        if "private" in t or "proprietary" in t:
+            return "private"
+    return ""
+
+
+def usable_page(link, pages):
+    """The page of this list entry, if we can trust it is about this institution."""
+    page = pages.get(link["wiki_title"])
+    if not page or page["status"] != "200":
+        return None
+    if page["resolved_title"].startswith("List_of"):          # redirect to a list
+        return None
+    if link["country"] not in page["countries_mentioned"].split(" | "):
+        return None                                            # link to the wrong article
+    return page
+
+
+def build_reference():
+    links = read_csv(LINKS_CSV)
+    pages = {p["wiki_title"]: p for p in read_csv(PAGES_CSV)}
+
+    # 1. Group list entries into institutions: by article when we have a usable
+    #    one, otherwise by country and normalised name.
+    groups, key_of_name = {}, {}
+    entries = [l for l in links if not l["parent"]]
+    entries.sort(key=lambda l: not usable_page(l, pages))      # linked entries first
+    for link in entries:
+        page = usable_page(link, pages)
+        name_key = (link["country"], normalize(link["name"]))
+        if page:
+            key = page["resolved_title"]
+            # Every name the article gives is a way a name-only entry can find it.
+            names = [page["resolved_title"].replace("_", " "), link["name"]]
+            names += page["other_names"].split(" | ") + page["lead_names"].split(" | ")
+            for n in names:
+                if len(normalize(n)) > 6:                  # not short acronyms
+                    key_of_name.setdefault((link["country"], normalize(n)), key)
+        else:
+            key = key_of_name.get(name_key, "name:" + "|".join(name_key))
+        groups.setdefault(key, {"page": page, "links": []})["links"].append(link)
+        key_of_name.setdefault(name_key, key)
+
+    institutions, aliases = [], []
+    id_of_key = {}
+    for key, g in groups.items():
+        links_ = g["links"]
+        page = g["page"]
+        countries = collections.Counter(l["country"] for l in links_)
+        # Listed in two countries (a branch campus): home is where it is listed most,
+        # then where it is listed under exactly its own name.
+        title_norm = normalize(page["resolved_title"].replace("_", " ")) if page else ""
+        country = max(countries, key=lambda c: (countries[c], any(
+            normalize(l["name"]) == title_norm for l in links_ if l["country"] == c)))
+        name = page["resolved_title"].replace("_", " ") if page else links_[0]["name"]
+        home = [l for l in links_ if l["country"] == country]    # not a branch abroad
+        list_years = [m.group(1) for l in home
+                      if (m := re.search(r"\b(1[6-9]\d\d|20[0-2]\d)\b", l["list_founded"]))]
+        list_cities = [l["list_location"].split(",")[0].strip() for l in home if l["list_location"]]
+        list_types = [t for l in home if (t := type_from_list(l))]
+        inst_id = f"{slug(country)[:3]}-{slug(name)}"
+        id_of_key[key] = inst_id
+        institutions.append({
+            "institution_id": inst_id, "name": name, "country": country,
+            "also_listed_in": " | ".join(sorted(set(countries) - {country})),
+            "kind": kind_of(links_[0]["section"]),
+            "city": (page or {}).get("city") or (list_cities[0] if list_cities else ""),
+            "founded": (page or {}).get("founded") or (list_years[0] if list_years else ""),
+            "type": (page or {}).get("type") or (list_types[0] if list_types else ""),
+            "wiki_title": page["resolved_title"] if page else "",
+            "wiki_url": WIKI + page["resolved_title"] if page else "",
+            "list_founded": list_years[0] if list_years else "",
+            "sources": " | ".join(sorted({l["source_page"] for l in links_})),
+        })
+        variants = [(name, "name")]
+        variants += [(l["name"], "list name") for l in links_]
+        variants += [(l["acronym"], "acronym") for l in links_ if l["acronym"]]
+        if page:
+            variants += [(v, "other name") for v in page["other_names"].split(" | ") if v]
+            variants += [(v, "lead name") for v in page["lead_names"].split(" | ") if v]
+        seen = set()
+        for alias, kind in variants:
+            alias = re.sub(r"\s*\([^)]*$", "", alias).strip()     # 'MuCCoBS (2004' -> 'MuCCoBS'
+            norm = normalize(alias)
+            if len(norm) < 2 or norm in seen:
+                continue
+            seen.add(norm)
+            if kind != "acronym" and re.fullmatch(r"[A-Z][A-Za-z.&\-]{1,9}", alias) and alias.upper() == alias:
+                kind = "acronym"
+            aliases.append({"institution_id": inst_id, "country": country, "alias": alias,
+                            "alias_norm": norm, "kind": kind})
+
+    # 2. Sub-units (e.g. the colleges of the University of Rwanda) become name
+    #    variants of their parent institution.
+    for link in links:
+        if not link["parent"]:
+            continue
+        parent_key = key_of_name.get((link["country"], normalize(link["parent"])))
+        if parent_key not in id_of_key:
+            continue
+        for alias, kind in [(link["name"], "sub-unit"), (link["acronym"], "sub-unit acronym")]:
+            if alias:
+                aliases.append({"institution_id": id_of_key[parent_key], "country": link["country"],
+                                "alias": alias, "alias_norm": normalize(alias), "kind": kind})
+
+    # 3. A variant that points to more than one institution (e.g. 'MUST' for three
+    #    universities, or a former name now used by another one) is ambiguous:
+    #    Stage 3 must not match on it alone.
+    owners = collections.defaultdict(set)
+    for a in aliases:
+        owners[a["alias_norm"]].add(a["institution_id"])
+    for a in aliases:
+        a["ambiguous"] = len(owners[a["alias_norm"]]) > 1
+
+    institutions.sort(key=lambda r: (r["country"], r["name"]))
+    aliases.sort(key=lambda r: (r["institution_id"], r["kind"], r["alias"]))
+    write_csv(INSTITUTIONS_CSV, institutions)
+    write_csv(ALIASES_CSV, aliases)
+    report(institutions, aliases)
+    return institutions, aliases
+
+
+def report(institutions, aliases):
+    print(f"{'country':10} {'institutions':>12} {'with page':>9} {'city':>5} {'founded':>7} {'type':>5}")
+    for c in COUNTRIES:
+        rows = [r for r in institutions if r["country"] == c]
+        print(f"{c:10} {len(rows):12} {sum(bool(r['wiki_title']) for r in rows):9} "
+              f"{sum(bool(r['city']) for r in rows):5} {sum(bool(r['founded']) for r in rows):7} "
+              f"{sum(bool(r['type']) for r in rows):5}")
+    print(f"{len(institutions)} institutions -> {INSTITUTIONS_CSV}")
+    amb = sum(a["ambiguous"] for a in aliases)
+    print(f"{len(aliases)} name variants ({amb} ambiguous) -> {ALIASES_CSV}")
+    # Independent check: the founding year in the infobox against the one in the list.
+    both = [r for r in institutions
+            if r["wiki_title"] and r["list_founded"] and r["founded"]]
+    same = [r for r in both if r["founded"] == r["list_founded"]]
+    close = [r for r in both if abs(int(r["founded"]) - int(r["list_founded"])) <= 1]
+    print(f"Check: for {len(both)} institutions with a founding year in both the infobox and "
+          f"the list, the two agree exactly for {len(same)} and within one year for {len(close)}. "
+          "Look at the rest by hand: often one source gives the year a college opened and "
+          "the other the year it became a university.")
+
+
+# --------------------------------------------------------------------------
 
 def write_csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -484,11 +685,14 @@ def write_csv(path, rows):
 
 
 def read_csv(path):
+    if not path.exists():
+        raise SystemExit(f"{path} is missing: run the earlier steps first "
+                         "(python src/scrape.py runs lists, pages and reference in order)")
     with open(path, newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
-STEPS = {"lists": scrape_lists, "pages": scrape_pages}
+STEPS = {"lists": scrape_lists, "pages": scrape_pages, "reference": build_reference}
 
 
 def main():

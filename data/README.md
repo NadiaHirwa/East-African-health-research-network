@@ -74,7 +74,50 @@ Two-way verification checks passed:
 
 ## 2. Wikipedia Institutions (Stage 2)
 
-*To be added in Stage 2.* Will cover scraped lists of universities and research institutes for Rwanda, Kenya, Uganda, Tanzania, and Burundi, plus infobox fields (city, year founded, public/private type).
+- **Source:** English Wikipedia, scraped politely with `src/scrape.py` (same `User-Agent` as Stage 1, `robots.txt` checked, one request at a time with a 1-second pause).
+- **Starting pages:**
+  - `List of universities in <Country>` for the five countries (tables for Kenya, Uganda, Tanzania and Burundi; bullet lists for Rwanda and for Kenya's technical colleges).
+  - `Category:Research institutes in <Country>` and its subcategories, one level down (e.g. *Medical research institutes in Uganda*). Burundi has no such category.
+  - Kenya's *Proprietary schools* section (private computer and secretarial schools) is skipped: not research institutions.
+- **Institution pages:** every article linked from those pages (201), read for city, year founded, type and other names from the infobox, and the bold names in the first paragraph.
+
+### Steps and outputs
+
+| Step | Command | Output | What it holds |
+|---|---|---|---|
+| lists | `python src/scrape.py --step lists` | `data/silver/wikipedia/institution_links.csv` | One row per list entry: country, name, acronym, article title, parent (for sub-units), location/year/type when the list gives them, section, source page |
+| pages | `python src/scrape.py --step pages` | `data/silver/wikipedia/institution_pages.csv` | One row per article: title after redirects, city, year founded, type, other names, lead names, which of the five countries the page mentions |
+| reference | `python src/scrape.py --step reference` | `data/silver/institutions.csv` | **Reference table**, one row per institution: `institution_id`, name, country, kind, city, founded, type, Wikipedia link |
+| | | `data/silver/institution_aliases.csv` | **Name variants**: `institution_id`, alias, normalised alias, kind (`name`, `list name`, `acronym`, `other name`, `lead name`, `sub-unit`, `sub-unit acronym`), `ambiguous` |
+
+Raw pages are kept in `data/bronze/source=wikipedia/ingest_date=YYYY-MM-DD/<kind>_<title>_<hash>.json.gz`, each with `collected_at` and `payload` (`title`, `url`, `status`, `html`). A 404 is saved too, so it is not asked again.
+
+### How the reference table is built
+
+- Entries are grouped by the article they link to, after redirects. Entries without an article are grouped by country and normalised name (lower case, no accents, punctuation or apostrophes), and join an institution with an article when their name matches one of its names.
+- A list link is **not** used when the article does not mention the listing country (three links point to foreign institutions: Limkokwing in Malaysia, IIT Madras and the Indian Institute of Foreign Trade) or redirects to a list page.
+- City, year and type come from the infobox; when it has none, from the home country's list.
+- The colleges of the University of Rwanda are kept as variants (`sub-unit`) of the university, not as separate institutions.
+- A variant shared by two or more institutions (for example `MUST` for Mbarara, Mbeya and Meru, or `Moi University`, a former name of Maseno) is marked `ambiguous = True`: Stage 3 should not match on it alone. Acronyms and generic sub-unit names (such as *College of Education*) should only be used together with the country.
+
+### Stage 2 summary
+
+Scraped on **2026-12-11**: 5 list pages, 8 category pages (one of them, Burundi's, a 404) and 201 institution pages (**214 files**, **6.6 MB** compressed).
+
+| Country | Institutions | With Wikipedia article | City | Year founded | Type |
+|---|---:|---:|---:|---:|---:|
+| Rwanda | 43 | 11 | 10 | 10 | 33 |
+| Kenya | 174 | 66 | 110 | 69 | 81 |
+| Uganda | 67 | 65 | 64 | 62 | 55 |
+| Tanzania | 55 | 47 | 51 | 49 | 49 |
+| Burundi | 23 | 7 | 23 | 23 | 23 |
+| **Total** | **362** | **196** | **258** | **213** | **241** |
+
+By kind: 237 universities or colleges, 95 technical colleges, 26 research institutes and 4 nursing schools. The aliases table has **627 name variants**, 24 of them ambiguous.
+
+Independent check: for the 149 institutions whose founding year is given both in the infobox and in the list table, the two agree exactly for 93 and within one year for 104. Several of the larger differences come from one source giving the year a college opened and the other the year it became a university (e.g. University of Nairobi: 1956 vs 1970).
+
+Limits: Wikipedia's lists are incomplete and uneven (Rwanda's list links only 11 articles, and several important health research institutes, such as the Rwanda Biomedical Centre, are in no list or category we read). Stage 3 will report how many affiliations stay unmatched.
 
 ---
 
