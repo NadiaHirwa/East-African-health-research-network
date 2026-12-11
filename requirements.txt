@@ -1,2 +1,4 @@
 requests==2.32.3
 beautifulsoup4==4.15.0
+pyspark==4.3.0
+numpy==2.4.6
