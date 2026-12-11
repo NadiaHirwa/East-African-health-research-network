@@ -21,10 +21,11 @@ from urllib.robotparser import RobotFileParser
 
 import requests
 
-# Change this for your group. Read the email from an environment variable if you
-# do not want it in the repository:  export GROUP_EMAIL=calvin.kiiza@aims.ac.rw
-USER_AGENT = "AIMS-BDA-2026-A2-group8/1.0 (contact: {})".format(
-    os.environ.get("GROUP_EMAIL", "calvin.kiiza@aims.ac.rw"))
+# Every request names the group and a contact email. The email is read from an
+# environment variable so that it is not in the repository:
+#     export GROUP_EMAIL="your.name@aims.ac.rw"
+GROUP_EMAIL = os.environ.get("GROUP_EMAIL", "").strip()
+USER_AGENT = f"AIMS-BDA-2026-A2-group8/1.0 (contact: {GROUP_EMAIL})"
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
@@ -42,6 +43,9 @@ EMAIL_RE = re.compile(r"(?:mailto:)?[\w.+-]+\s*@\s*[\w-]+(?:\.[\w-]+)+", re.IGNO
 
 
 def allowed(url):
+    if not GROUP_EMAIL:
+        raise SystemExit("Set GROUP_EMAIL first, e.g. export GROUP_EMAIL=\"your.name@aims.ac.rw\": "
+                         "every request must carry a contact email in its User-Agent.")
     parts = urlparse(url)
     root = f"{parts.scheme}://{parts.netloc}"
     if root not in _robots:
