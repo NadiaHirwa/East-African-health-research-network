@@ -1,0 +1,61 @@
+match_type,institution,affiliation,correct_yes_no
+exact,Kilimanjaro Christian Medical Centre,"Department of Obstetrics and Gynaecology, Kilimanjaro Christian Medical Centre (KCMC)/Kilimanjaro Christian Medical University College (KCMU College), Moshi, Tanzania.",yes
+exact,Technical University of Kenya,"Technical University of Kenya, P.O. Box 52426, Nairobi, Kenya.",yes
+exact,St. Joseph University In Tanzania,"St. Joseph College of Health and Allied Sciences, St Joseph University in Tanzania, 11007, Dar es Salaam, Tanzania.",yes
+exact,Clarke International University,"Clarke International University (formerly International Health Sciences University), St. Barnabas Road, Kisugu- Namuwongo, P.O.Box 7782, Kampala, Uganda. .",yes
+exact,Makerere University,"Infectious Diseases Institute, Kampala.",yes
+exact,Makerere University,"Department of Veterinary Pharmacy, Clinical and Comparative Medicine, Makerere University, Kampala, Uganda.",yes
+exact,Kenyatta National Hospital,"Obstetrics & Gynaecology, Kenyatta National Hospital, Nairobi, Kenya.",yes
+exact,University of Rwanda,"Department of Epidemiology and Biostatistics, School of Public Health, College of Medicine and Health Sciences, University of Rwanda,Kigali, Rwanda.",yes
+exact,Maasai Mara University,"Department of Mathematics and Physical Science, Maasai Mara University, Narok, Kenya.",yes
+words,Makerere University,"Department of Pharmacology and Therapeutics, Makerere University College of Health Sciences, Kampala, Uganda. .",yes
+words,Aga Khan University,"Aga Khan University Brain and Mind Institute, Nairobi, Nairobi, Kenya",yes
+exact,National Institute for Medical Research (Tanzania),"National Institute for Medical Research, Mwanza Medical Research Center, P O Box 1452, Mwanza, Tanzania. .",yes
+exact,Lira University,"Department of Surgery, Lira University, P.O. Box 1035, Lira, Uganda.",yes
+exact,Mbarara University,"Mbarara University of Science and Technology, Mbarara, Uganda; Massachusetts General Hospital and Harvard Medical School, Boston, Massachusetts; Epicentre Mbarara, Mbarara, Uganda (Y.B.).",yes
+exact,Muhimbili National Hospital,"Muhimbili University of Health and Allied Sciences, Dar Es Salaam, Tanzania; Muhimbili National Hospital, Department of Pediatrics, Dar Es Salaam, Tanzania.",yes
+exact,Open University of Tanzania,"Open University of Tanzania, Dar es Salaam, Tanzania.",yes
+exact,Makerere University,"College of Veterinary Medicine Animal Resource and Biosecurity, Makerere University, Kampala, Uganda.",yes
+exact,Muhimbili University of Health and Allied Sciences,"Department of Clinical Science, University of Bergen, Bergen, Norway; Department of Microbiology and Immunology, Muhimbili University of Health and Allied Sciences, Dar es Salaam, Tanzania.",yes
+exact,Muhimbili University of Health and Allied Sciences,"Department of Surgery, Muhimbili University of Health and Allied Sciences, P.O. Box 65001, Dar es Salaam, Tanzania. .",yes
+exact,Mulago National Referral Hospital,"Mulago National Referral Hospital, Directorate of Paediatrics & Child health, Kampala, Uganda.",yes
+exact,Ifakara Health Institute,"Environmental Health and Ecological Sciences Thematic Group, Ifakara Health Institute, PO Box 53, Ifakara, Tanzania.",yes
+exact,Rwanda Biomedical Centre,"Malaria and Other Parasitic Diseases Division, Rwanda Biomedical Centre, Kigali, Rwanda.",yes
+words,Gulu University,Department of Medical Microbiology and Immunology Faculty of Medicine Gulu University Gulu Uganda.,yes
+exact,Ifakara Health Institute,"Ifakara Health Institute, United Republic of Tanzania.",yes
+exact,Kenyatta National Hospital,"Head VCT and HIV Care, Kenyatta National Hospital, Nairobi, Kenya.",yes
+words,Kenya Medical Research Institute,"Health Services Unit, KEMRI-Wellcome Trust Research Programme Nairobi, Nairobi, Kenya.",yes
+words,Aga Khan University,"Aga Khan University Hospital, Nairobi (AKUHN), Nairobi, Kenya.",yes
+exact,Makerere University,"College of Health Sciences, Department of Medicine, Makerere University, P.O. Box 7072, Kampala, Uganda.",yes
+exact,Ifakara Health Institute,"Ifakara Health Institute, Plot 463, Kiko Avenue, Mikocheni, Dar es Salaam, Tanzania, P.O. Box 78373. Electronic address: .",yes
+exact,Lira University,"Department of Environmental Health and Disease Control, Faculty of Public Health, Lira University, Lira City, Uganda.",yes
+exact,Jomo Kenyatta University of Agriculture and Technology,"Institute of Tropical Medicine, Jomo Kenyatta University of Agriculture and Technology, Nairobi, Kenya. .",yes
+exact,Makerere University,"c Makerere University School of Public Health (MakSPH) , Makerere University , Kampala , Uganda.",yes
+exact,Technical University of Kenya,"NSF-IRES 2022 Lake Victoria Research Consortium, USA; Technical University of Kenya, Nairobi, Kenya.",yes
+exact,King Ceasor University,"Department of Physiology, College of Health, Medicine and Life Sciences, King Ceasor University, Kampala, Uganda. .",yes
+exact,Egerton University,"Department of Child Health and Paediatrics, Egerton University, Nakuru, Kenya.",yes
+exact,Makerere University,"Department of Medical Microbiology, Immunology and Molecular Biology, School of Biomedical Sciences, College of Health Sciences, Makerere University, P.O Box 7072, Kampala, Uganda. .",yes
+exact,University of Rwanda,"Center of Excellence in Biodiversity and Natural Resource Management, School of Sciences, College of Science and Technology, Kigali, Rwanda.",yes
+exact,Kyambogo University,"Department of Development Studies, Kyambogo University, Kampala, Uganda.",yes
+words,Kenya Medical Research Institute,"Nagasaki University Institute of Tropical Medicine-Kenya Medical Research Institute Project, Nairobi, Kenya.",yes
+exact,Mbarara Regional Referral Hospital,"Mbarara Regional Referral Hospital, Uganda.",yes
+exact,Kenya Medical Research Institute,"Centre for Microbiology Research, Kenya Medical Research Institute (KEMRI), Nairobi, Kenya. .",yes
+exact,Kenyatta National Hospital,"Department of Medical Research, Kenyatta National Hospital, Nairobi, Kenya.",yes
+exact,United States International University-Africa,"School of Pharmacy and Health Sciences, United States International University-Africa, Nairobi, Kenya. .",yes
+exact,University of Nairobi,"Department of Pharmacy, Faculty of Health Sciences, University of Nairobi, 00202 Nairobi, Kenya.",yes
+exact,KCMC University,"Department of Ophthalmology, KCMC University, Moshi, Tanzania.",yes
+exact,Kenya Medical Research Institute,"Kilifi Clinical Trials Facility, KEMRI-Wellcome Trust Research Programme, PO Box 203, Nairobi, Kenya. .",yes
+words,Nkumba University,"Nkumba University Librarian, PO Box 237, Entebbe, Uganda. .",yes
+exact,Gulu University,"Gulu University, Gulu Municipality 166, Gulu, Uganda.",yes
+exact,Aga Khan University,"Global Adolescent Health Group, Maternal Child and Adolescent Health Program, Burnet Institute, Melbourne, Australia; Department of Population Health, Aga Khan University, Nairobi, Kenya.",yes
+exact,Lira University,"Faculty of Nursing and Midwifery, Lira University, Uganda.",yes
+exact,University of Nairobi,"University of Nairobi, Faculty of Health Sciences, Department of Paediatrics and Child Health, Nairobi, Kenya.",yes
+exact,Mount Kenya University,"Centre for Research in Infectious Disease, Mount Kenya University, Thika 01000, Kenya.",yes
+exact,Sokoine University of Agriculture,"Sokoine University of Agriculture, College of Agriculture, Department of Soil and Geological Sciences, Chuo-Kikuu, Morogoro, Tanzania.",yes
+exact,Ministry of Health (Tanzania),"Zanzibar Malaria Elimination Programme (ZAMEP), Ministry of Health, Zanzibar, Tanzania.",no
+exact,Kenya Medical Research Institute,"KEMRI-Wellcome Trust Research Programme, Centre for Geographical Medicine Research (Coast), Kilifi, Kenya; Centre for Tropical Medicine and Global Health, Nuffield Dept of Medicine, University of Oxford, Oxford, UK.",yes
+exact,University of Dodoma,"Department of Conservation Biology, University of Dodoma, P.O. Box 338, Dodoma, Tanzania. .",yes
+exact,National Institute for Medical Research (Tanzania),"National Institute for Medical Research, Department of Research Program, Tanga, Tanzania. Electronic address: .",yes
+words,Makerere University,"Department of TBSpeed, Makerere University Johns Hopkins University Research Collaboration (MUJHU), Kampala, Uganda.",yes
+words,Makerere University,"Department of Disease Control and Environmental Health, Makerere University College of Health Sciences, School of Public Health, P.O. Box 7072, Kampala, Uganda.",yes
+exact,National Institute for Medical Research (Tanzania),"National Institute for Medical Research (NIMR), Mwanza Research Centre, Isamilo Road, Mwanza, Tanzania.",yes
