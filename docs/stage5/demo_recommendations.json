@@ -501,48 +501,6 @@
         ]
       },
       {
-        "researcher_key": "name_country:kabayiza jc@Rwanda",
-        "name": "Kabayiza JC",
-        "institution": "Unmatched institution (Rwanda)",
-        "institution_id": "",
-        "country": "Rwanda",
-        "disambiguation": "name+country",
-        "score": 0.637,
-        "matching_papers": 3,
-        "max_cosine": 0.293,
-        "is_new_contact": false,
-        "prior_joint_papers_with_home": 9,
-        "evidence_papers": [
-          {
-            "paper_id": "MED:37098095",
-            "pub_year": 2023,
-            "cosine": 0.293,
-            "title": "Rotavirus infections and their genotype distribution in Rwanda before and after the introduction of rotavirus vaccination.",
-            "journal": "PloS one",
-            "pmid": "37098095",
-            "doi": "10.1371/journal.pone.0284934"
-          },
-          {
-            "paper_id": "MED:39248312",
-            "pub_year": 2024,
-            "cosine": 0.196,
-            "title": "Shigella and Enterotoxigenic Escherichia coli Have Replaced Rotavirus as Main Causes of Childhood Diarrhea in Rwanda After 10 Years of Rotavirus Vaccination.",
-            "journal": "The Journal of infectious diseases",
-            "pmid": "39248312",
-            "doi": "10.1093/infdis/jiae446"
-          },
-          {
-            "paper_id": "MED:40431244",
-            "pub_year": 2025,
-            "cosine": 0.148,
-            "title": "Non-Secretor Status Due to FUT2 Stop Mutation Is Associated with Reduced Rotavirus Infections but Not with Other Enteric Pathogens in Rwandan Children.",
-            "journal": "Microorganisms",
-            "pmid": "40431244",
-            "doi": "10.3390/microorganisms13051071"
-          }
-        ]
-      },
-      {
         "researcher_key": "name_country:uwimana j@Rwanda",
         "name": "Uwimana J",
         "institution": "Unmatched institution (Rwanda)",
@@ -581,6 +539,48 @@
             "journal": "Viruses",
             "pmid": "33445703",
             "doi": "10.3390/v13010095"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0003-2547-8070",
+        "name": "Munyemana JB",
+        "institution": "University of Rwanda",
+        "institution_id": "rwa-university-of-rwanda",
+        "country": "Rwanda",
+        "disambiguation": "ORCID",
+        "score": 0.501,
+        "matching_papers": 3,
+        "max_cosine": 0.196,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 13,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:39248312",
+            "pub_year": 2024,
+            "cosine": 0.196,
+            "title": "Shigella and Enterotoxigenic Escherichia coli Have Replaced Rotavirus as Main Causes of Childhood Diarrhea in Rwanda After 10 Years of Rotavirus Vaccination.",
+            "journal": "The Journal of infectious diseases",
+            "pmid": "39248312",
+            "doi": "10.1093/infdis/jiae446"
+          },
+          {
+            "paper_id": "MED:40550361",
+            "pub_year": 2025,
+            "cosine": 0.157,
+            "title": "Acquisition and clearance of enteric pathogens in children under 5 years of age in Kigali and Musanze, Rwanda, 2022: a longitudinal cohort study.",
+            "journal": "Clinical microbiology and infection : the official publication of the European Society of Clinical Microbiology and Infectious Diseases",
+            "pmid": "40550361",
+            "doi": "10.1016/j.cmi.2025.06.018"
+          },
+          {
+            "paper_id": "MED:40431244",
+            "pub_year": 2025,
+            "cosine": 0.148,
+            "title": "Non-Secretor Status Due to FUT2 Stop Mutation Is Associated with Reduced Rotavirus Infections but Not with Other Enteric Pathogens in Rwandan Children.",
+            "journal": "Microorganisms",
+            "pmid": "40431244",
+            "doi": "10.3390/microorganisms13051071"
           }
         ]
       }
@@ -1004,44 +1004,44 @@
         ]
       },
       {
-        "researcher_key": "orcid:0000-0002-1024-8072",
-        "name": "Joachim A",
-        "institution": "Muhimbili University of Health and Allied Sciences",
-        "institution_id": "tan-muhimbili-university-of-health-and-allied-sciences",
-        "country": "Tanzania",
-        "disambiguation": "ORCID",
-        "score": 1.087,
-        "matching_papers": 5,
-        "max_cosine": 0.291,
-        "is_new_contact": true,
-        "prior_joint_papers_with_home": 0,
+        "researcher_key": "name_inst:mazarati jb@rwa-rwanda-biomedical-centre",
+        "name": "Mazarati JB",
+        "institution": "Rwanda Biomedical Centre",
+        "institution_id": "rwa-rwanda-biomedical-centre",
+        "country": "Rwanda",
+        "disambiguation": "name+institution",
+        "score": 1.204,
+        "matching_papers": 6,
+        "max_cosine": 0.369,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 7,
         "evidence_papers": [
           {
-            "paper_id": "MED:37107129",
-            "pub_year": 2023,
-            "cosine": 0.291,
-            "title": "Bacterial Aetiology of Neonatal Sepsis and Antimicrobial Resistance Pattern at the Regional Referral Hospital, Dar es Salam, Tanzania; A Call to Strengthening Antibiotic Stewardship Program.",
-            "journal": "Antibiotics (Basel, Switzerland)",
-            "pmid": "37107129",
-            "doi": "10.3390/antibiotics12040767"
+            "paper_id": "MED:33782558",
+            "pub_year": 2021,
+            "cosine": 0.369,
+            "title": "Characterization of antimicrobial-resistant Gram-negative bacteria that cause neonatal sepsis in seven low- and middle-income countries.",
+            "journal": "Nature microbiology",
+            "pmid": "33782558",
+            "doi": "10.1038/s41564-021-00870-7"
           },
           {
-            "paper_id": "MED:40455875",
-            "pub_year": 2025,
-            "cosine": 0.275,
-            "title": "A study protocol for neonatal sepsis and gut microbiomics among preterm infants admitted at Muhimbili National Hospital, Tanzania.",
-            "journal": "PloS one",
-            "pmid": "40455875",
-            "doi": "10.1371/journal.pone.0325099"
+            "paper_id": "MED:35427523",
+            "pub_year": 2022,
+            "cosine": 0.231,
+            "title": "Neonatal sepsis and mortality in low-income and middle-income countries from a facility-based birth cohort: an international multisite prospective observational study.",
+            "journal": "The Lancet. Global health",
+            "pmid": "35427523",
+            "doi": "10.1016/s2214-109x(22)00043-2"
           },
           {
-            "paper_id": "MED:40377269",
-            "pub_year": 2025,
-            "cosine": 0.229,
-            "title": "Clinical and laboratory indicators predicting coagulase-negative staphylococci as a cause of bloodstream infection among children below five years of age admitted at a tertiary hospital in Dar es Salaam, Tanzania.",
-            "journal": "Annals of medicine",
-            "pmid": "40377269",
-            "doi": "10.1080/07853890.2025.2506507"
+            "paper_id": "MED:34384533",
+            "pub_year": 2021,
+            "cosine": 0.195,
+            "title": "Effects of antibiotic resistance, drug target attainment, bacterial pathogenicity and virulence, and antibiotic access and affordability on outcomes in neonatal sepsis: an international microbiology and drug evaluation prospective substudy (BARNARDS).",
+            "journal": "The Lancet. Infectious diseases",
+            "pmid": "34384533",
+            "doi": "10.1016/s1473-3099(21)00050-5"
           }
         ]
       }
@@ -1068,6 +1068,39 @@
             "journal": "The Lancet. Child & adolescent health",
             "pmid": "37604175",
             "doi": "10.1016/s2352-4642(23)00167-0"
+          }
+        ]
+      },
+      {
+        "researcher_key": "name_inst:musoni e@rwa-university-of-rwanda",
+        "name": "Musoni E",
+        "institution": "University of Rwanda",
+        "institution_id": "rwa-university-of-rwanda",
+        "country": "Rwanda",
+        "disambiguation": "name+institution",
+        "score": 0.378,
+        "matching_papers": 2,
+        "max_cosine": 0.217,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 4,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:31443107",
+            "pub_year": 2019,
+            "cosine": 0.217,
+            "title": "Widespread antimicrobial resistance among bacterial infections in a Rwandan referral hospital.",
+            "journal": "PloS one",
+            "pmid": "31443107",
+            "doi": "10.1371/journal.pone.0221121"
+          },
+          {
+            "paper_id": "MED:33654414",
+            "pub_year": 2021,
+            "cosine": 0.161,
+            "title": "Bacteriological Profile and Antimicrobial Susceptibility Patterns of Bloodstream Infection at Kigali University Teaching Hospital.",
+            "journal": "Infection and drug resistance",
+            "pmid": "33654414",
+            "doi": "10.2147/idr.s299520"
           }
         ]
       },
@@ -1101,30 +1134,6 @@
             "journal": "Journal of pharmaceutical policy and practice",
             "pmid": "32337049",
             "doi": "10.1186/s40545-020-00207-5"
-          }
-        ]
-      },
-      {
-        "researcher_key": "name_country:niyoyita jc@Rwanda",
-        "name": "Niyoyita JC",
-        "institution": "Unmatched institution (Rwanda)",
-        "institution_id": "",
-        "country": "Rwanda",
-        "disambiguation": "name+country",
-        "score": 0.31,
-        "matching_papers": 1,
-        "max_cosine": 0.31,
-        "is_new_contact": false,
-        "prior_joint_papers_with_home": 4,
-        "evidence_papers": [
-          {
-            "paper_id": "MED:38987637",
-            "pub_year": 2024,
-            "cosine": 0.31,
-            "title": "Factors associated with neonatal sepsis among neonates admitted in Kibungo Referral Hospital, Rwanda.",
-            "journal": "Scientific reports",
-            "pmid": "38987637",
-            "doi": "10.1038/s41598-024-66818-z"
           }
         ]
       }
@@ -1386,8 +1395,8 @@
         "institution_id": "ken-kenya-medical-research-institute",
         "country": "Kenya",
         "disambiguation": "ORCID",
-        "score": 6.071,
-        "matching_papers": 26,
+        "score": 6.295,
+        "matching_papers": 27,
         "max_cosine": 0.36,
         "is_new_contact": true,
         "prior_joint_papers_with_home": 0,
@@ -1592,17 +1601,17 @@
     ],
     "internal_experts_preview": [
       {
-        "researcher_key": "orcid:0000-0003-4180-442X",
-        "name": "Muvunyi CM",
-        "institution": "Ministry of Health (Rwanda)",
-        "institution_id": "rwa-ministry-of-health",
+        "researcher_key": "name_country:rutayisire e@Rwanda",
+        "name": "Rutayisire E",
+        "institution": "Unmatched institution (Rwanda)",
+        "institution_id": "",
         "country": "Rwanda",
-        "disambiguation": "ORCID",
+        "disambiguation": "name+country",
         "score": 0.214,
         "matching_papers": 1,
         "max_cosine": 0.214,
         "is_new_contact": false,
-        "prior_joint_papers_with_home": 55,
+        "prior_joint_papers_with_home": 12,
         "evidence_papers": [
           {
             "paper_id": "MED:39289705",
@@ -1616,17 +1625,17 @@
         ]
       },
       {
-        "researcher_key": "name_country:rutayisire e@Rwanda",
-        "name": "Rutayisire E",
-        "institution": "Unmatched institution (Rwanda)",
-        "institution_id": "",
+        "researcher_key": "orcid:0000-0003-4180-442X",
+        "name": "Muvunyi CM",
+        "institution": "Ministry of Health (Rwanda)",
+        "institution_id": "rwa-ministry-of-health",
         "country": "Rwanda",
-        "disambiguation": "name+country",
+        "disambiguation": "ORCID",
         "score": 0.214,
         "matching_papers": 1,
         "max_cosine": 0.214,
         "is_new_contact": false,
-        "prior_joint_papers_with_home": 12,
+        "prior_joint_papers_with_home": 55,
         "evidence_papers": [
           {
             "paper_id": "MED:39289705",
