@@ -55,7 +55,7 @@
    - [0.220] (2016) Effectiveness of Pentavalent Rotavirus Vaccine Under Conditions of Routine Use in Rwanda. (*Clinical infectious diseases : an official publication of the Infectious Diseases Society of America*, PMID:27059358)
    - [0.199] (2018) Impact of routine rotavirus vaccination on all-cause and rotavirus hospitalizations during the first four years following vaccine introduction in Rwanda. (*Vaccine*, PMID:29754701)
 
-*Internal researchers at University of Rwanda already working on related topics (excluded above):* Kabayiza JC (4 papers), Kabayiza JC (3 papers), Uwimana J (3 papers)
+*Internal researchers at University of Rwanda already working on related topics (excluded above):* Kabayiza JC (4 papers), Uwimana J (3 papers), Munyemana JB (3 papers)
 
 ---
 
@@ -108,12 +108,12 @@
    - [0.259] (2018) Antimicrobial resistance among children in sub-Saharan Africa. (*The Lancet. Infectious diseases*, PMID:29033034)
    - [0.253] (2024) Assessment of three antibiotic combination regimens against Gram-negative bacteria causing neonatal sepsis in low- and middle-income countries. (*Nature communications*, PMID:38729951)
    - [0.240] (2023) Patterns of antibiotic use, pathogens, and prediction of mortality in hospitalized neonates and young infants with sepsis: A global neonatal sepsis observational cohort study (NeoOBS). (*PLoS medicine*, PMID:37289666)
-5. **Joachim A** — Muhimbili University of Health and Allied Sciences (Tanzania) — `NEW CONTACT` | score `1.087` (5 matching papers; ID: `ORCID`)
-   - [0.291] (2023) Bacterial Aetiology of Neonatal Sepsis and Antimicrobial Resistance Pattern at the Regional Referral Hospital, Dar es Salam, Tanzania; A Call to Strengthening Antibiotic Stewardship Program. (*Antibiotics (Basel, Switzerland)*, PMID:37107129)
-   - [0.275] (2025) A study protocol for neonatal sepsis and gut microbiomics among preterm infants admitted at Muhimbili National Hospital, Tanzania. (*PloS one*, PMID:40455875)
-   - [0.229] (2025) Clinical and laboratory indicators predicting coagulase-negative staphylococci as a cause of bloodstream infection among children below five years of age admitted at a tertiary hospital in Dar es Salaam, Tanzania. (*Annals of medicine*, PMID:40377269)
+5. **Mazarati JB** — Rwanda Biomedical Centre (Rwanda) — `EXISTING COLLABORATOR (7 prior joint papers)` | score `1.204` (6 matching papers; ID: `name+institution`)
+   - [0.369] (2021) Characterization of antimicrobial-resistant Gram-negative bacteria that cause neonatal sepsis in seven low- and middle-income countries. (*Nature microbiology*, PMID:33782558)
+   - [0.231] (2022) Neonatal sepsis and mortality in low-income and middle-income countries from a facility-based birth cohort: an international multisite prospective observational study. (*The Lancet. Global health*, PMID:35427523)
+   - [0.195] (2021) Effects of antibiotic resistance, drug target attainment, bacterial pathogenicity and virulence, and antibiotic access and affordability on outcomes in neonatal sepsis: an international microbiology and drug evaluation prospective substudy (BARNARDS). (*The Lancet. Infectious diseases*, PMID:34384533)
 
-*Internal researchers at University of Rwanda already working on related topics (excluded above):* Nkuranga JB (1 papers), Muvunyi CM (2 papers), Niyoyita JC (1 papers)
+*Internal researchers at University of Rwanda already working on related topics (excluded above):* Nkuranga JB (1 papers), Musoni E (2 papers), Muvunyi CM (2 papers)
 
 ---
 
@@ -150,7 +150,7 @@
    - [0.323] (2022) Factors influencing consistent use of bed nets for the control of malaria among children under 5 years in Soroti District, North Eastern Uganda. (*Malaria journal*, PMID:36461059)
 
 ### Recommended Regional Researchers *(ranked via published work only; no contact details)*
-1. **Ochomo E** — Kenya Medical Research Institute (Kenya) — `NEW CONTACT` | score `6.071` (26 matching papers; ID: `ORCID`)
+1. **Ochomo E** — Kenya Medical Research Institute (Kenya) — `NEW CONTACT` | score `6.295` (27 matching papers; ID: `ORCID`)
    - [0.360] (2015) Design of a study to determine the impact of insecticide resistance on malaria vector control: a multi-country investigation. (*Malaria journal*, PMID:26194648)
    - [0.309] (2025) Community evaluation of VECTRON™ T500 (broflanilide) for indoor residual spraying for malaria vector control in Siaya county, Kenya. (*Malaria journal*, PMID:41318479)
    - [0.295] (2025) Insecticide resistance intensity in Anopheles gambiae (s.l.) from five malaria epidemiological zones in Kenya. (*Current research in parasitology & vector-borne diseases*, PMID:40206848)
@@ -171,6 +171,6 @@
    - [0.275] (2021) The impact of stopping and starting indoor residual spraying on malaria burden in Uganda. (*Nature communications*, PMID:33976132)
    - [0.269] (2016) Spatio-temporal analysis of malaria vector density from baseline through intervention in a high transmission setting. (*Parasites & vectors*, PMID:27955677)
 
-*Internal researchers at University of Rwanda already working on related topics (excluded above):* Muvunyi CM (1 papers), Rutayisire E (1 papers), Uwimana A (1 papers)
+*Internal researchers at University of Rwanda already working on related topics (excluded above):* Rutayisire E (1 papers), Muvunyi CM (1 papers), Uwimana A (1 papers)
 
 ---

@@ -306,6 +306,18 @@ class CollaboratorRecommender:
             if insts:
                 name_inst_orcids[(nn, insts[0])].add(r["orcid"])
         unique_orcid_for = {k: next(iter(v)) for k, v in name_inst_orcids.items() if len(v) == 1}
+        # An author who also lists an unmatched affiliation (often a hospital) on some
+        # papers would otherwise be split into a name+institution and a name+country
+        # profile. Give such rows the institution when the name has exactly one matched
+        # institution in that country.
+        name_country_insts = defaultdict(set)
+        for r in aa_rows:
+            full = (r["full_name"] or "").strip()
+            if not is_person_name(full):
+                continue
+            insts = [i for i in (r["institution_ids"] or []) if i in self.inst_meta]
+            if insts:
+                name_country_insts[(norm_name(full), self.inst_meta[insts[0]]["country"])].add(insts[0])
 
         researcher_papers = defaultdict(set)
         researcher_display = {}
@@ -323,6 +335,11 @@ class CollaboratorRecommender:
             countries = r["ea_countries"] or []
             primary_inst = insts[0] if insts else None
             primary_country = countries[0] if countries else ""
+            if primary_inst is None and not r["orcid"]:
+                only = name_country_insts.get((nn, primary_country), set())
+                if len(only) == 1:
+                    primary_inst = next(iter(only))
+                    insts = [primary_inst]
             orc = r["orcid"] or (unique_orcid_for.get((nn, primary_inst)) if primary_inst else None)
 
             if orc:
