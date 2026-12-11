@@ -76,7 +76,7 @@ The three steps are `lists` → `pages` → `reference`; each reads the previous
 ## Project status
 
 - [x] **Stage 1 — Collect:** Complete. 55/55 Europe PMC queries collected and verified (175 bronze `.json.gz` files, 123 MB compressed, 69,490 country-year hits / 62,634 unique papers).
-- [x] **Stage 2 — Scrape:** Complete. 5 list pages, 7 category pages and 201 institution pages (214 bronze files, 6.6 MB); reference table of 362 institutions with 627 name variants.
+- [x] **Stage 2 — Scrape:** Complete. 5 list pages, 7 category pages and 201 institution pages (214 bronze files, 6.6 MB); reference table of 362 institutions with 625 name variants.
 - [ ] **Stage 3 — Process with Spark:** Deduplication, affiliation matching, co-authorship graph (PageRank), collaboration shares, and TF-IDF.
 - [ ] **Stage 4 — Research questions:** Growth, institutional centrality, and research topics.
 - [ ] **Stage 5 — Collaborator recommender:** TF-IDF + cosine similarity recommender with evidence papers.

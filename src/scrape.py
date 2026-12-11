@@ -166,7 +166,7 @@ def split_name(text):
     return text.strip(" -–—,"), acronym
 
 
-INSTITUTION_WORD = r"(?:Institute|College|Polytechnic|School|University|Centre|Center|Academy)"
+INSTITUTION_WORD = r"(?:Institut\w*|College|Polytechnic|School|University|Centre|Center|Academy)"
 
 
 def split_town(name):
@@ -546,6 +546,12 @@ def usable_page(link, pages):
         return None
     if link["country"] not in page["countries_mentioned"].split(" | "):
         return None                                            # link to the wrong article
+    # 'Eldoret Polytechnic' links to the article about the town of Eldoret: an
+    # article whose title names no institution, for a longer name in the list.
+    title = page["resolved_title"].replace("_", " ")
+    if (not re.search(INSTITUTION_WORD, title, re.IGNORECASE)
+            and normalize(title) != normalize(link["name"])):
+        return None
     return page
 
 

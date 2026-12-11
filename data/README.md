@@ -95,7 +95,7 @@ Raw pages are kept in `data/bronze/source=wikipedia/ingest_date=YYYY-MM-DD/<kind
 ### How the reference table is built
 
 - Entries are grouped by the article they link to, after redirects. Entries without an article are grouped by country and normalised name (lower case, no accents, punctuation or apostrophes), and join an institution with an article when their name matches one of its names.
-- A list link is **not** used when the article does not mention the listing country (three links point to foreign institutions: Limkokwing in Malaysia, IIT Madras and the Indian Institute of Foreign Trade) or redirects to a list page.
+- A list link is **not** used when the article does not mention the listing country (three links point to foreign institutions: Limkokwing in Malaysia, IIT Madras and the Indian Institute of Foreign Trade), when it redirects to a list page, or when it is a town's article rather than the institution's (*Eldoret Polytechnic* and *Kitale Technical Institute* link to the towns of Eldoret and Kitale).
 - City, year and type come from the infobox; when it has none, from the home country's list.
 - The colleges of the University of Rwanda are kept as variants (`sub-unit`) of the university, not as separate institutions.
 - A variant shared by two or more institutions (for example `MUST` for Mbarara, Mbeya and Meru, or `Moi University`, a former name of Maseno) is marked `ambiguous = True`: Stage 3 should not match on it alone. Acronyms and generic sub-unit names (such as *College of Education*) should only be used together with the country.
@@ -107,13 +107,13 @@ Scraped on **2026-12-11**: 5 list pages, 8 category pages (one of them, Burundi'
 | Country | Institutions | With Wikipedia article | City | Year founded | Type |
 |---|---:|---:|---:|---:|---:|
 | Rwanda | 43 | 11 | 10 | 10 | 33 |
-| Kenya | 174 | 66 | 110 | 69 | 81 |
+| Kenya | 174 | 64 | 110 | 68 | 81 |
 | Uganda | 67 | 65 | 64 | 62 | 55 |
 | Tanzania | 55 | 47 | 51 | 49 | 49 |
 | Burundi | 23 | 7 | 23 | 23 | 23 |
-| **Total** | **362** | **196** | **258** | **213** | **241** |
+| **Total** | **362** | **194** | **258** | **212** | **241** |
 
-By kind: 237 universities or colleges, 95 technical colleges, 26 research institutes and 4 nursing schools. The aliases table has **627 name variants**, 24 of them ambiguous.
+By kind: 237 universities or colleges, 95 technical colleges, 26 research institutes and 4 nursing schools. The aliases table has **625 name variants**, 24 of them ambiguous.
 
 Independent check: for the 149 institutions whose founding year is given both in the infobox and in the list table, the two agree exactly for 93 and within one year for 104. Several of the larger differences come from one source giving the year a college opened and the other the year it became a university (e.g. University of Nairobi: 1956 vs 1970).
 
