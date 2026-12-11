@@ -1,0 +1,135 @@
+== Physical Plan ==
+AdaptiveSparkPlan (21)
++- HashAggregate (20)
+   +- Exchange (19)
+      +- HashAggregate (18)
+         +- Project (17)
+            +- BroadcastHashJoin Inner BuildRight (16)
+               :- HashAggregate (7)
+               :  +- Exchange (6)
+               :     +- HashAggregate (5)
+               :        +- Filter (4)
+               :           +- Generate (3)
+               :              +- Filter (2)
+               :                 +- Scan parquet  (1)
+               +- BroadcastExchange (15)
+                  +- HashAggregate (14)
+                     +- Exchange (13)
+                        +- HashAggregate (12)
+                           +- Filter (11)
+                              +- Generate (10)
+                                 +- Filter (9)
+                                    +- Scan parquet  (8)
+
+
+(1) Scan parquet 
+Output [2]: [paper_id#0, institution_ids#6]
+Batched: true
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/gold/paper_summary]
+PushedFilters: [IsNotNull(institution_ids), IsNotNull(paper_id)]
+ReadSchema: struct<paper_id:string,institution_ids:array<string>>
+
+(2) Filter
+Input [2]: [paper_id#0, institution_ids#6]
+Condition : (((size(institution_ids#6, false) > 0) AND isnotnull(institution_ids#6)) AND isnotnull(paper_id#0))
+
+(3) Generate
+Input [2]: [paper_id#0, institution_ids#6]
+Arguments: explode(institution_ids#6), [paper_id#0], false, [node#90]
+
+(4) Filter
+Input [2]: [paper_id#0, node#90]
+Condition : isnotnull(node#90)
+
+(5) HashAggregate
+Input [2]: [paper_id#0, node#90]
+Keys [2]: [paper_id#0, node#90]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [paper_id#0, node#90]
+
+(6) Exchange
+Input [2]: [paper_id#0, node#90]
+Arguments: hashpartitioning(paper_id#0, node#90, 16), ENSURE_REQUIREMENTS, [plan_id=111]
+
+(7) HashAggregate
+Input [2]: [paper_id#0, node#90]
+Keys [2]: [paper_id#0, node#90]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [paper_id#0, node#90]
+
+(8) Scan parquet 
+Output [2]: [paper_id#92, institution_ids#98]
+Batched: true
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/gold/paper_summary]
+PushedFilters: [IsNotNull(institution_ids), IsNotNull(paper_id)]
+ReadSchema: struct<paper_id:string,institution_ids:array<string>>
+
+(9) Filter
+Input [2]: [paper_id#92, institution_ids#98]
+Condition : (((size(institution_ids#98, false) > 0) AND isnotnull(institution_ids#98)) AND isnotnull(paper_id#92))
+
+(10) Generate
+Input [2]: [paper_id#92, institution_ids#98]
+Arguments: explode(institution_ids#98), [paper_id#92], false, [node#105]
+
+(11) Filter
+Input [2]: [paper_id#92, node#105]
+Condition : isnotnull(node#105)
+
+(12) HashAggregate
+Input [2]: [paper_id#92, node#105]
+Keys [2]: [paper_id#92, node#105]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [paper_id#92, node#105]
+
+(13) Exchange
+Input [2]: [paper_id#92, node#105]
+Arguments: hashpartitioning(paper_id#92, node#105, 16), ENSURE_REQUIREMENTS, [plan_id=113]
+
+(14) HashAggregate
+Input [2]: [paper_id#92, node#105]
+Keys [2]: [paper_id#92, node#105]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [paper_id#92, node#105]
+
+(15) BroadcastExchange
+Input [2]: [paper_id#92, node#105]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=116]
+
+(16) BroadcastHashJoin
+Left keys [1]: [paper_id#0]
+Right keys [1]: [paper_id#92]
+Join type: Inner
+Join condition: (node#90 < node#105)
+
+(17) Project
+Output [2]: [node#90 AS a#107, node#105 AS b#108]
+Input [4]: [paper_id#0, node#90, paper_id#92, node#105]
+
+(18) HashAggregate
+Input [2]: [a#107, b#108]
+Keys [2]: [a#107, b#108]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#113L]
+Results [3]: [a#107, b#108, count#114L]
+
+(19) Exchange
+Input [3]: [a#107, b#108, count#114L]
+Arguments: hashpartitioning(a#107, b#108, 16), ENSURE_REQUIREMENTS, [plan_id=121]
+
+(20) HashAggregate
+Input [3]: [a#107, b#108, count#114L]
+Keys [2]: [a#107, b#108]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#112L]
+Results [3]: [a#107, b#108, count(1)#112L AS papers#109L]
+
+(21) AdaptiveSparkPlan
+Output [3]: [a#107, b#108, papers#109L]
+Arguments: isFinalPlan=false
+
+

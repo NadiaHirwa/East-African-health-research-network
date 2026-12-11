@@ -1,0 +1,27 @@
+institution_id,name,country,kind,city,type,aliases,country_aliases
+ken-kenya-medical-research-institute,,Kenya,,,,KEMRI-Wellcome Trust Research Programme|KEMRI Wellcome Trust|KEMRI/CDC Research and Public Health Collaboration,KEMRI
+uga-makerere-university,,Uganda,,,,,Infectious Diseases Institute
+ken-kenyatta-national-hospital,Kenyatta National Hospital,Kenya,hospital,Nairobi,public,Kenyatta National Hospital,KNH
+ken-african-population-and-health-research-center,African Population and Health Research Center,Kenya,research institute,Nairobi,non-profit,African Population and Health Research Center|African Population and Health Research Centre,APHRC
+ken-ampath,Academic Model Providing Access to Healthcare,Kenya,research programme,Eldoret,non-profit,Academic Model Providing Access to Healthcare|Academic Model for Providing Access to Healthcare,AMPATH
+ken-institute-of-primate-research,Institute of Primate Research,Kenya,research institute,Nairobi,public,Institute of Primate Research,
+ken-mpala-research-centre,Mpala Research Centre,Kenya,research institute,Nanyuki,non-profit,Mpala Research Centre|Mpala Research Center,
+ken-kenya-agricultural-and-livestock-research-organization,Kenya Agricultural and Livestock Research Organization,Kenya,research institute,Nairobi,public,Kenya Agricultural and Livestock Research Organization|Kenya Agricultural and Livestock Research Organisation,KALRO
+ken-ministry-of-health,Ministry of Health (Kenya),Kenya,government,Nairobi,public,,Ministry of Health
+tan-national-institute-for-medical-research,National Institute for Medical Research (Tanzania),Tanzania,research institute,Dar es Salaam,public,,National Institute for Medical Research|NIMR
+tan-kilimanjaro-christian-medical-centre,Kilimanjaro Christian Medical Centre,Tanzania,hospital,Moshi,non-profit,Kilimanjaro Christian Medical Centre|Kilimanjaro Christian Medical Center,
+tan-muhimbili-national-hospital,Muhimbili National Hospital,Tanzania,hospital,Dar es Salaam,public,Muhimbili National Hospital,
+tan-jakaya-kikwete-cardiac-institute,Jakaya Kikwete Cardiac Institute,Tanzania,hospital,Dar es Salaam,public,Jakaya Kikwete Cardiac Institute,
+tan-haydom-lutheran-hospital,Haydom Lutheran Hospital,Tanzania,hospital,Haydom,non-profit,Haydom Lutheran Hospital,
+tan-ministry-of-health,Ministry of Health (Tanzania),Tanzania,government,Dodoma,public,,Ministry of Health|Ministry of Health Community Development Gender Elderly and Children
+uga-infectious-diseases-research-collaboration,Infectious Diseases Research Collaboration,Uganda,research institute,Kampala,non-profit,Infectious Diseases Research Collaboration,IDRC
+uga-rakai-health-sciences-program,Rakai Health Sciences Program,Uganda,research programme,Kalisizo,non-profit,Rakai Health Sciences Program|Rakai Health Sciences Programme,
+uga-uganda-national-institute-of-public-health,Uganda National Institute of Public Health,Uganda,government,Kampala,public,Uganda National Institute of Public Health|Uganda Public Health Fellowship Program,UNIPH
+uga-mulago-national-referral-hospital,Mulago National Referral Hospital,Uganda,hospital,Kampala,public,Mulago National Referral Hospital|Mulago Hospital|Mulago Hospital Complex,
+uga-uganda-heart-institute,Uganda Heart Institute,Uganda,hospital,Kampala,public,Uganda Heart Institute,
+uga-mbarara-regional-referral-hospital,Mbarara Regional Referral Hospital,Uganda,hospital,Mbarara,public,Mbarara Regional Referral Hospital,
+uga-ministry-of-health,Ministry of Health (Uganda),Uganda,government,Kampala,public,,Ministry of Health
+rwa-rwanda-biomedical-centre,Rwanda Biomedical Centre,Rwanda,government,Kigali,public,Rwanda Biomedical Centre|Rwanda Biomedical Center,RBC
+rwa-rwanda-military-hospital,Rwanda Military Hospital,Rwanda,hospital,Kigali,public,Rwanda Military Hospital,
+rwa-ministry-of-health,Ministry of Health (Rwanda),Rwanda,government,Kigali,public,,Ministry of Health
+bur-ministry-of-public-health,Ministry of Public Health (Burundi),Burundi,government,Bujumbura,public,,Ministry of Public Health|Ministry of Health|Ministry of Public Health and the Fight against AIDS

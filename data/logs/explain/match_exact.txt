@@ -1,0 +1,1021 @@
+== Physical Plan ==
+AdaptiveSparkPlan (174)
++- InMemoryTableScan (1)
+      +- InMemoryRelation (2)
+            +- AdaptiveSparkPlan (173)
+               +- Project (172)
+                  +- Filter (171)
+                     +- Window (170)
+                        +- Project (169)
+                           +- Filter (168)
+                              +- Window (167)
+                                 +- WindowGroupLimit (166)
+                                    +- Sort (165)
+                                       +- Exchange (164)
+                                          +- WindowGroupLimit (163)
+                                             +- Sort (162)
+                                                +- Project (161)
+                                                   +- BroadcastHashJoin Inner BuildRight (160)
+                                                      :- InMemoryTableScan (3)
+                                                      :     +- InMemoryRelation (4)
+                                                      :           +- AdaptiveSparkPlan (37)
+                                                                     +- == Final Plan ==
+                                                                        ResultQueryStage (30)
+                                                                        +- * HashAggregate (29)
+                                                                           +- ShuffleQueryStage (28), Statistics(sizeInBytes=156.6 MiB, rowCount=1.52E+6)
+                                                                              +- Exchange (27)
+                                                                                 +- * HashAggregate (26)
+                                                                                    +- * Project (25)
+                                                                                       +- * Filter (24)
+                                                                                          +- * Generate (23)
+                                                                                             +- TableCacheQueryStage (22), Statistics(sizeInBytes=49.8 MiB, rowCount=3.10E+5)
+                                                                                                +- InMemoryTableScan (5)
+                                                                                                      +- InMemoryRelation (6)
+                                                                                                            +- AdaptiveSparkPlan (21)
+                                       +- == Final Plan ==
+                                          ResultQueryStage (15)
+                                          +- HashAggregate (14)
+                                             +- ShuffleQueryStage (13), Statistics(sizeInBytes=47.3 MiB, rowCount=4.15E+5)
+                                                +- Exchange (12)
+                                                   +- * HashAggregate (11)
+                                                      +- * Generate (10)
+                                                         +- * Filter (9)
+                                                            +- * ColumnarToRow (8)
+                                                               +- Scan parquet  (7)
+                                       +- == Initial Plan ==
+                                          HashAggregate (20)
+                                          +- Exchange (19)
+                                             +- HashAggregate (18)
+                                                +- Generate (17)
+                                                   +- Filter (16)
+                                                      +- Scan parquet  (7)
+                                                                     +- == Initial Plan ==
+                                                                        HashAggregate (36)
+                                                                        +- Exchange (35)
+                                                                           +- HashAggregate (34)
+                                                                              +- Project (33)
+                                                                                 +- Filter (32)
+                                                                                    +- Generate (31)
+                                                                                       +- InMemoryTableScan (5)
+                                                                                             +- InMemoryRelation (6)
+                                                                                                   +- AdaptiveSparkPlan (21)
+                              +- == Final Plan ==
+                                 ResultQueryStage (15)
+                                 +- HashAggregate (14)
+                                    +- ShuffleQueryStage (13), Statistics(sizeInBytes=47.3 MiB, rowCount=4.15E+5)
+                                       +- Exchange (12)
+                                          +- * HashAggregate (11)
+                                             +- * Generate (10)
+                                                +- * Filter (9)
+                                                   +- * ColumnarToRow (8)
+                                                      +- Scan parquet  (7)
+                              +- == Initial Plan ==
+                                 HashAggregate (20)
+                                 +- Exchange (19)
+                                    +- HashAggregate (18)
+                                       +- Generate (17)
+                                          +- Filter (16)
+                                             +- Scan parquet  (7)
+                                                      +- BroadcastExchange (159)
+                                                         +- Filter (158)
+                                                            +- InMemoryTableScan (38)
+                                                                  +- InMemoryRelation (39)
+                                                                        +- AdaptiveSparkPlan (157)
+                                                                           +- == Final Plan ==
+                                                                              ResultQueryStage (116)
+                                                                              +- * Project (115)
+                                                                                 +- * Project (114)
+                                                                                    +- * BroadcastHashJoin Inner BuildRight (113)
+                                                                                       :- * Project (85)
+                                                                                       :  +- * BroadcastHashJoin Inner BuildRight (84)
+                                                                                       :     :- SortAggregate (59)
+                                                                                       :     :  +- * Sort (58)
+                                                                                       :     :     +- ShuffleQueryStage (57), Statistics(sizeInBytes=105.8 KiB, rowCount=675)
+                                                                                       :     :        +- Exchange (56)
+                                                                                       :     :           +- SortAggregate (55)
+                                                                                       :     :              +- * Sort (54)
+                                                                                       :     :                 +- * Union (53)
+                                                                                       :     :                    :- * Project (42)
+                                                                                       :     :                    :  +- * Filter (41)
+                                                                                       :     :                    :     +- Scan csv  (40)
+                                                                                       :     :                    :- * Project (47)
+                                                                                       :     :                    :  +- * Filter (46)
+                                                                                       :     :                    :     +- * Generate (45)
+                                                                                       :     :                    :        +- * Filter (44)
+                                                                                       :     :                    :           +- Scan csv  (43)
+                                                                                       :     :                    +- * Project (52)
+                                                                                       :     :                       +- * Filter (51)
+                                                                                       :     :                          +- * Generate (50)
+                                                                                       :     :                             +- * Filter (49)
+                                                                                       :     :                                +- Scan csv  (48)
+                                                                                       :     +- BroadcastQueryStage (83), Statistics(sizeInBytes=8.0 MiB, rowCount=658)
+                                                                                       :        +- BroadcastExchange (82)
+                                                                                       :           +- * HashAggregate (81)
+                                                                                       :              +- AQEShuffleRead (80), coalesced
+                                                                                       :                 +- ShuffleQueryStage (79), Statistics(sizeInBytes=33.8 KiB, rowCount=658)
+                                                                                       :                    +- Exchange (78)
+                                                                                       :                       +- * HashAggregate (77)
+                                                                                       :                          +- * HashAggregate (76)
+                                                                                       :                             +- AQEShuffleRead (75), coalesced
+                                                                                       :                                +- ShuffleQueryStage (74), Statistics(sizeInBytes=59.4 KiB, rowCount=675)
+                                                                                       :                                   +- Exchange (73)
+                                                                                       :                                      +- * HashAggregate (72)
+                                                                                       :                                         +- * Union (71)
+                                                                                       :                                            :- * Project (62)
+                                                                                       :                                            :  +- * Filter (61)
+                                                                                       :                                            :     +- Scan csv  (60)
+                                                                                       :                                            :- * Project (66)
+                                                                                       :                                            :  +- * Filter (65)
+                                                                                       :                                            :     +- * Generate (64)
+                                                                                       :                                            :        +- Scan csv  (63)
+                                                                                       :                                            +- * Project (70)
+                                                                                       :                                               +- * Filter (69)
+                                                                                       :                                                  +- * Generate (68)
+                                                                                       :                                                     +- Scan csv  (67)
+                                                                                       +- BroadcastQueryStage (112), Statistics(sizeInBytes=8.0 MiB, rowCount=386)
+                                                                                          +- BroadcastExchange (111)
+                                                                                             +- * Project (110)
+                                                                                                +- * Filter (109)
+                                                                                                   +- TableCacheQueryStage (108), Statistics(sizeInBytes=65.8 KiB, rowCount=386)
+                                                                                                      +- InMemoryTableScan (86)
+                                                                                                            +- InMemoryRelation (87)
+                                                                                                                  +- AdaptiveSparkPlan (107)
+                                       +- == Final Plan ==
+                                          ResultQueryStage (99)
+                                          +- * Union (98)
+                                             :- * Project (89)
+                                             :  +- Scan csv  (88)
+                                             +- * Project (97)
+                                                +- * BroadcastHashJoin LeftAnti BuildRight (96)
+                                                   :- * Filter (91)
+                                                   :  +- Scan csv  (90)
+                                                   +- BroadcastQueryStage (95), Statistics(sizeInBytes=8.0 MiB, rowCount=362)
+                                                      +- BroadcastExchange (94)
+                                                         +- * Filter (93)
+                                                            +- Scan csv  (92)
+                                       +- == Initial Plan ==
+                                          Union (106)
+                                          :- Project (100)
+                                          :  +- Scan csv  (88)
+                                          +- Project (105)
+                                             +- BroadcastHashJoin LeftAnti BuildRight (104)
+                                                :- Filter (101)
+                                                :  +- Scan csv  (90)
+                                                +- BroadcastExchange (103)
+                                                   +- Filter (102)
+                                                      +- Scan csv  (92)
+                                                                           +- == Initial Plan ==
+                                                                              Project (156)
+                                                                              +- Project (155)
+                                                                                 +- BroadcastHashJoin Inner BuildRight (154)
+                                                                                    :- Project (150)
+                                                                                    :  +- BroadcastHashJoin Inner BuildRight (149)
+                                                                                    :     :- SortAggregate (132)
+                                                                                    :     :  +- Sort (131)
+                                                                                    :     :     +- Exchange (130)
+                                                                                    :     :        +- SortAggregate (129)
+                                                                                    :     :           +- Sort (128)
+                                                                                    :     :              +- Union (127)
+                                                                                    :     :                 :- Project (118)
+                                                                                    :     :                 :  +- Filter (117)
+                                                                                    :     :                 :     +- Scan csv  (40)
+                                                                                    :     :                 :- Project (122)
+                                                                                    :     :                 :  +- Filter (121)
+                                                                                    :     :                 :     +- Generate (120)
+                                                                                    :     :                 :        +- Filter (119)
+                                                                                    :     :                 :           +- Scan csv  (43)
+                                                                                    :     :                 +- Project (126)
+                                                                                    :     :                    +- Filter (125)
+                                                                                    :     :                       +- Generate (124)
+                                                                                    :     :                          +- Filter (123)
+                                                                                    :     :                             +- Scan csv  (48)
+                                                                                    :     +- BroadcastExchange (148)
+                                                                                    :        +- HashAggregate (147)
+                                                                                    :           +- Exchange (146)
+                                                                                    :              +- HashAggregate (145)
+                                                                                    :                 +- HashAggregate (144)
+                                                                                    :                    +- Exchange (143)
+                                                                                    :                       +- HashAggregate (142)
+                                                                                    :                          +- Union (141)
+                                                                                    :                             :- Project (134)
+                                                                                    :                             :  +- Filter (133)
+                                                                                    :                             :     +- Scan csv  (60)
+                                                                                    :                             :- Project (137)
+                                                                                    :                             :  +- Filter (136)
+                                                                                    :                             :     +- Generate (135)
+                                                                                    :                             :        +- Scan csv  (63)
+                                                                                    :                             +- Project (140)
+                                                                                    :                                +- Filter (139)
+                                                                                    :                                   +- Generate (138)
+                                                                                    :                                      +- Scan csv  (67)
+                                                                                    +- BroadcastExchange (153)
+                                                                                       +- Project (152)
+                                                                                          +- Filter (151)
+                                                                                             +- InMemoryTableScan (86)
+                                                                                                   +- InMemoryRelation (87)
+                                                                                                         +- AdaptiveSparkPlan (107)
+                              +- == Final Plan ==
+                                 ResultQueryStage (99)
+                                 +- * Union (98)
+                                    :- * Project (89)
+                                    :  +- Scan csv  (88)
+                                    +- * Project (97)
+                                       +- * BroadcastHashJoin LeftAnti BuildRight (96)
+                                          :- * Filter (91)
+                                          :  +- Scan csv  (90)
+                                          +- BroadcastQueryStage (95), Statistics(sizeInBytes=8.0 MiB, rowCount=362)
+                                             +- BroadcastExchange (94)
+                                                +- * Filter (93)
+                                                   +- Scan csv  (92)
+                              +- == Initial Plan ==
+                                 Union (106)
+                                 :- Project (100)
+                                 :  +- Scan csv  (88)
+                                 +- Project (105)
+                                    +- BroadcastHashJoin LeftAnti BuildRight (104)
+                                       :- Filter (101)
+                                       :  +- Scan csv  (90)
+                                       +- BroadcastExchange (103)
+                                          +- Filter (102)
+                                             +- Scan csv  (92)
+
+
+(1) InMemoryTableScan
+Output [4]: [aff_id#1506, part_norm#1516, institution_id#194, match_type#1799]
+Arguments: [aff_id#1506, part_norm#1516, institution_id#194, match_type#1799]
+
+(2) InMemoryRelation
+Arguments: [aff_id#1506, part_norm#1516, institution_id#194, match_type#1799], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) InMemoryTableScan
+Output [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Arguments: [aff_id#1506, countries#1507, part_norm#1516]
+
+(4) InMemoryRelation
+Arguments: [aff_id#1506, countries#1507, part_norm#1516], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(5) InMemoryTableScan
+Output [3]: [affiliation#1504, aff_id#1506, countries#1507]
+Arguments: [affiliation#1504, aff_id#1506, countries#1507]
+
+(6) InMemoryRelation
+Arguments: [affiliation#1504, aff_id#1506, countries#1507], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(7) Scan parquet 
+Output [1]: [affiliations#60]
+Batched: true
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/paper_authors]
+PushedFilters: [IsNotNull(affiliations)]
+ReadSchema: struct<affiliations:array<string>>
+
+(8) ColumnarToRow [codegen id : 1]
+Input [1]: [affiliations#60]
+
+(9) Filter [codegen id : 1]
+Input [1]: [affiliations#60]
+Condition : ((size(affiliations#60, false) > 0) AND isnotnull(affiliations#60))
+
+(10) Generate [codegen id : 1]
+Input [1]: [affiliations#60]
+Arguments: explode(affiliations#60), false, [affiliation#1504]
+
+(11) HashAggregate [codegen id : 1]
+Input [1]: [affiliation#1504]
+Keys [1]: [affiliation#1504]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [affiliation#1504]
+
+(12) Exchange
+Input [1]: [affiliation#1504]
+Arguments: hashpartitioning(affiliation#1504, 16), ENSURE_REQUIREMENTS, [plan_id=1227]
+
+(13) ShuffleQueryStage
+Output [1]: [affiliation#1504]
+Arguments: 0
+
+(14) HashAggregate
+Input [1]: [affiliation#1504]
+Keys [1]: [affiliation#1504]
+Functions: []
+Aggregate Attributes: []
+Results [3]: [affiliation#1504, substr(sha2(cast(affiliation#1504 as binary), 256), 1, 16) AS aff_id#1506, array_sort(array_distinct(filter(CASE WHEN NOT (regexp_extract(affiliation#1504, ,\s*(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\.?\s*(\d{5}(-\d{4})?)?\s*\.?\s*$, 1) = ) THEN array_union(transform(regexp_extract_all(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(affiliation#1504), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None), \b(democratic\ republic\ of\ the\ congo|democratic\ republic\ of\ congo|united\ republic\ of\ tanzania|peoples\ republic\ of\ china|central\ african\ republic|united\ states\ of\ america|bosnia\ and\ herzegovina|republic\ of\ the\ congo|sao\ tome\ and\ principe|united\ arab\ emirates|trinidad\ and\ tobago|dominican\ republic|russian\ federation|republic\ of\ congo|congo\ brazzaville|equatorial\ guinea|republic\ of\ korea|northern\ ireland|papua\ new\ guinea|the\ netherlands|north\ macedonia|congo\ kinshasa|north\ carolina|south\ carolina|united\ kingdom|czech\ republic|guinea\ bissau|united\ states|massachusetts|new\ hampshire|west\ virginia|great\ britain|dar\ es\ salaam|burkina\ faso|cote\ divoire|sierra\ leone|south\ africa|north\ dakota|pennsylvania|rhode\ island|south\ dakota|saudi\ arabia|ivory\ coast|south\ sudan|connecticut|mississippi|puerto\ rico|el\ salvador|deutschland|netherlands|switzerland|south\ korea|afghanistan|philippines|timor\ leste|new\ zealand|cabo\ verde|cape\ verde|the\ gambia|madagascar|mauritania|mozambique|seychelles|somaliland|tanganyika|california|new\ jersey|new\ mexico|washington|costa\ rica|luxembourg|montenegro|azerbaijan|bangladesh|kazakhstan|uzbekistan|kyrgyzstan|tajikistan|swaziland|mauritius|louisiana|minnesota|tennessee|wisconsin|argentina|venezuela|guatemala|nicaragua|macedonia|lithuania|hong\ kong|sri\ lanka|palestine|west\ bank|singapore|indonesia|australia|ruhengeri|rwinkwavu|bujumbura|botswana|cameroon|cameroun|dr\ congo|rd\ congo|djibouti|eswatini|ethiopia|sao\ tome|tanzania|zanzibar|zimbabwe|arkansas|colorado|delaware|illinois|kentucky|maryland|michigan|missouri|nebraska|new\ york|oklahoma|virginia|scotland|colombia|paraguay|honduras|trinidad|barbados|portugal|slovakia|bulgaria|slovenia|pr\ china|mongolia|pakistan|thailand|viet\ nam|cambodia|malaysia|kalisizo|morogoro|bagamoyo|algeria|burundi|comoros|eritrea|lesotho|liberia|morocco|namibia|nigeria|senegal|somalia|tunisia|alabama|arizona|florida|indiana|montana|vermont|wyoming|england|ecuador|bolivia|uruguay|jamaica|ireland|germany|holland|belgium|schweiz|austria|denmark|finland|iceland|czechia|hungary|romania|croatia|albania|estonia|ukraine|belarus|moldova|turkiye|georgia|armenia|lebanon|bahrain|vietnam|lao\ pdr|myanmar|musanze|nairobi|eldoret|mombasa|kericho|kampala|entebbe|mbarara|ifakara|angola|gambia|guinea|guinee|malawi|rwanda|uganda|zambia|alaska|hawaii|kansas|nevada|oregon|canada|mexico|brazil|brasil|panama|france|suisse|italia|espana|sweden|norway|poland|greece|serbia|bosnia|kosovo|latvia|russia|cyprus|turkey|taiwan|bhutan|israel|jordan|kuwait|kigali|butare|butaro|kisumu|kilifi|nakuru|masaka|mwanza|arusha|dodoma|muheza|gitega|benin|zaire|congo|egypt|gabon|ghana|kenya|libya|maroc|niger|sudan|idaho|maine|texas|wales|chile|haiti|italy|spain|malta|china|japan|korea|india|nepal|syria|yemen|qatar|burma|thika|jinja|mbale|moshi|ngozi|chad|mali|togo|iowa|ohio|utah|peru|cuba|iran|iraq|gaza|oman|laos|fiji|huye|gulu|drc|rsa|usa|uae|uk)\b, 1), lambdafunction(element_at(map(keys: [algeria,angola,benin,botswana,burkina faso,burundi,cabo verde,cape verde,cameroon,cameroun,central african republic,chad,comoros,democratic republic of the congo,democratic republic of congo,dr congo,drc,rd congo,congo kinshasa,zaire,republic of the congo,republic of congo,congo brazzaville,congo,cote divoire,ivory coast,djibouti,egypt,equatorial guinea,eritrea,eswatini,swaziland,ethiopia,gabon,the gambia,gambia,ghana,guinea,guinee,guinea bissau,kenya,lesotho,liberia,libya,madagascar,malawi,mali,mauritania,mauritius,morocco,maroc,mozambique,namibia,niger,nigeria,rwanda,sao tome and principe,sao tome,senegal,seychelles,sierra leone,somalia,somaliland,south africa,rsa,south sudan,sudan,tanzania,united republic of tanzania,zanzibar,tanganyika,togo,tunisia,uganda,zambia,zimbabwe,usa,united states,united states of america,alabama,alaska,arizona,arkansas,california,colorado,connecticut,delaware,florida,hawaii,idaho,illinois,indiana,iowa,kansas,kentucky,louisiana,maine,maryland,massachusetts,michigan,minnesota,mississippi,missouri,montana,nebraska,nevada,new hampshire,new jersey,new mexico,new york,north carolina,north dakota,ohio,oklahoma,oregon,pennsylvania,rhode island,south carolina,south dakota,tennessee,texas,utah,vermont,virginia,washington,west virginia,wisconsin,wyoming,puerto rico,uk,united kingdom,england,scotland,wales,northern ireland,great britain,canada,mexico,brazil,brasil,argentina,chile,colombia,peru,ecuador,bolivia,venezuela,uruguay,paraguay,cuba,haiti,dominican republic,jamaica,guatemala,honduras,nicaragua,costa rica,panama,el salvador,trinidad and tobago,trinidad,barbados,ireland,france,germany,deutschland,netherlands,the netherlands,holland,belgium,luxembourg,switzerland,suisse,schweiz,austria,italy,italia,spain,espana,portugal,denmark,sweden,norway,finland,iceland,poland,czech republic,czechia,slovakia,hungary,romania,bulgaria,greece,croatia,serbia,slovenia,bosnia and herzegovina,bosnia,albania,north macedonia,macedonia,montenegro,kosovo,estonia,latvia,lithuania,ukraine,belarus,russia,russian federation,moldova,cyprus,malta,turkey,turkiye,georgia,armenia,azerbaijan,china,peoples republic of china,pr china,hong kong,taiwan,japan,south korea,republic of korea,korea,mongolia,india,pakistan,bangladesh,sri lanka,nepal,bhutan,afghanistan,iran,iraq,israel,palestine,west bank,gaza,jordan,lebanon,syria,saudi arabia,yemen,oman,united arab emirates,uae,qatar,kuwait,bahrain,kazakhstan,uzbekistan,kyrgyzstan,tajikistan,thailand,vietnam,viet nam,cambodia,laos,lao pdr,myanmar,burma,malaysia,singapore,indonesia,philippines,timor leste,australia,new zealand,papua new guinea,fiji,kigali,butare,huye,musanze,ruhengeri,butaro,rwinkwavu,nairobi,kisumu,kilifi,eldoret,mombasa,kericho,thika,nakuru,kampala,entebbe,mbarara,gulu,jinja,mbale,kalisizo,masaka,dar es salaam,moshi,mwanza,ifakara,arusha,dodoma,morogoro,bagamoyo,muheza,bujumbura,gitega,ngozi], values: [Algeria,Angola,Benin,Botswana,Burkina Faso,Burundi,Cabo Verde,Cabo Verde,Cameroon,Cameroon,Central African Republic,Chad,Comoros,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,Congo,Congo,Congo,Congo,Cote d'Ivoire,Cote d'Ivoire,Djibouti,Egypt,Equatorial Guinea,Eritrea,Eswatini,Eswatini,Ethiopia,Gabon,Gambia,Gambia,Ghana,Guinea,Guinea,Guinea-Bissau,Kenya,Lesotho,Liberia,Libya,Madagascar,Malawi,Mali,Mauritania,Mauritius,Morocco,Morocco,Mozambique,Namibia,Niger,Nigeria,Rwanda,Sao Tome and Principe,Sao Tome and Principe,Senegal,Seychelles,Sierra Leone,Somalia,Somalia,South Africa,South Africa,South Sudan,Sudan,Tanzania,Tanzania,Tanzania,Tanzania,Togo,Tunisia,Uganda,Zambia,Zimbabwe,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,Canada,Mexico,Brazil,Brazil,Argentina,Chile,Colombia,Peru,Ecuador,Bolivia,Venezuela,Uruguay,Paraguay,Cuba,Haiti,Dominican Republic,Jamaica,Guatemala,Honduras,Nicaragua,Costa Rica,Panama,El Salvador,Trinidad and Tobago,Trinidad and Tobago,Barbados,Ireland,France,Germany,Germany,Netherlands,Netherlands,Netherlands,Belgium,Luxembourg,Switzerland,Switzerland,Switzerland,Austria,Italy,Italy,Spain,Spain,Portugal,Denmark,Sweden,Norway,Finland,Iceland,Poland,Czechia,Czechia,Slovakia,Hungary,Romania,Bulgaria,Greece,Croatia,Serbia,Slovenia,Bosnia and Herzegovina,Bosnia and Herzegovina,Albania,North Macedonia,North Macedonia,Montenegro,Kosovo,Estonia,Latvia,Lithuania,Ukraine,Belarus,Russia,Russia,Moldova,Cyprus,Malta,Turkey,Turkey,Georgia,Armenia,Azerbaijan,China,China,China,Hong Kong,Taiwan,Japan,South Korea,South Korea,South Korea,Mongolia,India,Pakistan,Bangladesh,Sri Lanka,Nepal,Bhutan,Afghanistan,Iran,Iraq,Israel,Palestine,Palestine,Palestine,Jordan,Lebanon,Syria,Saudi Arabia,Yemen,Oman,United Arab Emirates,United Arab Emirates,Qatar,Kuwait,Bahrain,Kazakhstan,Uzbekistan,Kyrgyzstan,Tajikistan,Thailand,Vietnam,Vietnam,Cambodia,Laos,Laos,Myanmar,Myanmar,Malaysia,Singapore,Indonesia,Philippines,Timor-Leste,Australia,New Zealand,Papua New Guinea,Fiji,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Burundi,Burundi,Burundi]), lambda x_5#1508, None, true), lambda x_5#1508, false)), [United States]) ELSE transform(regexp_extract_all(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(affiliation#1504), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None), \b(democratic\ republic\ of\ the\ congo|democratic\ republic\ of\ congo|united\ republic\ of\ tanzania|peoples\ republic\ of\ china|central\ african\ republic|united\ states\ of\ america|bosnia\ and\ herzegovina|republic\ of\ the\ congo|sao\ tome\ and\ principe|united\ arab\ emirates|trinidad\ and\ tobago|dominican\ republic|russian\ federation|republic\ of\ congo|congo\ brazzaville|equatorial\ guinea|republic\ of\ korea|northern\ ireland|papua\ new\ guinea|the\ netherlands|north\ macedonia|congo\ kinshasa|north\ carolina|south\ carolina|united\ kingdom|czech\ republic|guinea\ bissau|united\ states|massachusetts|new\ hampshire|west\ virginia|great\ britain|dar\ es\ salaam|burkina\ faso|cote\ divoire|sierra\ leone|south\ africa|north\ dakota|pennsylvania|rhode\ island|south\ dakota|saudi\ arabia|ivory\ coast|south\ sudan|connecticut|mississippi|puerto\ rico|el\ salvador|deutschland|netherlands|switzerland|south\ korea|afghanistan|philippines|timor\ leste|new\ zealand|cabo\ verde|cape\ verde|the\ gambia|madagascar|mauritania|mozambique|seychelles|somaliland|tanganyika|california|new\ jersey|new\ mexico|washington|costa\ rica|luxembourg|montenegro|azerbaijan|bangladesh|kazakhstan|uzbekistan|kyrgyzstan|tajikistan|swaziland|mauritius|louisiana|minnesota|tennessee|wisconsin|argentina|venezuela|guatemala|nicaragua|macedonia|lithuania|hong\ kong|sri\ lanka|palestine|west\ bank|singapore|indonesia|australia|ruhengeri|rwinkwavu|bujumbura|botswana|cameroon|cameroun|dr\ congo|rd\ congo|djibouti|eswatini|ethiopia|sao\ tome|tanzania|zanzibar|zimbabwe|arkansas|colorado|delaware|illinois|kentucky|maryland|michigan|missouri|nebraska|new\ york|oklahoma|virginia|scotland|colombia|paraguay|honduras|trinidad|barbados|portugal|slovakia|bulgaria|slovenia|pr\ china|mongolia|pakistan|thailand|viet\ nam|cambodia|malaysia|kalisizo|morogoro|bagamoyo|algeria|burundi|comoros|eritrea|lesotho|liberia|morocco|namibia|nigeria|senegal|somalia|tunisia|alabama|arizona|florida|indiana|montana|vermont|wyoming|england|ecuador|bolivia|uruguay|jamaica|ireland|germany|holland|belgium|schweiz|austria|denmark|finland|iceland|czechia|hungary|romania|croatia|albania|estonia|ukraine|belarus|moldova|turkiye|georgia|armenia|lebanon|bahrain|vietnam|lao\ pdr|myanmar|musanze|nairobi|eldoret|mombasa|kericho|kampala|entebbe|mbarara|ifakara|angola|gambia|guinea|guinee|malawi|rwanda|uganda|zambia|alaska|hawaii|kansas|nevada|oregon|canada|mexico|brazil|brasil|panama|france|suisse|italia|espana|sweden|norway|poland|greece|serbia|bosnia|kosovo|latvia|russia|cyprus|turkey|taiwan|bhutan|israel|jordan|kuwait|kigali|butare|butaro|kisumu|kilifi|nakuru|masaka|mwanza|arusha|dodoma|muheza|gitega|benin|zaire|congo|egypt|gabon|ghana|kenya|libya|maroc|niger|sudan|idaho|maine|texas|wales|chile|haiti|italy|spain|malta|china|japan|korea|india|nepal|syria|yemen|qatar|burma|thika|jinja|mbale|moshi|ngozi|chad|mali|togo|iowa|ohio|utah|peru|cuba|iran|iraq|gaza|oman|laos|fiji|huye|gulu|drc|rsa|usa|uae|uk)\b, 1), lambdafunction(element_at(map(keys: [algeria,angola,benin,botswana,burkina faso,burundi,cabo verde,cape verde,cameroon,cameroun,central african republic,chad,comoros,democratic republic of the congo,democratic republic of congo,dr congo,drc,rd congo,congo kinshasa,zaire,republic of the congo,republic of congo,congo brazzaville,congo,cote divoire,ivory coast,djibouti,egypt,equatorial guinea,eritrea,eswatini,swaziland,ethiopia,gabon,the gambia,gambia,ghana,guinea,guinee,guinea bissau,kenya,lesotho,liberia,libya,madagascar,malawi,mali,mauritania,mauritius,morocco,maroc,mozambique,namibia,niger,nigeria,rwanda,sao tome and principe,sao tome,senegal,seychelles,sierra leone,somalia,somaliland,south africa,rsa,south sudan,sudan,tanzania,united republic of tanzania,zanzibar,tanganyika,togo,tunisia,uganda,zambia,zimbabwe,usa,united states,united states of america,alabama,alaska,arizona,arkansas,california,colorado,connecticut,delaware,florida,hawaii,idaho,illinois,indiana,iowa,kansas,kentucky,louisiana,maine,maryland,massachusetts,michigan,minnesota,mississippi,missouri,montana,nebraska,nevada,new hampshire,new jersey,new mexico,new york,north carolina,north dakota,ohio,oklahoma,oregon,pennsylvania,rhode island,south carolina,south dakota,tennessee,texas,utah,vermont,virginia,washington,west virginia,wisconsin,wyoming,puerto rico,uk,united kingdom,england,scotland,wales,northern ireland,great britain,canada,mexico,brazil,brasil,argentina,chile,colombia,peru,ecuador,bolivia,venezuela,uruguay,paraguay,cuba,haiti,dominican republic,jamaica,guatemala,honduras,nicaragua,costa rica,panama,el salvador,trinidad and tobago,trinidad,barbados,ireland,france,germany,deutschland,netherlands,the netherlands,holland,belgium,luxembourg,switzerland,suisse,schweiz,austria,italy,italia,spain,espana,portugal,denmark,sweden,norway,finland,iceland,poland,czech republic,czechia,slovakia,hungary,romania,bulgaria,greece,croatia,serbia,slovenia,bosnia and herzegovina,bosnia,albania,north macedonia,macedonia,montenegro,kosovo,estonia,latvia,lithuania,ukraine,belarus,russia,russian federation,moldova,cyprus,malta,turkey,turkiye,georgia,armenia,azerbaijan,china,peoples republic of china,pr china,hong kong,taiwan,japan,south korea,republic of korea,korea,mongolia,india,pakistan,bangladesh,sri lanka,nepal,bhutan,afghanistan,iran,iraq,israel,palestine,west bank,gaza,jordan,lebanon,syria,saudi arabia,yemen,oman,united arab emirates,uae,qatar,kuwait,bahrain,kazakhstan,uzbekistan,kyrgyzstan,tajikistan,thailand,vietnam,viet nam,cambodia,laos,lao pdr,myanmar,burma,malaysia,singapore,indonesia,philippines,timor leste,australia,new zealand,papua new guinea,fiji,kigali,butare,huye,musanze,ruhengeri,butaro,rwinkwavu,nairobi,kisumu,kilifi,eldoret,mombasa,kericho,thika,nakuru,kampala,entebbe,mbarara,gulu,jinja,mbale,kalisizo,masaka,dar es salaam,moshi,mwanza,ifakara,arusha,dodoma,morogoro,bagamoyo,muheza,bujumbura,gitega,ngozi], values: [Algeria,Angola,Benin,Botswana,Burkina Faso,Burundi,Cabo Verde,Cabo Verde,Cameroon,Cameroon,Central African Republic,Chad,Comoros,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,Congo,Congo,Congo,Congo,Cote d'Ivoire,Cote d'Ivoire,Djibouti,Egypt,Equatorial Guinea,Eritrea,Eswatini,Eswatini,Ethiopia,Gabon,Gambia,Gambia,Ghana,Guinea,Guinea,Guinea-Bissau,Kenya,Lesotho,Liberia,Libya,Madagascar,Malawi,Mali,Mauritania,Mauritius,Morocco,Morocco,Mozambique,Namibia,Niger,Nigeria,Rwanda,Sao Tome and Principe,Sao Tome and Principe,Senegal,Seychelles,Sierra Leone,Somalia,Somalia,South Africa,South Africa,South Sudan,Sudan,Tanzania,Tanzania,Tanzania,Tanzania,Togo,Tunisia,Uganda,Zambia,Zimbabwe,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,Canada,Mexico,Brazil,Brazil,Argentina,Chile,Colombia,Peru,Ecuador,Bolivia,Venezuela,Uruguay,Paraguay,Cuba,Haiti,Dominican Republic,Jamaica,Guatemala,Honduras,Nicaragua,Costa Rica,Panama,El Salvador,Trinidad and Tobago,Trinidad and Tobago,Barbados,Ireland,France,Germany,Germany,Netherlands,Netherlands,Netherlands,Belgium,Luxembourg,Switzerland,Switzerland,Switzerland,Austria,Italy,Italy,Spain,Spain,Portugal,Denmark,Sweden,Norway,Finland,Iceland,Poland,Czechia,Czechia,Slovakia,Hungary,Romania,Bulgaria,Greece,Croatia,Serbia,Slovenia,Bosnia and Herzegovina,Bosnia and Herzegovina,Albania,North Macedonia,North Macedonia,Montenegro,Kosovo,Estonia,Latvia,Lithuania,Ukraine,Belarus,Russia,Russia,Moldova,Cyprus,Malta,Turkey,Turkey,Georgia,Armenia,Azerbaijan,China,China,China,Hong Kong,Taiwan,Japan,South Korea,South Korea,South Korea,Mongolia,India,Pakistan,Bangladesh,Sri Lanka,Nepal,Bhutan,Afghanistan,Iran,Iraq,Israel,Palestine,Palestine,Palestine,Jordan,Lebanon,Syria,Saudi Arabia,Yemen,Oman,United Arab Emirates,United Arab Emirates,Qatar,Kuwait,Bahrain,Kazakhstan,Uzbekistan,Kyrgyzstan,Tajikistan,Thailand,Vietnam,Vietnam,Cambodia,Laos,Laos,Myanmar,Myanmar,Malaysia,Singapore,Indonesia,Philippines,Timor-Leste,Australia,New Zealand,Papua New Guinea,Fiji,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Burundi,Burundi,Burundi]), lambda x_5#1509, None, true), lambda x_5#1509, false)) END, lambdafunction(isnotnull(lambda x_6#1510), lambda x_6#1510, false))), lambdafunction(if ((isnull(lambda left#1511) AND isnull(lambda right#1512))) 0 else if (isnull(lambda left#1511)) 1 else if (isnull(lambda right#1512)) -1 else if ((lambda left#1511 < lambda right#1512)) -1 else if ((lambda left#1511 > lambda right#1512)) 1 else 0, lambda left#1511, lambda right#1512, false), false) AS countries#1507]
+
+(15) ResultQueryStage
+Output [3]: [affiliation#1504, aff_id#1506, countries#1507]
+Arguments: 1
+
+(16) Filter
+Input [1]: [affiliations#60]
+Condition : ((size(affiliations#60, false) > 0) AND isnotnull(affiliations#60))
+
+(17) Generate
+Input [1]: [affiliations#60]
+Arguments: explode(affiliations#60), false, [affiliation#1504]
+
+(18) HashAggregate
+Input [1]: [affiliation#1504]
+Keys [1]: [affiliation#1504]
+Functions: []
+Aggregate Attributes: []
+Results [1]: [affiliation#1504]
+
+(19) Exchange
+Input [1]: [affiliation#1504]
+Arguments: hashpartitioning(affiliation#1504, 16), ENSURE_REQUIREMENTS, [plan_id=1137]
+
+(20) HashAggregate
+Input [1]: [affiliation#1504]
+Keys [1]: [affiliation#1504]
+Functions: []
+Aggregate Attributes: []
+Results [3]: [affiliation#1504, substr(sha2(cast(affiliation#1504 as binary), 256), 1, 16) AS aff_id#1506, array_sort(array_distinct(filter(CASE WHEN NOT (regexp_extract(affiliation#1504, ,\s*(AL|AK|AZ|AR|CA|CO|CT|DE|DC|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\.?\s*(\d{5}(-\d{4})?)?\s*\.?\s*$, 1) = ) THEN array_union(transform(regexp_extract_all(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(affiliation#1504), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None), \b(democratic\ republic\ of\ the\ congo|democratic\ republic\ of\ congo|united\ republic\ of\ tanzania|peoples\ republic\ of\ china|central\ african\ republic|united\ states\ of\ america|bosnia\ and\ herzegovina|republic\ of\ the\ congo|sao\ tome\ and\ principe|united\ arab\ emirates|trinidad\ and\ tobago|dominican\ republic|russian\ federation|republic\ of\ congo|congo\ brazzaville|equatorial\ guinea|republic\ of\ korea|northern\ ireland|papua\ new\ guinea|the\ netherlands|north\ macedonia|congo\ kinshasa|north\ carolina|south\ carolina|united\ kingdom|czech\ republic|guinea\ bissau|united\ states|massachusetts|new\ hampshire|west\ virginia|great\ britain|dar\ es\ salaam|burkina\ faso|cote\ divoire|sierra\ leone|south\ africa|north\ dakota|pennsylvania|rhode\ island|south\ dakota|saudi\ arabia|ivory\ coast|south\ sudan|connecticut|mississippi|puerto\ rico|el\ salvador|deutschland|netherlands|switzerland|south\ korea|afghanistan|philippines|timor\ leste|new\ zealand|cabo\ verde|cape\ verde|the\ gambia|madagascar|mauritania|mozambique|seychelles|somaliland|tanganyika|california|new\ jersey|new\ mexico|washington|costa\ rica|luxembourg|montenegro|azerbaijan|bangladesh|kazakhstan|uzbekistan|kyrgyzstan|tajikistan|swaziland|mauritius|louisiana|minnesota|tennessee|wisconsin|argentina|venezuela|guatemala|nicaragua|macedonia|lithuania|hong\ kong|sri\ lanka|palestine|west\ bank|singapore|indonesia|australia|ruhengeri|rwinkwavu|bujumbura|botswana|cameroon|cameroun|dr\ congo|rd\ congo|djibouti|eswatini|ethiopia|sao\ tome|tanzania|zanzibar|zimbabwe|arkansas|colorado|delaware|illinois|kentucky|maryland|michigan|missouri|nebraska|new\ york|oklahoma|virginia|scotland|colombia|paraguay|honduras|trinidad|barbados|portugal|slovakia|bulgaria|slovenia|pr\ china|mongolia|pakistan|thailand|viet\ nam|cambodia|malaysia|kalisizo|morogoro|bagamoyo|algeria|burundi|comoros|eritrea|lesotho|liberia|morocco|namibia|nigeria|senegal|somalia|tunisia|alabama|arizona|florida|indiana|montana|vermont|wyoming|england|ecuador|bolivia|uruguay|jamaica|ireland|germany|holland|belgium|schweiz|austria|denmark|finland|iceland|czechia|hungary|romania|croatia|albania|estonia|ukraine|belarus|moldova|turkiye|georgia|armenia|lebanon|bahrain|vietnam|lao\ pdr|myanmar|musanze|nairobi|eldoret|mombasa|kericho|kampala|entebbe|mbarara|ifakara|angola|gambia|guinea|guinee|malawi|rwanda|uganda|zambia|alaska|hawaii|kansas|nevada|oregon|canada|mexico|brazil|brasil|panama|france|suisse|italia|espana|sweden|norway|poland|greece|serbia|bosnia|kosovo|latvia|russia|cyprus|turkey|taiwan|bhutan|israel|jordan|kuwait|kigali|butare|butaro|kisumu|kilifi|nakuru|masaka|mwanza|arusha|dodoma|muheza|gitega|benin|zaire|congo|egypt|gabon|ghana|kenya|libya|maroc|niger|sudan|idaho|maine|texas|wales|chile|haiti|italy|spain|malta|china|japan|korea|india|nepal|syria|yemen|qatar|burma|thika|jinja|mbale|moshi|ngozi|chad|mali|togo|iowa|ohio|utah|peru|cuba|iran|iraq|gaza|oman|laos|fiji|huye|gulu|drc|rsa|usa|uae|uk)\b, 1), lambdafunction(element_at(map(keys: [algeria,angola,benin,botswana,burkina faso,burundi,cabo verde,cape verde,cameroon,cameroun,central african republic,chad,comoros,democratic republic of the congo,democratic republic of congo,dr congo,drc,rd congo,congo kinshasa,zaire,republic of the congo,republic of congo,congo brazzaville,congo,cote divoire,ivory coast,djibouti,egypt,equatorial guinea,eritrea,eswatini,swaziland,ethiopia,gabon,the gambia,gambia,ghana,guinea,guinee,guinea bissau,kenya,lesotho,liberia,libya,madagascar,malawi,mali,mauritania,mauritius,morocco,maroc,mozambique,namibia,niger,nigeria,rwanda,sao tome and principe,sao tome,senegal,seychelles,sierra leone,somalia,somaliland,south africa,rsa,south sudan,sudan,tanzania,united republic of tanzania,zanzibar,tanganyika,togo,tunisia,uganda,zambia,zimbabwe,usa,united states,united states of america,alabama,alaska,arizona,arkansas,california,colorado,connecticut,delaware,florida,hawaii,idaho,illinois,indiana,iowa,kansas,kentucky,louisiana,maine,maryland,massachusetts,michigan,minnesota,mississippi,missouri,montana,nebraska,nevada,new hampshire,new jersey,new mexico,new york,north carolina,north dakota,ohio,oklahoma,oregon,pennsylvania,rhode island,south carolina,south dakota,tennessee,texas,utah,vermont,virginia,washington,west virginia,wisconsin,wyoming,puerto rico,uk,united kingdom,england,scotland,wales,northern ireland,great britain,canada,mexico,brazil,brasil,argentina,chile,colombia,peru,ecuador,bolivia,venezuela,uruguay,paraguay,cuba,haiti,dominican republic,jamaica,guatemala,honduras,nicaragua,costa rica,panama,el salvador,trinidad and tobago,trinidad,barbados,ireland,france,germany,deutschland,netherlands,the netherlands,holland,belgium,luxembourg,switzerland,suisse,schweiz,austria,italy,italia,spain,espana,portugal,denmark,sweden,norway,finland,iceland,poland,czech republic,czechia,slovakia,hungary,romania,bulgaria,greece,croatia,serbia,slovenia,bosnia and herzegovina,bosnia,albania,north macedonia,macedonia,montenegro,kosovo,estonia,latvia,lithuania,ukraine,belarus,russia,russian federation,moldova,cyprus,malta,turkey,turkiye,georgia,armenia,azerbaijan,china,peoples republic of china,pr china,hong kong,taiwan,japan,south korea,republic of korea,korea,mongolia,india,pakistan,bangladesh,sri lanka,nepal,bhutan,afghanistan,iran,iraq,israel,palestine,west bank,gaza,jordan,lebanon,syria,saudi arabia,yemen,oman,united arab emirates,uae,qatar,kuwait,bahrain,kazakhstan,uzbekistan,kyrgyzstan,tajikistan,thailand,vietnam,viet nam,cambodia,laos,lao pdr,myanmar,burma,malaysia,singapore,indonesia,philippines,timor leste,australia,new zealand,papua new guinea,fiji,kigali,butare,huye,musanze,ruhengeri,butaro,rwinkwavu,nairobi,kisumu,kilifi,eldoret,mombasa,kericho,thika,nakuru,kampala,entebbe,mbarara,gulu,jinja,mbale,kalisizo,masaka,dar es salaam,moshi,mwanza,ifakara,arusha,dodoma,morogoro,bagamoyo,muheza,bujumbura,gitega,ngozi], values: [Algeria,Angola,Benin,Botswana,Burkina Faso,Burundi,Cabo Verde,Cabo Verde,Cameroon,Cameroon,Central African Republic,Chad,Comoros,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,Congo,Congo,Congo,Congo,Cote d'Ivoire,Cote d'Ivoire,Djibouti,Egypt,Equatorial Guinea,Eritrea,Eswatini,Eswatini,Ethiopia,Gabon,Gambia,Gambia,Ghana,Guinea,Guinea,Guinea-Bissau,Kenya,Lesotho,Liberia,Libya,Madagascar,Malawi,Mali,Mauritania,Mauritius,Morocco,Morocco,Mozambique,Namibia,Niger,Nigeria,Rwanda,Sao Tome and Principe,Sao Tome and Principe,Senegal,Seychelles,Sierra Leone,Somalia,Somalia,South Africa,South Africa,South Sudan,Sudan,Tanzania,Tanzania,Tanzania,Tanzania,Togo,Tunisia,Uganda,Zambia,Zimbabwe,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,Canada,Mexico,Brazil,Brazil,Argentina,Chile,Colombia,Peru,Ecuador,Bolivia,Venezuela,Uruguay,Paraguay,Cuba,Haiti,Dominican Republic,Jamaica,Guatemala,Honduras,Nicaragua,Costa Rica,Panama,El Salvador,Trinidad and Tobago,Trinidad and Tobago,Barbados,Ireland,France,Germany,Germany,Netherlands,Netherlands,Netherlands,Belgium,Luxembourg,Switzerland,Switzerland,Switzerland,Austria,Italy,Italy,Spain,Spain,Portugal,Denmark,Sweden,Norway,Finland,Iceland,Poland,Czechia,Czechia,Slovakia,Hungary,Romania,Bulgaria,Greece,Croatia,Serbia,Slovenia,Bosnia and Herzegovina,Bosnia and Herzegovina,Albania,North Macedonia,North Macedonia,Montenegro,Kosovo,Estonia,Latvia,Lithuania,Ukraine,Belarus,Russia,Russia,Moldova,Cyprus,Malta,Turkey,Turkey,Georgia,Armenia,Azerbaijan,China,China,China,Hong Kong,Taiwan,Japan,South Korea,South Korea,South Korea,Mongolia,India,Pakistan,Bangladesh,Sri Lanka,Nepal,Bhutan,Afghanistan,Iran,Iraq,Israel,Palestine,Palestine,Palestine,Jordan,Lebanon,Syria,Saudi Arabia,Yemen,Oman,United Arab Emirates,United Arab Emirates,Qatar,Kuwait,Bahrain,Kazakhstan,Uzbekistan,Kyrgyzstan,Tajikistan,Thailand,Vietnam,Vietnam,Cambodia,Laos,Laos,Myanmar,Myanmar,Malaysia,Singapore,Indonesia,Philippines,Timor-Leste,Australia,New Zealand,Papua New Guinea,Fiji,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Burundi,Burundi,Burundi]), lambda x_5#1508, None, true), lambda x_5#1508, false)), [United States]) ELSE transform(regexp_extract_all(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(affiliation#1504), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None), \b(democratic\ republic\ of\ the\ congo|democratic\ republic\ of\ congo|united\ republic\ of\ tanzania|peoples\ republic\ of\ china|central\ african\ republic|united\ states\ of\ america|bosnia\ and\ herzegovina|republic\ of\ the\ congo|sao\ tome\ and\ principe|united\ arab\ emirates|trinidad\ and\ tobago|dominican\ republic|russian\ federation|republic\ of\ congo|congo\ brazzaville|equatorial\ guinea|republic\ of\ korea|northern\ ireland|papua\ new\ guinea|the\ netherlands|north\ macedonia|congo\ kinshasa|north\ carolina|south\ carolina|united\ kingdom|czech\ republic|guinea\ bissau|united\ states|massachusetts|new\ hampshire|west\ virginia|great\ britain|dar\ es\ salaam|burkina\ faso|cote\ divoire|sierra\ leone|south\ africa|north\ dakota|pennsylvania|rhode\ island|south\ dakota|saudi\ arabia|ivory\ coast|south\ sudan|connecticut|mississippi|puerto\ rico|el\ salvador|deutschland|netherlands|switzerland|south\ korea|afghanistan|philippines|timor\ leste|new\ zealand|cabo\ verde|cape\ verde|the\ gambia|madagascar|mauritania|mozambique|seychelles|somaliland|tanganyika|california|new\ jersey|new\ mexico|washington|costa\ rica|luxembourg|montenegro|azerbaijan|bangladesh|kazakhstan|uzbekistan|kyrgyzstan|tajikistan|swaziland|mauritius|louisiana|minnesota|tennessee|wisconsin|argentina|venezuela|guatemala|nicaragua|macedonia|lithuania|hong\ kong|sri\ lanka|palestine|west\ bank|singapore|indonesia|australia|ruhengeri|rwinkwavu|bujumbura|botswana|cameroon|cameroun|dr\ congo|rd\ congo|djibouti|eswatini|ethiopia|sao\ tome|tanzania|zanzibar|zimbabwe|arkansas|colorado|delaware|illinois|kentucky|maryland|michigan|missouri|nebraska|new\ york|oklahoma|virginia|scotland|colombia|paraguay|honduras|trinidad|barbados|portugal|slovakia|bulgaria|slovenia|pr\ china|mongolia|pakistan|thailand|viet\ nam|cambodia|malaysia|kalisizo|morogoro|bagamoyo|algeria|burundi|comoros|eritrea|lesotho|liberia|morocco|namibia|nigeria|senegal|somalia|tunisia|alabama|arizona|florida|indiana|montana|vermont|wyoming|england|ecuador|bolivia|uruguay|jamaica|ireland|germany|holland|belgium|schweiz|austria|denmark|finland|iceland|czechia|hungary|romania|croatia|albania|estonia|ukraine|belarus|moldova|turkiye|georgia|armenia|lebanon|bahrain|vietnam|lao\ pdr|myanmar|musanze|nairobi|eldoret|mombasa|kericho|kampala|entebbe|mbarara|ifakara|angola|gambia|guinea|guinee|malawi|rwanda|uganda|zambia|alaska|hawaii|kansas|nevada|oregon|canada|mexico|brazil|brasil|panama|france|suisse|italia|espana|sweden|norway|poland|greece|serbia|bosnia|kosovo|latvia|russia|cyprus|turkey|taiwan|bhutan|israel|jordan|kuwait|kigali|butare|butaro|kisumu|kilifi|nakuru|masaka|mwanza|arusha|dodoma|muheza|gitega|benin|zaire|congo|egypt|gabon|ghana|kenya|libya|maroc|niger|sudan|idaho|maine|texas|wales|chile|haiti|italy|spain|malta|china|japan|korea|india|nepal|syria|yemen|qatar|burma|thika|jinja|mbale|moshi|ngozi|chad|mali|togo|iowa|ohio|utah|peru|cuba|iran|iraq|gaza|oman|laos|fiji|huye|gulu|drc|rsa|usa|uae|uk)\b, 1), lambdafunction(element_at(map(keys: [algeria,angola,benin,botswana,burkina faso,burundi,cabo verde,cape verde,cameroon,cameroun,central african republic,chad,comoros,democratic republic of the congo,democratic republic of congo,dr congo,drc,rd congo,congo kinshasa,zaire,republic of the congo,republic of congo,congo brazzaville,congo,cote divoire,ivory coast,djibouti,egypt,equatorial guinea,eritrea,eswatini,swaziland,ethiopia,gabon,the gambia,gambia,ghana,guinea,guinee,guinea bissau,kenya,lesotho,liberia,libya,madagascar,malawi,mali,mauritania,mauritius,morocco,maroc,mozambique,namibia,niger,nigeria,rwanda,sao tome and principe,sao tome,senegal,seychelles,sierra leone,somalia,somaliland,south africa,rsa,south sudan,sudan,tanzania,united republic of tanzania,zanzibar,tanganyika,togo,tunisia,uganda,zambia,zimbabwe,usa,united states,united states of america,alabama,alaska,arizona,arkansas,california,colorado,connecticut,delaware,florida,hawaii,idaho,illinois,indiana,iowa,kansas,kentucky,louisiana,maine,maryland,massachusetts,michigan,minnesota,mississippi,missouri,montana,nebraska,nevada,new hampshire,new jersey,new mexico,new york,north carolina,north dakota,ohio,oklahoma,oregon,pennsylvania,rhode island,south carolina,south dakota,tennessee,texas,utah,vermont,virginia,washington,west virginia,wisconsin,wyoming,puerto rico,uk,united kingdom,england,scotland,wales,northern ireland,great britain,canada,mexico,brazil,brasil,argentina,chile,colombia,peru,ecuador,bolivia,venezuela,uruguay,paraguay,cuba,haiti,dominican republic,jamaica,guatemala,honduras,nicaragua,costa rica,panama,el salvador,trinidad and tobago,trinidad,barbados,ireland,france,germany,deutschland,netherlands,the netherlands,holland,belgium,luxembourg,switzerland,suisse,schweiz,austria,italy,italia,spain,espana,portugal,denmark,sweden,norway,finland,iceland,poland,czech republic,czechia,slovakia,hungary,romania,bulgaria,greece,croatia,serbia,slovenia,bosnia and herzegovina,bosnia,albania,north macedonia,macedonia,montenegro,kosovo,estonia,latvia,lithuania,ukraine,belarus,russia,russian federation,moldova,cyprus,malta,turkey,turkiye,georgia,armenia,azerbaijan,china,peoples republic of china,pr china,hong kong,taiwan,japan,south korea,republic of korea,korea,mongolia,india,pakistan,bangladesh,sri lanka,nepal,bhutan,afghanistan,iran,iraq,israel,palestine,west bank,gaza,jordan,lebanon,syria,saudi arabia,yemen,oman,united arab emirates,uae,qatar,kuwait,bahrain,kazakhstan,uzbekistan,kyrgyzstan,tajikistan,thailand,vietnam,viet nam,cambodia,laos,lao pdr,myanmar,burma,malaysia,singapore,indonesia,philippines,timor leste,australia,new zealand,papua new guinea,fiji,kigali,butare,huye,musanze,ruhengeri,butaro,rwinkwavu,nairobi,kisumu,kilifi,eldoret,mombasa,kericho,thika,nakuru,kampala,entebbe,mbarara,gulu,jinja,mbale,kalisizo,masaka,dar es salaam,moshi,mwanza,ifakara,arusha,dodoma,morogoro,bagamoyo,muheza,bujumbura,gitega,ngozi], values: [Algeria,Angola,Benin,Botswana,Burkina Faso,Burundi,Cabo Verde,Cabo Verde,Cameroon,Cameroon,Central African Republic,Chad,Comoros,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,DR Congo,Congo,Congo,Congo,Congo,Cote d'Ivoire,Cote d'Ivoire,Djibouti,Egypt,Equatorial Guinea,Eritrea,Eswatini,Eswatini,Ethiopia,Gabon,Gambia,Gambia,Ghana,Guinea,Guinea,Guinea-Bissau,Kenya,Lesotho,Liberia,Libya,Madagascar,Malawi,Mali,Mauritania,Mauritius,Morocco,Morocco,Mozambique,Namibia,Niger,Nigeria,Rwanda,Sao Tome and Principe,Sao Tome and Principe,Senegal,Seychelles,Sierra Leone,Somalia,Somalia,South Africa,South Africa,South Sudan,Sudan,Tanzania,Tanzania,Tanzania,Tanzania,Togo,Tunisia,Uganda,Zambia,Zimbabwe,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United States,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,United Kingdom,Canada,Mexico,Brazil,Brazil,Argentina,Chile,Colombia,Peru,Ecuador,Bolivia,Venezuela,Uruguay,Paraguay,Cuba,Haiti,Dominican Republic,Jamaica,Guatemala,Honduras,Nicaragua,Costa Rica,Panama,El Salvador,Trinidad and Tobago,Trinidad and Tobago,Barbados,Ireland,France,Germany,Germany,Netherlands,Netherlands,Netherlands,Belgium,Luxembourg,Switzerland,Switzerland,Switzerland,Austria,Italy,Italy,Spain,Spain,Portugal,Denmark,Sweden,Norway,Finland,Iceland,Poland,Czechia,Czechia,Slovakia,Hungary,Romania,Bulgaria,Greece,Croatia,Serbia,Slovenia,Bosnia and Herzegovina,Bosnia and Herzegovina,Albania,North Macedonia,North Macedonia,Montenegro,Kosovo,Estonia,Latvia,Lithuania,Ukraine,Belarus,Russia,Russia,Moldova,Cyprus,Malta,Turkey,Turkey,Georgia,Armenia,Azerbaijan,China,China,China,Hong Kong,Taiwan,Japan,South Korea,South Korea,South Korea,Mongolia,India,Pakistan,Bangladesh,Sri Lanka,Nepal,Bhutan,Afghanistan,Iran,Iraq,Israel,Palestine,Palestine,Palestine,Jordan,Lebanon,Syria,Saudi Arabia,Yemen,Oman,United Arab Emirates,United Arab Emirates,Qatar,Kuwait,Bahrain,Kazakhstan,Uzbekistan,Kyrgyzstan,Tajikistan,Thailand,Vietnam,Vietnam,Cambodia,Laos,Laos,Myanmar,Myanmar,Malaysia,Singapore,Indonesia,Philippines,Timor-Leste,Australia,New Zealand,Papua New Guinea,Fiji,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Rwanda,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Kenya,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Uganda,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Tanzania,Burundi,Burundi,Burundi]), lambda x_5#1509, None, true), lambda x_5#1509, false)) END, lambdafunction(isnotnull(lambda x_6#1510), lambda x_6#1510, false))), lambdafunction(if ((isnull(lambda left#1511) AND isnull(lambda right#1512))) 0 else if (isnull(lambda left#1511)) 1 else if (isnull(lambda right#1512)) -1 else if ((lambda left#1511 < lambda right#1512)) -1 else if ((lambda left#1511 > lambda right#1512)) 1 else 0, lambda left#1511, lambda right#1512, false), false) AS countries#1507]
+
+(21) AdaptiveSparkPlan
+Output [3]: [affiliation#1504, aff_id#1506, countries#1507]
+Arguments: isFinalPlan=true
+
+(22) TableCacheQueryStage
+Output [3]: [affiliation#1504, aff_id#1506, countries#1507]
+Arguments: 0
+
+(23) Generate [codegen id : 1]
+Input [3]: [affiliation#1504, aff_id#1506, countries#1507]
+Arguments: explode(split(affiliation#1504, [,;()], -1)), [aff_id#1506, countries#1507], false, [part#1514]
+
+(24) Filter [codegen id : 1]
+Input [3]: [aff_id#1506, countries#1507, part#1514]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(regexp_replace(part#1514, ^\s*(\d+|[a-z]|[*†‡§‖¶#]+)\s+(?=[A-Z]), , 1)), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(25) Project [codegen id : 1]
+Output [3]: [aff_id#1506, countries#1507, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(regexp_replace(part#1514, ^\s*(\d+|[a-z]|[*†‡§‖¶#]+)\s+(?=[A-Z]), , 1)), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS part_norm#1516]
+Input [3]: [aff_id#1506, countries#1507, part#1514]
+
+(26) HashAggregate [codegen id : 1]
+Input [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Keys [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Functions: []
+Aggregate Attributes: []
+Results [3]: [aff_id#1506, countries#1507, part_norm#1516]
+
+(27) Exchange
+Input [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Arguments: hashpartitioning(aff_id#1506, countries#1507, part_norm#1516, 16), ENSURE_REQUIREMENTS, [plan_id=1279]
+
+(28) ShuffleQueryStage
+Output [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Arguments: 1
+
+(29) HashAggregate [codegen id : 2]
+Input [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Keys [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Functions: []
+Aggregate Attributes: []
+Results [3]: [aff_id#1506, countries#1507, part_norm#1516]
+
+(30) ResultQueryStage
+Output [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Arguments: 2
+
+(31) Generate
+Input [3]: [affiliation#1504, aff_id#1506, countries#1507]
+Arguments: explode(split(affiliation#1504, [,;()], -1)), [aff_id#1506, countries#1507], false, [part#1514]
+
+(32) Filter
+Input [3]: [aff_id#1506, countries#1507, part#1514]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(regexp_replace(part#1514, ^\s*(\d+|[a-z]|[*†‡§‖¶#]+)\s+(?=[A-Z]), , 1)), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(33) Project
+Output [3]: [aff_id#1506, countries#1507, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(regexp_replace(part#1514, ^\s*(\d+|[a-z]|[*†‡§‖¶#]+)\s+(?=[A-Z]), , 1)), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS part_norm#1516]
+Input [3]: [aff_id#1506, countries#1507, part#1514]
+
+(34) HashAggregate
+Input [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Keys [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Functions: []
+Aggregate Attributes: []
+Results [3]: [aff_id#1506, countries#1507, part_norm#1516]
+
+(35) Exchange
+Input [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Arguments: hashpartitioning(aff_id#1506, countries#1507, part_norm#1516, 16), ENSURE_REQUIREMENTS, [plan_id=1164]
+
+(36) HashAggregate
+Input [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Keys [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Functions: []
+Aggregate Attributes: []
+Results [3]: [aff_id#1506, countries#1507, part_norm#1516]
+
+(37) AdaptiveSparkPlan
+Output [3]: [aff_id#1506, countries#1507, part_norm#1516]
+Arguments: isFinalPlan=true
+
+(38) InMemoryTableScan
+Output [4]: [institution_id#194, alias_norm#244, inst_countries#90, strict#285]
+Arguments: [institution_id#194, alias_norm#244, inst_countries#90, strict#285], [isnotnull(alias_norm#244)]
+
+(39) InMemoryRelation
+Arguments: [institution_id#194, alias_norm#244, alias#196, kind#198, inst_country#281, inst_countries#90, ambiguous#282, alias_words#283, strict#285], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(40) Scan csv 
+Output [3]: [institution_id#194, alias#196, kind#198]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/institution_aliases.csv]
+PushedFilters: [IsNotNull(institution_id)]
+ReadSchema: struct<institution_id:string,alias:string,kind:string>
+
+(41) Filter [codegen id : 1]
+Input [3]: [institution_id#194, alias#196, kind#198]
+Condition : ((length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#196), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2) AND isnotnull(institution_id#194))
+
+(42) Project [codegen id : 1]
+Output [4]: [institution_id#194, alias#196, kind#198, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#196), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#244]
+Input [3]: [institution_id#194, alias#196, kind#198]
+
+(43) Scan csv 
+Output [2]: [institution_id#218, aliases#224]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/reference/manual_institutions.csv]
+PushedFilters: [IsNotNull(institution_id)]
+ReadSchema: struct<institution_id:string,aliases:string>
+
+(44) Filter
+Input [2]: [institution_id#218, aliases#224]
+Condition : isnotnull(institution_id#218)
+
+(45) Generate
+Input [2]: [institution_id#218, aliases#224]
+Arguments: explode(filter(split(coalesce(aliases#224, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_2#228 = ), lambda x_2#228, false))), [institution_id#218], false, [alias#229]
+
+(46) Filter
+Input [2]: [institution_id#218, alias#229]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#229), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(47) Project
+Output [4]: [institution_id#218, alias#229, manual name AS kind#227, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#229), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#374]
+Input [2]: [institution_id#218, alias#229]
+
+(48) Scan csv 
+Output [2]: [institution_id#235, country_aliases#242]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/reference/manual_institutions.csv]
+PushedFilters: [IsNotNull(institution_id)]
+ReadSchema: struct<institution_id:string,country_aliases:string>
+
+(49) Filter
+Input [2]: [institution_id#235, country_aliases#242]
+Condition : isnotnull(institution_id#235)
+
+(50) Generate
+Input [2]: [institution_id#235, country_aliases#242]
+Arguments: explode(filter(split(coalesce(country_aliases#242, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_3#233 = ), lambda x_3#233, false))), [institution_id#235], false, [alias#234]
+
+(51) Filter
+Input [2]: [institution_id#235, alias#234]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#234), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(52) Project
+Output [4]: [institution_id#235, alias#234, manual country alias AS kind#232, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#234), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#375]
+Input [2]: [institution_id#235, alias#234]
+
+(53) Union [codegen id : 1]
+
+(54) Sort [codegen id : 1]
+Input [4]: [institution_id#194, alias#196, kind#198, alias_norm#244]
+Arguments: [institution_id#194 ASC NULLS FIRST, alias_norm#244 ASC NULLS FIRST], false, 0
+
+(55) SortAggregate
+Input [4]: [institution_id#194, alias#196, kind#198, alias_norm#244]
+Keys [2]: [institution_id#194, alias_norm#244]
+Functions [2]: [partial_first(alias#196, false), partial_first(kind#198, false)]
+Aggregate Attributes [4]: [first#418, valueSet#419, first#420, valueSet#421]
+Results [6]: [institution_id#194, alias_norm#244, first#422, valueSet#423, first#424, valueSet#425]
+
+(56) Exchange
+Input [6]: [institution_id#194, alias_norm#244, first#422, valueSet#423, first#424, valueSet#425]
+Arguments: hashpartitioning(institution_id#194, alias_norm#244, 16), ENSURE_REQUIREMENTS, [plan_id=638]
+
+(57) ShuffleQueryStage
+Output [6]: [institution_id#194, alias_norm#244, first#422, valueSet#423, first#424, valueSet#425]
+Arguments: 0
+
+(58) Sort [codegen id : 6]
+Input [6]: [institution_id#194, alias_norm#244, first#422, valueSet#423, first#424, valueSet#425]
+Arguments: [institution_id#194 ASC NULLS FIRST, alias_norm#244 ASC NULLS FIRST], false, 0
+
+(59) SortAggregate
+Input [6]: [institution_id#194, alias_norm#244, first#422, valueSet#423, first#424, valueSet#425]
+Keys [2]: [institution_id#194, alias_norm#244]
+Functions [2]: [first(alias#196, false), first(kind#198, false)]
+Aggregate Attributes [2]: [first(alias#196)()#366, first(kind#198)()#368]
+Results [4]: [institution_id#194, first(alias#196)()#366 AS alias#367, first(kind#198)()#368 AS kind#369, alias_norm#244]
+
+(60) Scan csv 
+Output [2]: [institution_id#251, alias#253]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/institution_aliases.csv]
+ReadSchema: struct<institution_id:string,alias:string>
+
+(61) Filter [codegen id : 2]
+Input [2]: [institution_id#251, alias#253]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#253), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(62) Project [codegen id : 2]
+Output [2]: [institution_id#251, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#253), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#277]
+Input [2]: [institution_id#251, alias#253]
+
+(63) Scan csv 
+Output [2]: [institution_id#257, aliases#263]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/reference/manual_institutions.csv]
+ReadSchema: struct<institution_id:string,aliases:string>
+
+(64) Generate
+Input [2]: [institution_id#257, aliases#263]
+Arguments: explode(filter(split(coalesce(aliases#263, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_2#228 = ), lambda x_2#228, false))), [institution_id#257], false, [alias#265]
+
+(65) Filter
+Input [2]: [institution_id#257, alias#265]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#265), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(66) Project
+Output [2]: [institution_id#257, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#265), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#376]
+Input [2]: [institution_id#257, alias#265]
+
+(67) Scan csv 
+Output [2]: [institution_id#267, country_aliases#274]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/reference/manual_institutions.csv]
+ReadSchema: struct<institution_id:string,country_aliases:string>
+
+(68) Generate
+Input [2]: [institution_id#267, country_aliases#274]
+Arguments: explode(filter(split(coalesce(country_aliases#274, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_3#233 = ), lambda x_3#233, false))), [institution_id#267], false, [alias#275]
+
+(69) Filter
+Input [2]: [institution_id#267, alias#275]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#275), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(70) Project
+Output [2]: [institution_id#267, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#275), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#377]
+Input [2]: [institution_id#267, alias#275]
+
+(71) Union [codegen id : 2]
+
+(72) HashAggregate [codegen id : 2]
+Input [2]: [institution_id#251, alias_norm#277]
+Keys [2]: [alias_norm#277, institution_id#251]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [alias_norm#277, institution_id#251]
+
+(73) Exchange
+Input [2]: [alias_norm#277, institution_id#251]
+Arguments: hashpartitioning(alias_norm#277, institution_id#251, 16), ENSURE_REQUIREMENTS, [plan_id=720]
+
+(74) ShuffleQueryStage
+Output [2]: [alias_norm#277, institution_id#251]
+Arguments: 1
+
+(75) AQEShuffleRead
+Input [2]: [alias_norm#277, institution_id#251]
+Arguments: coalesced
+
+(76) HashAggregate [codegen id : 4]
+Input [2]: [alias_norm#277, institution_id#251]
+Keys [2]: [alias_norm#277, institution_id#251]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [alias_norm#277, institution_id#251]
+
+(77) HashAggregate [codegen id : 4]
+Input [2]: [alias_norm#277, institution_id#251]
+Keys [1]: [alias_norm#277]
+Functions [1]: [partial_count(distinct institution_id#251)]
+Aggregate Attributes [1]: [count(institution_id#251)#250L]
+Results [2]: [alias_norm#277, count#428L]
+
+(78) Exchange
+Input [2]: [alias_norm#277, count#428L]
+Arguments: hashpartitioning(alias_norm#277, 16), ENSURE_REQUIREMENTS, [plan_id=898]
+
+(79) ShuffleQueryStage
+Output [2]: [alias_norm#277, count#428L]
+Arguments: 4
+
+(80) AQEShuffleRead
+Input [2]: [alias_norm#277, count#428L]
+Arguments: coalesced
+
+(81) HashAggregate [codegen id : 5]
+Input [2]: [alias_norm#277, count#428L]
+Keys [1]: [alias_norm#277]
+Functions [1]: [count(distinct institution_id#251)]
+Aggregate Attributes [1]: [count(institution_id#251)#250L]
+Results [2]: [alias_norm#277, count(institution_id#251)#250L AS n_owners#245L]
+
+(82) BroadcastExchange
+Input [2]: [alias_norm#277, n_owners#245L]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=978]
+
+(83) BroadcastQueryStage
+Output [2]: [alias_norm#277, n_owners#245L]
+Arguments: 5
+
+(84) BroadcastHashJoin [codegen id : 7]
+Left keys [1]: [alias_norm#244]
+Right keys [1]: [alias_norm#277]
+Join type: Inner
+Join condition: None
+
+(85) Project [codegen id : 7]
+Output [5]: [alias_norm#244, institution_id#194, alias#367, kind#369, n_owners#245L]
+Input [6]: [institution_id#194, alias#367, kind#369, alias_norm#244, alias_norm#277, n_owners#245L]
+
+(86) InMemoryTableScan
+Output [3]: [country#80, inst_countries#90, institution_id#78]
+Arguments: [country#80, inst_countries#90, institution_id#78], [isnotnull(institution_id#78)]
+
+(87) InMemoryRelation
+Arguments: [institution_id#78, name#79, country#80, kind#82, city#83, type#85, inst_countries#90, source#91], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(88) Scan csv 
+Output [7]: [institution_id#78, name#79, country#80, also_listed_in#81, kind#82, city#83, type#85]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/institutions.csv]
+ReadSchema: struct<institution_id:string,name:string,country:string,also_listed_in:string,kind:string,city:string,type:string>
+
+(89) Project [codegen id : 2]
+Output [8]: [institution_id#78, name#79, country#80, kind#82, city#83, type#85, array_union(array(country#80), filter(split(coalesce(also_listed_in#81, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_1#92 = ), lambda x_1#92, false))) AS inst_countries#90, wikipedia AS source#91]
+Input [7]: [institution_id#78, name#79, country#80, also_listed_in#81, kind#82, city#83, type#85]
+
+(90) Scan csv 
+Output [6]: [institution_id#111, name#112, country#113, kind#114, city#115, type#116]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/reference/manual_institutions.csv]
+PushedFilters: [IsNotNull(name)]
+ReadSchema: struct<institution_id:string,name:string,country:string,kind:string,city:string,type:string>
+
+(91) Filter
+Input [6]: [institution_id#111, name#112, country#113, kind#114, city#115, type#116]
+Condition : isnotnull(name#112)
+
+(92) Scan csv 
+Output [1]: [institution_id#122]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/institutions.csv]
+PushedFilters: [IsNotNull(institution_id)]
+ReadSchema: struct<institution_id:string>
+
+(93) Filter [codegen id : 1]
+Input [1]: [institution_id#122]
+Condition : isnotnull(institution_id#122)
+
+(94) BroadcastExchange
+Input [1]: [institution_id#122]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=438]
+
+(95) BroadcastQueryStage
+Output [1]: [institution_id#122]
+Arguments: 0
+
+(96) BroadcastHashJoin
+Left keys [1]: [institution_id#111]
+Right keys [1]: [institution_id#122]
+Join type: LeftAnti
+Join condition: None
+
+(97) Project
+Output [8]: [institution_id#111, name#112, country#113, kind#114, city#115, type#116, array(country#113) AS inst_countries#120, manual AS source#121]
+Input [6]: [institution_id#111, name#112, country#113, kind#114, city#115, type#116]
+
+(98) Union [codegen id : 2]
+
+(99) ResultQueryStage
+Output [8]: [institution_id#78, name#79, country#80, kind#82, city#83, type#85, inst_countries#90, source#91]
+Arguments: 1
+
+(100) Project
+Output [8]: [institution_id#78, name#79, country#80, kind#82, city#83, type#85, array_union(array(country#80), filter(split(coalesce(also_listed_in#81, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_1#92 = ), lambda x_1#92, false))) AS inst_countries#90, wikipedia AS source#91]
+Input [7]: [institution_id#78, name#79, country#80, also_listed_in#81, kind#82, city#83, type#85]
+
+(101) Filter
+Input [6]: [institution_id#111, name#112, country#113, kind#114, city#115, type#116]
+Condition : isnotnull(name#112)
+
+(102) Filter
+Input [1]: [institution_id#122]
+Condition : isnotnull(institution_id#122)
+
+(103) BroadcastExchange
+Input [1]: [institution_id#122]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=185]
+
+(104) BroadcastHashJoin
+Left keys [1]: [institution_id#111]
+Right keys [1]: [institution_id#122]
+Join type: LeftAnti
+Join condition: None
+
+(105) Project
+Output [8]: [institution_id#111, name#112, country#113, kind#114, city#115, type#116, array(country#113) AS inst_countries#120, manual AS source#121]
+Input [6]: [institution_id#111, name#112, country#113, kind#114, city#115, type#116]
+
+(106) Union
+
+(107) AdaptiveSparkPlan
+Output [8]: [institution_id#78, name#79, country#80, kind#82, city#83, type#85, inst_countries#90, source#91]
+Arguments: isFinalPlan=true
+
+(108) TableCacheQueryStage
+Output [3]: [country#80, inst_countries#90, institution_id#78]
+Arguments: 2
+
+(109) Filter [codegen id : 3]
+Input [3]: [country#80, inst_countries#90, institution_id#78]
+Condition : isnotnull(institution_id#78)
+
+(110) Project [codegen id : 3]
+Output [3]: [institution_id#78, country#80 AS inst_country#281, inst_countries#90]
+Input [3]: [country#80, inst_countries#90, institution_id#78]
+
+(111) BroadcastExchange
+Input [3]: [institution_id#78, inst_country#281, inst_countries#90]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=816]
+
+(112) BroadcastQueryStage
+Output [3]: [institution_id#78, inst_country#281, inst_countries#90]
+Arguments: 3
+
+(113) BroadcastHashJoin [codegen id : 7]
+Left keys [1]: [institution_id#194]
+Right keys [1]: [institution_id#78]
+Join type: Inner
+Join condition: None
+
+(114) Project [codegen id : 7]
+Output [8]: [institution_id#194, alias_norm#244, alias#367, kind#369, inst_country#281, inst_countries#90, (n_owners#245L > 1) AS ambiguous#282, array_distinct(filter(split(alias_norm#244,  , -1), lambdafunction(NOT lambda x_4#284 INSET and, at, d, de, des, du, et, for, in, l, la, le, of, the, lambda x_4#284, false))) AS alias_words#283]
+Input [8]: [alias_norm#244, institution_id#194, alias#367, kind#369, n_owners#245L, institution_id#78, inst_country#281, inst_countries#90]
+
+(115) Project [codegen id : 7]
+Output [9]: [institution_id#194, alias_norm#244, alias#367, kind#369, inst_country#281, inst_countries#90, ambiguous#282, alias_words#283, ((ambiguous#282 OR kind#369 IN (acronym,sub-unit,sub-unit acronym,manual country alias)) OR (size(alias_words#283, false) < 2)) AS strict#285]
+Input [8]: [institution_id#194, alias_norm#244, alias#367, kind#369, inst_country#281, inst_countries#90, ambiguous#282, alias_words#283]
+
+(116) ResultQueryStage
+Output [9]: [institution_id#194, alias_norm#244, alias#367, kind#369, inst_country#281, inst_countries#90, ambiguous#282, alias_words#283, strict#285]
+Arguments: 6
+
+(117) Filter
+Input [3]: [institution_id#194, alias#196, kind#198]
+Condition : ((length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#196), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2) AND isnotnull(institution_id#194))
+
+(118) Project
+Output [4]: [institution_id#194, alias#196, kind#198, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#196), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#244]
+Input [3]: [institution_id#194, alias#196, kind#198]
+
+(119) Filter
+Input [2]: [institution_id#218, aliases#224]
+Condition : isnotnull(institution_id#218)
+
+(120) Generate
+Input [2]: [institution_id#218, aliases#224]
+Arguments: explode(filter(split(coalesce(aliases#224, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_2#228 = ), lambda x_2#228, false))), [institution_id#218], false, [alias#229]
+
+(121) Filter
+Input [2]: [institution_id#218, alias#229]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#229), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(122) Project
+Output [4]: [institution_id#218, alias#229, manual name AS kind#227, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#229), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#374]
+Input [2]: [institution_id#218, alias#229]
+
+(123) Filter
+Input [2]: [institution_id#235, country_aliases#242]
+Condition : isnotnull(institution_id#235)
+
+(124) Generate
+Input [2]: [institution_id#235, country_aliases#242]
+Arguments: explode(filter(split(coalesce(country_aliases#242, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_3#233 = ), lambda x_3#233, false))), [institution_id#235], false, [alias#234]
+
+(125) Filter
+Input [2]: [institution_id#235, alias#234]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#234), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(126) Project
+Output [4]: [institution_id#235, alias#234, manual country alias AS kind#232, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#234), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#375]
+Input [2]: [institution_id#235, alias#234]
+
+(127) Union
+
+(128) Sort
+Input [4]: [institution_id#194, alias#196, kind#198, alias_norm#244]
+Arguments: [institution_id#194 ASC NULLS FIRST, alias_norm#244 ASC NULLS FIRST], false, 0
+
+(129) SortAggregate
+Input [4]: [institution_id#194, alias#196, kind#198, alias_norm#244]
+Keys [2]: [institution_id#194, alias_norm#244]
+Functions [2]: [partial_first(alias#196, false), partial_first(kind#198, false)]
+Aggregate Attributes [4]: [first#418, valueSet#419, first#420, valueSet#421]
+Results [6]: [institution_id#194, alias_norm#244, first#422, valueSet#423, first#424, valueSet#425]
+
+(130) Exchange
+Input [6]: [institution_id#194, alias_norm#244, first#422, valueSet#423, first#424, valueSet#425]
+Arguments: hashpartitioning(institution_id#194, alias_norm#244, 16), ENSURE_REQUIREMENTS, [plan_id=388]
+
+(131) Sort
+Input [6]: [institution_id#194, alias_norm#244, first#422, valueSet#423, first#424, valueSet#425]
+Arguments: [institution_id#194 ASC NULLS FIRST, alias_norm#244 ASC NULLS FIRST], false, 0
+
+(132) SortAggregate
+Input [6]: [institution_id#194, alias_norm#244, first#422, valueSet#423, first#424, valueSet#425]
+Keys [2]: [institution_id#194, alias_norm#244]
+Functions [2]: [first(alias#196, false), first(kind#198, false)]
+Aggregate Attributes [2]: [first(alias#196)()#366, first(kind#198)()#368]
+Results [4]: [institution_id#194, first(alias#196)()#366 AS alias#367, first(kind#198)()#368 AS kind#369, alias_norm#244]
+
+(133) Filter
+Input [2]: [institution_id#251, alias#253]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#253), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(134) Project
+Output [2]: [institution_id#251, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#253), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#277]
+Input [2]: [institution_id#251, alias#253]
+
+(135) Generate
+Input [2]: [institution_id#257, aliases#263]
+Arguments: explode(filter(split(coalesce(aliases#263, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_2#228 = ), lambda x_2#228, false))), [institution_id#257], false, [alias#265]
+
+(136) Filter
+Input [2]: [institution_id#257, alias#265]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#265), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(137) Project
+Output [2]: [institution_id#257, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#265), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#376]
+Input [2]: [institution_id#257, alias#265]
+
+(138) Generate
+Input [2]: [institution_id#267, country_aliases#274]
+Arguments: explode(filter(split(coalesce(country_aliases#274, ), \s*\|\s*, -1), lambdafunction(NOT (lambda x_3#233 = ), lambda x_3#233, false))), [institution_id#267], false, [alias#275]
+
+(139) Filter
+Input [2]: [institution_id#267, alias#275]
+Condition : (length(trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#275), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None)) >= 2)
+
+(140) Project
+Output [2]: [institution_id#267, trim(regexp_replace(regexp_replace(trim(regexp_replace(regexp_replace(translate(regexp_replace(lower(alias#275), ['’`.], , 1), àáâäãåāçćčèéêëēěìíîïīñńòóôöõøōùúûüūýÿšžł, aaaaaaaccceeeeeeiiiiinnooooooouuuuuyyszl), &,  and , 1), [^a-z0-9]+,  , 1), None), ^the , , 1), \s+,  , 1), None) AS alias_norm#377]
+Input [2]: [institution_id#267, alias#275]
+
+(141) Union
+
+(142) HashAggregate
+Input [2]: [institution_id#251, alias_norm#277]
+Keys [2]: [alias_norm#277, institution_id#251]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [alias_norm#277, institution_id#251]
+
+(143) Exchange
+Input [2]: [alias_norm#277, institution_id#251]
+Arguments: hashpartitioning(alias_norm#277, institution_id#251, 16), ENSURE_REQUIREMENTS, [plan_id=391]
+
+(144) HashAggregate
+Input [2]: [alias_norm#277, institution_id#251]
+Keys [2]: [alias_norm#277, institution_id#251]
+Functions: []
+Aggregate Attributes: []
+Results [2]: [alias_norm#277, institution_id#251]
+
+(145) HashAggregate
+Input [2]: [alias_norm#277, institution_id#251]
+Keys [1]: [alias_norm#277]
+Functions [1]: [partial_count(distinct institution_id#251)]
+Aggregate Attributes [1]: [count(institution_id#251)#250L]
+Results [2]: [alias_norm#277, count#428L]
+
+(146) Exchange
+Input [2]: [alias_norm#277, count#428L]
+Arguments: hashpartitioning(alias_norm#277, 16), ENSURE_REQUIREMENTS, [plan_id=395]
+
+(147) HashAggregate
+Input [2]: [alias_norm#277, count#428L]
+Keys [1]: [alias_norm#277]
+Functions [1]: [count(distinct institution_id#251)]
+Aggregate Attributes [1]: [count(institution_id#251)#250L]
+Results [2]: [alias_norm#277, count(institution_id#251)#250L AS n_owners#245L]
+
+(148) BroadcastExchange
+Input [2]: [alias_norm#277, n_owners#245L]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=398]
+
+(149) BroadcastHashJoin
+Left keys [1]: [alias_norm#244]
+Right keys [1]: [alias_norm#277]
+Join type: Inner
+Join condition: None
+
+(150) Project
+Output [5]: [alias_norm#244, institution_id#194, alias#367, kind#369, n_owners#245L]
+Input [6]: [institution_id#194, alias#367, kind#369, alias_norm#244, alias_norm#277, n_owners#245L]
+
+(151) Filter
+Input [3]: [country#80, inst_countries#90, institution_id#78]
+Condition : isnotnull(institution_id#78)
+
+(152) Project
+Output [3]: [institution_id#78, country#80 AS inst_country#281, inst_countries#90]
+Input [3]: [country#80, inst_countries#90, institution_id#78]
+
+(153) BroadcastExchange
+Input [3]: [institution_id#78, inst_country#281, inst_countries#90]
+Arguments: HashedRelationBroadcastMode(List(input[0, string, true]),false), [plan_id=402]
+
+(154) BroadcastHashJoin
+Left keys [1]: [institution_id#194]
+Right keys [1]: [institution_id#78]
+Join type: Inner
+Join condition: None
+
+(155) Project
+Output [8]: [institution_id#194, alias_norm#244, alias#367, kind#369, inst_country#281, inst_countries#90, (n_owners#245L > 1) AS ambiguous#282, array_distinct(filter(split(alias_norm#244,  , -1), lambdafunction(NOT lambda x_4#284 INSET and, at, d, de, des, du, et, for, in, l, la, le, of, the, lambda x_4#284, false))) AS alias_words#283]
+Input [8]: [alias_norm#244, institution_id#194, alias#367, kind#369, n_owners#245L, institution_id#78, inst_country#281, inst_countries#90]
+
+(156) Project
+Output [9]: [institution_id#194, alias_norm#244, alias#367, kind#369, inst_country#281, inst_countries#90, ambiguous#282, alias_words#283, ((ambiguous#282 OR kind#369 IN (acronym,sub-unit,sub-unit acronym,manual country alias)) OR (size(alias_words#283, false) < 2)) AS strict#285]
+Input [8]: [institution_id#194, alias_norm#244, alias#367, kind#369, inst_country#281, inst_countries#90, ambiguous#282, alias_words#283]
+
+(157) AdaptiveSparkPlan
+Output [9]: [institution_id#194, alias_norm#244, alias#367, kind#369, inst_country#281, inst_countries#90, ambiguous#282, alias_words#283, strict#285]
+Arguments: isFinalPlan=true
+
+(158) Filter
+Input [4]: [institution_id#194, alias_norm#244, inst_countries#90, strict#285]
+Condition : isnotnull(alias_norm#244)
+
+(159) BroadcastExchange
+Input [4]: [institution_id#194, alias_norm#244, inst_countries#90, strict#285]
+Arguments: HashedRelationBroadcastMode(List(input[1, string, false]),false), [plan_id=1421]
+
+(160) BroadcastHashJoin
+Left keys [1]: [part_norm#1516]
+Right keys [1]: [alias_norm#244]
+Join type: Inner
+Join condition: CASE WHEN strict#285 THEN (size(array_intersect(countries#1507, inst_countries#90), false) > 0) ELSE ((size(array_intersect(countries#1507, inst_countries#90), false) > 0) OR (size(countries#1507, false) = 0)) END
+
+(161) Project
+Output [4]: [aff_id#1506, part_norm#1516, institution_id#194, cast(NOT strict#285 as int) AS strict_score#1786]
+Input [7]: [aff_id#1506, countries#1507, part_norm#1516, institution_id#194, alias_norm#244, inst_countries#90, strict#285]
+
+(162) Sort
+Input [4]: [aff_id#1506, part_norm#1516, institution_id#194, strict_score#1786]
+Arguments: [aff_id#1506 ASC NULLS FIRST, part_norm#1516 ASC NULLS FIRST, strict_score#1786 DESC NULLS LAST], false, 0
+
+(163) WindowGroupLimit
+Input [4]: [aff_id#1506, part_norm#1516, institution_id#194, strict_score#1786]
+Arguments: [aff_id#1506, part_norm#1516], [strict_score#1786 DESC NULLS LAST], dense_rank(strict_score#1786), 1, Partial
+
+(164) Exchange
+Input [4]: [aff_id#1506, part_norm#1516, institution_id#194, strict_score#1786]
+Arguments: hashpartitioning(aff_id#1506, part_norm#1516, 16), ENSURE_REQUIREMENTS, [plan_id=1428]
+
+(165) Sort
+Input [4]: [aff_id#1506, part_norm#1516, institution_id#194, strict_score#1786]
+Arguments: [aff_id#1506 ASC NULLS FIRST, part_norm#1516 ASC NULLS FIRST, strict_score#1786 DESC NULLS LAST], false, 0
+
+(166) WindowGroupLimit
+Input [4]: [aff_id#1506, part_norm#1516, institution_id#194, strict_score#1786]
+Arguments: [aff_id#1506, part_norm#1516], [strict_score#1786 DESC NULLS LAST], dense_rank(strict_score#1786), 1, Final
+
+(167) Window
+Input [4]: [aff_id#1506, part_norm#1516, institution_id#194, strict_score#1786]
+Arguments: [dense_rank(strict_score#1786) windowspecdefinition(aff_id#1506, part_norm#1516, strict_score#1786 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS r#1787], [aff_id#1506, part_norm#1516], [strict_score#1786 DESC NULLS LAST]
+
+(168) Filter
+Input [5]: [aff_id#1506, part_norm#1516, institution_id#194, strict_score#1786, r#1787]
+Condition : (r#1787 = 1)
+
+(169) Project
+Output [3]: [aff_id#1506, part_norm#1516, institution_id#194]
+Input [5]: [aff_id#1506, part_norm#1516, institution_id#194, strict_score#1786, r#1787]
+
+(170) Window
+Input [3]: [aff_id#1506, part_norm#1516, institution_id#194]
+Arguments: [collect_set(institution_id#194, 0, 0, true) windowspecdefinition(aff_id#1506, part_norm#1516, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#1798], [aff_id#1506, part_norm#1516]
+
+(171) Filter
+Input [4]: [aff_id#1506, part_norm#1516, institution_id#194, _we0#1798]
+Condition : (size(_we0#1798, false) = 1)
+
+(172) Project
+Output [4]: [aff_id#1506, part_norm#1516, institution_id#194, exact AS match_type#1799]
+Input [4]: [aff_id#1506, part_norm#1516, institution_id#194, _we0#1798]
+
+(173) AdaptiveSparkPlan
+Output [4]: [aff_id#1506, part_norm#1516, institution_id#194, match_type#1799]
+Arguments: isFinalPlan=false
+
+(174) AdaptiveSparkPlan
+Output [4]: [aff_id#1506, part_norm#1516, institution_id#194, match_type#1799]
+Arguments: isFinalPlan=false
+
+

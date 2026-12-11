@@ -1,0 +1,161 @@
+== Physical Plan ==
+AdaptiveSparkPlan (29)
++- InMemoryTableScan (1)
+      +- InMemoryRelation (2)
+            +- AdaptiveSparkPlan (28)
+               +- Project (27)
+                  +- SortMergeJoin Inner (26)
+                     :- Project (18)
+                     :  +- Filter (17)
+                     :     +- Window (16)
+                     :        +- WindowGroupLimit (15)
+                     :           +- Sort (14)
+                     :              +- Exchange (13)
+                     :                 +- WindowGroupLimit (12)
+                     :                    +- Sort (11)
+                     :                       +- Project (10)
+                     :                          +- InMemoryTableScan (3)
+                     :                                +- InMemoryRelation (4)
+                     :                                      +- * Project (9)
+                     :                                         +- * Generate (8)
+                     :                                            +- * Project (7)
+                     :                                               +- * Filter (6)
+                     :                                                  +- Scan json  (5)
+                     +- Sort (25)
+                        +- ObjectHashAggregate (24)
+                           +- Exchange (23)
+                              +- ObjectHashAggregate (22)
+                                 +- Project (21)
+                                    +- InMemoryTableScan (19)
+                                          +- InMemoryRelation (20)
+                                                +- * Project (9)
+                                                   +- * Generate (8)
+                                                      +- * Project (7)
+                                                         +- * Filter (6)
+                                                            +- Scan json  (5)
+
+
+(1) InMemoryTableScan
+Output [21]: [paper_id#592, collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, found_in#593, times_found#594L]
+Arguments: [paper_id#592, collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, found_in#593, times_found#594L]
+
+(2) InMemoryRelation
+Arguments: [paper_id#592, collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, found_in#593, times_found#594L], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(3) InMemoryTableScan
+Output [18]: [abstractText#14, authorList#22, bookOrReportDetails#18, citedByCount#23L, collected_at#0, doi#12, firstPublicationDate#16, grantsList#21, id#9, isOpenAccess#24, journalInfo#17, keywordList#20, pmid#11, pubTypeList#19, pubYear#15, query_country#3, source#10, title#13]
+Arguments: [abstractText#14, authorList#22, bookOrReportDetails#18, citedByCount#23L, collected_at#0, doi#12, firstPublicationDate#16, grantsList#21, id#9, isOpenAccess#24, journalInfo#17, keywordList#20, pmid#11, pubTypeList#19, pubYear#15, query_country#3, source#10, title#13]
+
+(4) InMemoryRelation
+Arguments: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(5) Scan json 
+Output [3]: [collected_at#0, payload#1, ingest_date#2]
+Batched: false
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/bronze/source=europepmc]
+ReadSchema: struct<collected_at:string,payload:struct<query:string,cursorMark:string,response:struct<hitCount:bigint,resultList:struct<result:array<struct<id:string,source:string,pmid:string,doi:string,title:string,abstractText:string,pubYear:string,firstPublicationDate:string,journalInfo:struct<journal:struct<title:string>>,bookOrReportDetails:struct<publisher:string>,pubTypeList:struct<pubType:array<string>>,keywordList:struct<keyword:array<string>>,grantsList:struct<grant:array<struct<agency:string>>>,authorList:struct<author:array<struct<fullName:string,firstName:string,lastName:string,initials:string,authorId:struct<type:string,value:string>,authorAffiliationDetailsList:struct<authorAffiliation:array<struct<affiliation:string>>>>>>,citedByCount:bigint,isOpenAccess:string>>>>>>
+
+(6) Filter [codegen id : 1]
+Input [3]: [collected_at#0, payload#1, ingest_date#2]
+Condition : ((size(payload#1.response.resultList.result, false) > 0) AND isnotnull(payload#1.response.resultList.result))
+
+(7) Project [codegen id : 1]
+Output [3]: [collected_at#0, payload#1.query AS _extract_query#25, payload#1.response.resultList.result AS _extract_result#26]
+Input [3]: [collected_at#0, payload#1, ingest_date#2]
+
+(8) Generate [codegen id : 1]
+Input [3]: [collected_at#0, _extract_query#25, _extract_result#26]
+Arguments: explode(_extract_result#26), [collected_at#0, _extract_query#25], false, [r#7]
+
+(9) Project [codegen id : 1]
+Output [18]: [collected_at#0, regexp_extract(_extract_query#25, AFF:"([^"]+)", 1) AS query_country#3, r#7.id AS id#9, r#7.source AS source#10, r#7.pmid AS pmid#11, r#7.doi AS doi#12, r#7.title AS title#13, r#7.abstractText AS abstractText#14, r#7.pubYear AS pubYear#15, r#7.firstPublicationDate AS firstPublicationDate#16, r#7.journalInfo AS journalInfo#17, r#7.bookOrReportDetails AS bookOrReportDetails#18, r#7.pubTypeList AS pubTypeList#19, r#7.keywordList AS keywordList#20, r#7.grantsList AS grantsList#21, r#7.authorList AS authorList#22, r#7.citedByCount AS citedByCount#23L, r#7.isOpenAccess AS isOpenAccess#24]
+Input [3]: [collected_at#0, _extract_query#25, r#7]
+
+(10) Project
+Output [19]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, concat_ws(:, source#10, id#9) AS paper_id#592]
+Input [18]: [abstractText#14, authorList#22, bookOrReportDetails#18, citedByCount#23L, collected_at#0, doi#12, firstPublicationDate#16, grantsList#21, id#9, isOpenAccess#24, journalInfo#17, keywordList#20, pmid#11, pubTypeList#19, pubYear#15, query_country#3, source#10, title#13]
+
+(11) Sort
+Input [19]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592]
+Arguments: [paper_id#592 ASC NULLS FIRST, collected_at#0 DESC NULLS LAST], false, 0
+
+(12) WindowGroupLimit
+Input [19]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592]
+Arguments: [paper_id#592], [collected_at#0 DESC NULLS LAST], row_number(), 1, Partial
+
+(13) Exchange
+Input [19]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592]
+Arguments: hashpartitioning(paper_id#592, 16), ENSURE_REQUIREMENTS, [plan_id=117]
+
+(14) Sort
+Input [19]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592]
+Arguments: [paper_id#592 ASC NULLS FIRST, collected_at#0 DESC NULLS LAST], false, 0
+
+(15) WindowGroupLimit
+Input [19]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592]
+Arguments: [paper_id#592], [collected_at#0 DESC NULLS LAST], row_number(), 1, Final
+
+(16) Window
+Input [19]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592]
+Arguments: [row_number() windowspecdefinition(paper_id#592, collected_at#0 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS copy#618], [paper_id#592], [collected_at#0 DESC NULLS LAST]
+
+(17) Filter
+Input [20]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592, copy#618]
+Condition : (copy#618 = 1)
+
+(18) Project
+Output [19]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592]
+Input [20]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592, copy#618]
+
+(19) InMemoryTableScan
+Output [3]: [id#625, query_country#624, source#626]
+Arguments: [id#625, query_country#624, source#626]
+
+(20) InMemoryRelation
+Arguments: [collected_at#620, query_country#624, id#625, source#626, pmid#627, doi#628, title#629, abstractText#630, pubYear#631, firstPublicationDate#632, journalInfo#633, bookOrReportDetails#634, pubTypeList#635, keywordList#636, grantsList#637, authorList#638, citedByCount#639L, isOpenAccess#640], StorageLevel(disk, memory, deserialized, 1 replicas)
+
+(21) Project
+Output [2]: [query_country#624, concat_ws(:, source#626, id#625) AS paper_id#641]
+Input [3]: [id#625, query_country#624, source#626]
+
+(22) ObjectHashAggregate
+Input [2]: [query_country#624, paper_id#641]
+Keys [1]: [paper_id#641]
+Functions [2]: [partial_collect_set(query_country#624, 0, 0, true), partial_count(1)]
+Aggregate Attributes [2]: [buf#1183, count#1184L]
+Results [3]: [paper_id#641, buf#1185, count#1186L]
+
+(23) Exchange
+Input [3]: [paper_id#641, buf#1185, count#1186L]
+Arguments: hashpartitioning(paper_id#641, 16), ENSURE_REQUIREMENTS, [plan_id=123]
+
+(24) ObjectHashAggregate
+Input [3]: [paper_id#641, buf#1185, count#1186L]
+Keys [1]: [paper_id#641]
+Functions [2]: [collect_set(query_country#624, 0, 0, true), count(1)]
+Aggregate Attributes [2]: [collect_set(query_country#624)#615, count(1)#614L]
+Results [3]: [paper_id#641, array_sort(collect_set(query_country#624)#615, lambdafunction(if ((lambda left#616 < lambda right#617)) -1 else if ((lambda left#616 > lambda right#617)) 1 else 0, lambda left#616, lambda right#617, false), false) AS found_in#593, count(1)#614L AS times_found#594L]
+
+(25) Sort
+Input [3]: [paper_id#641, found_in#593, times_found#594L]
+Arguments: [paper_id#641 ASC NULLS FIRST], false, 0
+
+(26) SortMergeJoin
+Left keys [1]: [paper_id#592]
+Right keys [1]: [paper_id#641]
+Join type: Inner
+Join condition: None
+
+(27) Project
+Output [21]: [paper_id#592, collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, found_in#593, times_found#594L]
+Input [22]: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, paper_id#592, paper_id#641, found_in#593, times_found#594L]
+
+(28) AdaptiveSparkPlan
+Output [21]: [paper_id#592, collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, found_in#593, times_found#594L]
+Arguments: isFinalPlan=false
+
+(29) AdaptiveSparkPlan
+Output [21]: [paper_id#592, collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, title#13, abstractText#14, pubYear#15, firstPublicationDate#16, journalInfo#17, bookOrReportDetails#18, pubTypeList#19, keywordList#20, grantsList#21, authorList#22, citedByCount#23L, isOpenAccess#24, found_in#593, times_found#594L]
+Arguments: isFinalPlan=false
+
+

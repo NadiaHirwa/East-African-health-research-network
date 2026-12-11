@@ -95,7 +95,7 @@ Raw pages are kept in `data/bronze/source=wikipedia/ingest_date=YYYY-MM-DD/<kind
 ### How the reference table is built
 
 - Entries are grouped by the article they link to, after redirects. Entries without an article are grouped by country and normalised name (lower case, no accents, punctuation or apostrophes), and join an institution with an article when their name matches one of its names.
-- A list link is **not** used when the article does not mention the listing country (three links point to foreign institutions: Limkokwing in Malaysia, IIT Madras and the Indian Institute of Foreign Trade) or redirects to a list page.
+- A list link is **not** used when the article does not mention the listing country (three links point to foreign institutions: Limkokwing in Malaysia, IIT Madras and the Indian Institute of Foreign Trade), when it redirects to a list page, or when it is a town's article rather than the institution's (*Eldoret Polytechnic* and *Kitale Technical Institute* link to the towns of Eldoret and Kitale).
 - City, year and type come from the infobox; when it has none, from the home country's list.
 - The colleges of the University of Rwanda are kept as variants (`sub-unit`) of the university, not as separate institutions.
 - A variant shared by two or more institutions (for example `MUST` for Mbarara, Mbeya and Meru, or `Moi University`, a former name of Maseno) is marked `ambiguous = True`: Stage 3 should not match on it alone. Acronyms and generic sub-unit names (such as *College of Education*) should only be used together with the country.
@@ -107,17 +107,75 @@ Scraped on **2026-12-11**: 5 list pages, 8 category pages (one of them, Burundi'
 | Country | Institutions | With Wikipedia article | City | Year founded | Type |
 |---|---:|---:|---:|---:|---:|
 | Rwanda | 43 | 11 | 10 | 10 | 33 |
-| Kenya | 174 | 66 | 110 | 69 | 81 |
+| Kenya | 174 | 64 | 110 | 68 | 81 |
 | Uganda | 67 | 65 | 64 | 62 | 55 |
 | Tanzania | 55 | 47 | 51 | 49 | 49 |
 | Burundi | 23 | 7 | 23 | 23 | 23 |
-| **Total** | **362** | **196** | **258** | **213** | **241** |
+| **Total** | **362** | **194** | **258** | **212** | **241** |
 
-By kind: 237 universities or colleges, 95 technical colleges, 26 research institutes and 4 nursing schools. The aliases table has **627 name variants**, 24 of them ambiguous.
+By kind: 237 universities or colleges, 95 technical colleges, 26 research institutes and 4 nursing schools. The aliases table has **625 name variants**, 24 of them ambiguous.
 
 Independent check: for the 149 institutions whose founding year is given both in the infobox and in the list table, the two agree exactly for 93 and within one year for 104. Several of the larger differences come from one source giving the year a college opened and the other the year it became a university (e.g. University of Nairobi: 1956 vs 1970).
 
 Limits: Wikipedia's lists are incomplete and uneven (Rwanda's list links only 11 articles, and several important health research institutes, such as the Rwanda Biomedical Centre, are in no list or category we read). Stage 3 will report how many affiliations stay unmatched.
+
+---
+
+## 3. Spark processing (Stage 3 — Silver and Gold)
+
+Run with `python src/stage3.py` (see the main README). Every table is Parquet.
+
+| Step | Script | Output | One row per |
+|---|---|---|---|
+| Load and deduplicate | `src/papers.py` | `data/silver/papers/` (partitioned by `pub_year`) | paper: title, abstract (HTML removed), year, journal, keywords, funders, `found_in` (country queries that returned it) |
+| | | `data/silver/paper_authors/` | author of a paper: position, name, ORCID, affiliations |
+| Match affiliations | `src/match.py` | `data/silver/affiliations/` | distinct affiliation text: countries found, institutions matched, `match_type` (`exact`, `words`, `none`) |
+| | | `data/silver/author_affiliations/` | author, paper and affiliation, with the above |
+| Collaboration | `src/collaboration.py` | `data/gold/paper_summary/` | paper: East African countries, `cross_border`, `other_africa`, `outside_africa`, `ea_led`, institutions |
+| | | `data/gold/collaboration_by_year/`, `collaboration_by_country_year/` | year (and country): number of papers and shares, with window-function columns (growth, 3-year average, running total, rank) |
+| Networks | `src/network.py` | `data/gold/institution_edges/`, `country_edges/` | pair of institutions (countries) and their joint papers |
+| | | `data/gold/institution_pagerank/`, `country_pagerank/` | institution (country): papers, partners, PageRank and rank on all papers and on East-African-led papers |
+| TF-IDF | `src/tfidf.py` | `data/gold/tfidf_model/` | the fitted pipeline, to turn a new text into a vector |
+| | | `data/gold/paper_tfidf/` | paper: sparse TF-IDF vector of title and abstract, length 1 |
+
+Bronze is read with an explicit schema of only the fields we use, and only `*.json.gz` files are read (a stray unzipped `.json` copy would otherwise be counted twice).
+
+### How affiliations are matched
+
+- **Countries:** country names (and common variants such as *USA*, *UK*, *United Republic of Tanzania*), US state names and codes (*Seattle, WA*), and the main East African cities, listed in `src/countries.py`.
+- **Institutions:** each affiliation is cut into parts at commas, semicolons and brackets, normalised the same way as the Stage 2 aliases (checked: Spark and Python give the same result for all 625 variants), then
+  1. **exact**: a part equals a name variant;
+  2. **words**: all significant words of a variant appear in a part (as a phrase for two-word names). Each variant is joined only on its rarest word, so the join stays small.
+- A match counts only when the affiliation's countries agree with the institution's. Acronyms, college names, one-word names and ambiguous names need the institution's country in the text. A part that matches two institutions equally well is left unmatched.
+- The work is done once per **distinct** affiliation text (309,755) instead of once per author row (781,030), then joined back.
+- `data/reference/manual_institutions.csv` adds 24 East African health institutions that are in no Wikipedia list (ministries of health, national hospitals, KEMRI-Wellcome, NIMR Tanzania, APHRC, IDRC, Rwanda Biomedical Centre…), chosen from the commonest unmatched names. Their `source` is `manual` in the outputs.
+
+### Stage 3 summary
+
+Full run on **2026-12-11** with 14 cores and 4 GB of driver memory: **4.6 minutes** for all five steps (timings per step in `data/logs/stage3_timings.csv`).
+
+| Table | Rows | Size on disk |
+|---|---:|---:|
+| Europe PMC bronze (input) | 69,506 records | 124 MB |
+| `papers` | 62,634 | 73 MB |
+| `paper_authors` | 656,523 | 40 MB |
+| `affiliations` | 309,755 | 22 MB |
+| `author_affiliations` | 781,030 | 37 MB |
+| `institution_edges` / `country_edges` | 2,487 / 13,115 | < 0.1 MB |
+| `paper_tfidf` | 62,597 | 81 MB |
+
+- **Deduplication:** 69,506 records → 62,634 unique papers. Unique papers per country query equal the Stage 1 `hit_count` exactly (Rwanda 5,579, Kenya 27,251, Uganda 20,612, Tanzania 15,478, Burundi 570).
+- **Countries:** found for 98.2% of author-affiliation rows. 263,705 rows (33.8%) are in East Africa.
+- **Institutions** (East African rows): 58.2% exact, 11.0% words, 30.8% not matched. While building the matcher, random samples of matches were read by eye and the errors found were fixed (a town taken for an institution, two words far apart); `data/logs/stage3_match_sample.csv` has 60 new random matches for the group to check by hand and report.
+- **Networks:** 213 institutions have at least one paper, 197 of them a co-author link; the country network has 169 countries. PageRank computed in Spark agrees with NetworkX (same top 20, values within 2·10⁻⁵).
+- **Collaboration:** 5,891 papers cross East African borders, counted two ways with the same result.
+- **TF-IDF:** 62,597 papers (37 with only a very short title and no abstract, such as *Child tears.*, are left out), 50,000 terms of which 32,956 word pairs, 124 terms per paper on average. Sparse vectors take 81 MB; a dense table would take 25 GB.
+
+Limits:
+- About 31% of East African affiliations name an institution in neither list (district hospitals, NGOs, small programmes), so institution counts are lower bounds; `data/logs/stage3_unmatched_top.csv` lists the commonest.
+- The institution network only contains East African institutions; partners abroad appear in the country network.
+- Very large consortium papers connect almost every country, so the country network is dense (99 of 169 countries have 160 or more partner countries); its PageRank mostly follows the number of joint papers.
+- An affiliation string that lists several institutions gives all their countries to the author.
 
 ---
 

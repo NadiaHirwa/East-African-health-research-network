@@ -1,0 +1,87 @@
+== Physical Plan ==
+AdaptiveSparkPlan (14)
++- Project (13)
+   +- Project (12)
+      +- Project (11)
+         +- SortMergeJoin LeftOuter (10)
+            :- Sort (3)
+            :  +- Exchange (2)
+            :     +- Scan parquet  (1)
+            +- Sort (9)
+               +- ObjectHashAggregate (8)
+                  +- Exchange (7)
+                     +- ObjectHashAggregate (6)
+                        +- Filter (5)
+                           +- Scan parquet  (4)
+
+
+(1) Scan parquet 
+Output [4]: [paper_id#0, n_authors#12, found_in#15, pub_year#17]
+Batched: true
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/papers]
+ReadSchema: struct<paper_id:string,n_authors:int,found_in:array<string>>
+
+(2) Exchange
+Input [4]: [paper_id#0, n_authors#12, found_in#15, pub_year#17]
+Arguments: hashpartitioning(paper_id#0, 16), ENSURE_REQUIREMENTS, [plan_id=47]
+
+(3) Sort
+Input [4]: [paper_id#0, n_authors#12, found_in#15, pub_year#17]
+Arguments: [paper_id#0 ASC NULLS FIRST], false, 0
+
+(4) Scan parquet 
+Output [6]: [paper_id#19, author_pos#21, institution_ids#27, ea_countries#29, other_africa#30, outside_africa#31]
+Batched: true
+Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/author_affiliations]
+PushedFilters: [IsNotNull(paper_id)]
+ReadSchema: struct<paper_id:string,author_pos:int,institution_ids:array<string>,ea_countries:array<string>,other_africa:boolean,outside_africa:boolean>
+
+(5) Filter
+Input [6]: [paper_id#19, author_pos#21, institution_ids#27, ea_countries#29, other_africa#30, outside_africa#31]
+Condition : isnotnull(paper_id#19)
+
+(6) ObjectHashAggregate
+Input [6]: [paper_id#19, author_pos#21, institution_ids#27, ea_countries#29, other_africa#30, outside_africa#31]
+Keys [1]: [paper_id#19]
+Functions [6]: [partial_collect_list(ea_countries#29, 0, 0, true), partial_max(cast(other_africa#30 as int)), partial_max(cast(outside_africa#31 as int)), partial_collect_list(institution_ids#27, 0, 0, true), partial_max(CASE WHEN ((author_pos#21 = 1) AND (size(ea_countries#29, false) > 0)) THEN 1 ELSE 0 END), partial_max(CASE WHEN (author_pos#21 = 1) THEN 1 ELSE 0 END)]
+Aggregate Attributes [6]: [buf#71, max#72, max#73, buf#74, max#75, max#76]
+Results [7]: [paper_id#19, buf#77, max#78, max#79, buf#80, max#81, max#82]
+
+(7) Exchange
+Input [7]: [paper_id#19, buf#77, max#78, max#79, buf#80, max#81, max#82]
+Arguments: hashpartitioning(paper_id#19, 16), ENSURE_REQUIREMENTS, [plan_id=43]
+
+(8) ObjectHashAggregate
+Input [7]: [paper_id#19, buf#77, max#78, max#79, buf#80, max#81, max#82]
+Keys [1]: [paper_id#19]
+Functions [6]: [collect_list(ea_countries#29, 0, 0, true), max(cast(other_africa#30 as int)), max(cast(outside_africa#31 as int)), collect_list(institution_ids#27, 0, 0, true), max(CASE WHEN ((author_pos#21 = 1) AND (size(ea_countries#29, false) > 0)) THEN 1 ELSE 0 END), max(CASE WHEN (author_pos#21 = 1) THEN 1 ELSE 0 END)]
+Aggregate Attributes [6]: [collect_list(ea_countries#29)#52, max(cast(other_africa#30 as int))#53, max(cast(outside_africa#31 as int))#54, collect_list(institution_ids#27)#55, max(CASE WHEN ((author_pos#21 = 1) AND (size(ea_countries#29, false) > 0)) THEN 1 ELSE 0 END)#56, max(CASE WHEN (author_pos#21 = 1) THEN 1 ELSE 0 END)#57]
+Results [7]: [paper_id#19, array_distinct(flatten(collect_list(ea_countries#29)#52)) AS aff_ea#32, cast(max(cast(other_africa#30 as int))#53 as boolean) AS other_africa#33, cast(max(cast(outside_africa#31 as int))#54 as boolean) AS outside_africa#34, array_distinct(flatten(collect_list(institution_ids#27)#55)) AS institution_ids#35, cast(max(CASE WHEN ((author_pos#21 = 1) AND (size(ea_countries#29, false) > 0)) THEN 1 ELSE 0 END)#56 as boolean) AS ea_led#36, cast(max(CASE WHEN (author_pos#21 = 1) THEN 1 ELSE 0 END)#57 as boolean) AS first_author_has_aff#37]
+
+(9) Sort
+Input [7]: [paper_id#19, aff_ea#32, other_africa#33, outside_africa#34, institution_ids#35, ea_led#36, first_author_has_aff#37]
+Arguments: [paper_id#19 ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin
+Left keys [1]: [paper_id#0]
+Right keys [1]: [paper_id#19]
+Join type: LeftOuter
+Join condition: None
+
+(11) Project
+Output [10]: [paper_id#0, pub_year#17, found_in#15, n_authors#12, coalesce(other_africa#33, false) AS other_africa#64, coalesce(outside_africa#34, false) AS outside_africa#65, coalesce(institution_ids#35, []) AS institution_ids#63, coalesce(ea_led#36, false) AS ea_led#66, coalesce(first_author_has_aff#37, false) AS first_author_has_aff#67, array_sort(array_distinct(concat(coalesce(aff_ea#32, []), found_in#15)), lambdafunction(if ((isnull(lambda left#61) AND isnull(lambda right#62))) 0 else if (isnull(lambda left#61)) 1 else if (isnull(lambda right#62)) -1 else if ((lambda left#61 < lambda right#62)) -1 else if ((lambda left#61 > lambda right#62)) 1 else 0, lambda left#61, lambda right#62, false), false) AS ea_countries#60]
+Input [11]: [paper_id#0, n_authors#12, found_in#15, pub_year#17, paper_id#19, aff_ea#32, other_africa#33, outside_africa#34, institution_ids#35, ea_led#36, first_author_has_aff#37]
+
+(12) Project
+Output [12]: [paper_id#0, pub_year#17, found_in#15, n_authors#12, other_africa#64, outside_africa#65, institution_ids#63, ea_led#66, first_author_has_aff#67, ea_countries#60, size(ea_countries#60, false) AS n_ea_countries#68, size(institution_ids#63, false) AS n_institutions#69]
+Input [10]: [paper_id#0, pub_year#17, found_in#15, n_authors#12, other_africa#64, outside_africa#65, institution_ids#63, ea_led#66, first_author_has_aff#67, ea_countries#60]
+
+(13) Project
+Output [13]: [paper_id#0, pub_year#17, found_in#15, n_authors#12, other_africa#64, outside_africa#65, institution_ids#63, ea_led#66, first_author_has_aff#67, ea_countries#60, n_ea_countries#68, n_institutions#69, (n_ea_countries#68 >= 2) AS cross_border#70]
+Input [12]: [paper_id#0, pub_year#17, found_in#15, n_authors#12, other_africa#64, outside_africa#65, institution_ids#63, ea_led#66, first_author_has_aff#67, ea_countries#60, n_ea_countries#68, n_institutions#69]
+
+(14) AdaptiveSparkPlan
+Output [13]: [paper_id#0, pub_year#17, found_in#15, n_authors#12, other_africa#64, outside_africa#65, institution_ids#63, ea_led#66, first_author_has_aff#67, ea_countries#60, n_ea_countries#68, n_institutions#69, cross_border#70]
+Arguments: isFinalPlan=false
+
+
