@@ -25,7 +25,7 @@ AdaptiveSparkPlan (21)
 (1) Scan parquet 
 Output [2]: [paper_id#0, institution_ids#6]
 Batched: true
-Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/gold/paper_summary]
+Location: InMemoryFileIndex [file:/Users/mac/East-African-health-research-network/data/gold/paper_summary]
 PushedFilters: [IsNotNull(institution_ids), IsNotNull(paper_id)]
 ReadSchema: struct<paper_id:string,institution_ids:array<string>>
 
@@ -62,7 +62,7 @@ Results [2]: [paper_id#0, node#90]
 (8) Scan parquet 
 Output [2]: [paper_id#92, institution_ids#98]
 Batched: true
-Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/gold/paper_summary]
+Location: InMemoryFileIndex [file:/Users/mac/East-African-health-research-network/data/gold/paper_summary]
 PushedFilters: [IsNotNull(institution_ids), IsNotNull(paper_id)]
 ReadSchema: struct<paper_id:string,institution_ids:array<string>>
 

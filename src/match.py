@@ -104,6 +104,17 @@ def load_aliases(spark, institutions):
                .withColumn("alias_norm", normalize_col(F.col("alias")))
                .filter(F.length("alias_norm") >= 2)
                .dropDuplicates(["institution_id", "alias_norm"]))
+    # If an "other name" (e.g. a former parent university) is another institution's
+    # primary name ("Moi University", "Kampala International University"), drop that
+    # colliding "other name" so the institution itself stays unambiguous.
+    primary_owners = (aliases.filter(F.col("kind") == "name")
+                      .groupBy("alias_norm")
+                      .agg(F.collect_set("institution_id").alias("name_owners")))
+    aliases = (aliases.join(primary_owners, "alias_norm", "left")
+               .filter(~((F.col("kind") == "other name")
+                         & F.col("name_owners").isNotNull()
+                         & ~F.array_contains("name_owners", F.col("institution_id"))))
+               .drop("name_owners"))
     # A variant shared by two or more institutions is ambiguous.
     owners = aliases.groupBy("alias_norm").agg(F.countDistinct("institution_id").alias("n_owners"))
     words = F.filter(F.split("alias_norm", " "), lambda w: ~w.isin(*STOP_WORDS))
@@ -206,6 +217,8 @@ def check_normalize(spark):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pause", action="store_true", help="keep Spark open for UI screenshots")
+    ap.add_argument("--resample", action="store_true",
+                    help="overwrite data/logs/stage3_match_sample.csv with a fresh random sample")
     args = ap.parse_args()
     spark = get_spark("stage3-match")
     for path in (INSTITUTIONS_CSV, ALIASES_CSV):
@@ -261,12 +274,12 @@ def main():
         write_parquet(joined, AUTHOR_AFFILIATIONS)
         s["rows"], s["output"] = spark.read.parquet(str(AUTHOR_AFFILIATIONS)).count(), AUTHOR_AFFILIATIONS
 
-    report(spark, affiliations, institutions)
+    report(spark, affiliations, institutions, resample=args.resample)
     pause_for_spark_ui(spark, args.pause)
     spark.stop()
 
 
-def report(spark, affiliations, institutions):
+def report(spark, affiliations, institutions, resample=False):
     aa = spark.read.parquet(str(AUTHOR_AFFILIATIONS))
     inst = institutions.select("institution_id", "name")
     total = aa.count()
@@ -282,14 +295,19 @@ def report(spark, affiliations, institutions):
 
     # For checking by hand: a random sample of matches, and the commonest unmatched parts.
     LOGS.mkdir(parents=True, exist_ok=True)
-    sample = (affiliations.filter("match_type != 'none'")
-              .select("affiliation", F.explode("institution_ids").alias("institution_id"), "match_type")
-              .join(inst, "institution_id").orderBy(F.rand(42)).limit(60).collect())
-    with open(LOGS / "stage3_match_sample.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["match_type", "institution", "affiliation", "correct_yes_no"])
-        for r in sample:
-            w.writerow([r.match_type, r.name, r.affiliation, ""])
+    sample_path = LOGS / "stage3_match_sample.csv"
+    if resample or not sample_path.exists():
+        sample = (affiliations.filter("match_type != 'none'")
+                  .select("affiliation", F.explode("institution_ids").alias("institution_id"), "match_type")
+                  .join(inst, "institution_id").orderBy(F.rand(42)).limit(60).collect())
+        with open(sample_path, "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["match_type", "institution", "affiliation", "correct_yes_no"])
+            for r in sample:
+                w.writerow([r.match_type, r.name, r.affiliation, ""])
+        print(f"Saved {len(sample)} matches to check by hand -> {sample_path}")
+    else:
+        print(f"Kept existing hand-checked sample -> {sample_path} (use --resample to regenerate)")
     unmatched = (aa.filter((F.size("ea_countries") > 0) & (F.col("match_type") == "none"))
                  .select(F.explode(F.split("affiliation", r"[,;]")).alias("part"))
                  .select(F.trim("part").alias("part"))
@@ -301,7 +319,6 @@ def report(spark, affiliations, institutions):
         w.writerow(["author_rows", "unmatched_part"])
         for r in unmatched:
             w.writerow([r["count"], r.part])
-    print(f"Saved {len(sample)} matches to check by hand -> {LOGS / 'stage3_match_sample.csv'}")
     print(f"Saved the 40 commonest unmatched East African names -> {LOGS / 'stage3_unmatched_top.csv'}")
 
 

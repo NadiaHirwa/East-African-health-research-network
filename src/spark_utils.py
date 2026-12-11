@@ -10,6 +10,7 @@ import contextlib
 import csv
 import io
 import os
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +34,8 @@ def get_spark(app="ea-health-stage3", memory=None, shuffle_partitions=16):
     (default 4g; use 6g or more if your computer has 16 GB).
     """
     from pyspark.sql import SparkSession
+    os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
+    os.environ.setdefault("PYSPARK_DRIVER_PYTHON", sys.executable)
     memory = memory or os.environ.get("SPARK_MEMORY", "4g")
     spark = (
         SparkSession.builder.appName(app)

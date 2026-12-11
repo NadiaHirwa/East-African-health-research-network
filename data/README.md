@@ -146,33 +146,33 @@ Bronze is read with an explicit schema of only the fields we use, and only `*.js
 - **Institutions:** each affiliation is cut into parts at commas, semicolons and brackets, normalised the same way as the Stage 2 aliases (checked: Spark and Python give the same result for all 625 variants), then
   1. **exact**: a part equals a name variant;
   2. **words**: all significant words of a variant appear in a part (as a phrase for two-word names). Each variant is joined only on its rarest word, so the join stays small.
-- A match counts only when the affiliation's countries agree with the institution's. Acronyms, college names, one-word names and ambiguous names need the institution's country in the text. A part that matches two institutions equally well is left unmatched.
+- A match counts only when the affiliation's countries agree with the institution's. Acronyms, college names, one-word names and ambiguous names need the institution's country in the text. When an `other name` (former/parent name) collides with another institution's primary `name` (such as *Moi University* or *Kampala International University*), the colliding `other name` is dropped so the institution itself stays unambiguous. A part that still matches two institutions equally well is left unmatched.
 - The work is done once per **distinct** affiliation text (309,755) instead of once per author row (781,030), then joined back.
 - `data/reference/manual_institutions.csv` adds 24 East African health institutions that are in no Wikipedia list (ministries of health, national hospitals, KEMRI-Wellcome, NIMR Tanzania, APHRC, IDRC, Rwanda Biomedical Centre…), chosen from the commonest unmatched names. Their `source` is `manual` in the outputs.
 
 ### Stage 3 summary
 
-Full run on **2026-12-11** with 14 cores and 4 GB of driver memory: **4.6 minutes** for all five steps (timings per step in `data/logs/stage3_timings.csv`).
+Full run on **2026-12-11** with 8 cores and 4 GB of driver memory: **~3.5 minutes** wall-clock (~2.3 minutes of timed Spark steps) for all five steps (timings per step in `data/logs/stage3_timings.csv`).
 
 | Table | Rows | Size on disk |
 |---|---:|---:|
-| Europe PMC bronze (input) | 69,506 records | 124 MB |
+| Europe PMC bronze (input) | 69,506 records | 123 MB |
 | `papers` | 62,634 | 73 MB |
 | `paper_authors` | 656,523 | 40 MB |
 | `affiliations` | 309,755 | 22 MB |
-| `author_affiliations` | 781,030 | 37 MB |
-| `institution_edges` / `country_edges` | 2,487 / 13,115 | < 0.1 MB |
-| `paper_tfidf` | 62,597 | 81 MB |
+| `author_affiliations` | 781,030 | 36 MB |
+| `institution_edges` / `country_edges` | 2,608 / 13,115 | < 0.1 MB |
+| `paper_tfidf` | 62,597 | 80 MB |
 
 - **Deduplication:** 69,506 records → 62,634 unique papers. Unique papers per country query equal the Stage 1 `hit_count` exactly (Rwanda 5,579, Kenya 27,251, Uganda 20,612, Tanzania 15,478, Burundi 570).
 - **Countries:** found for 98.2% of author-affiliation rows. 263,705 rows (33.8%) are in East Africa.
-- **Institutions** (East African rows): 58.2% exact, 11.0% words, 30.8% not matched. While building the matcher, random samples of matches were read by eye and the errors found were fixed (a town taken for an institution, two words far apart); `data/logs/stage3_match_sample.csv` has 60 new random matches for the group to check by hand and report.
-- **Networks:** 213 institutions have at least one paper, 197 of them a co-author link; the country network has 169 countries. PageRank computed in Spark agrees with NetworkX (same top 20, values within 2·10⁻⁵).
+- **Institutions** (East African rows): 58.8% exact, 11.8% words (70.7% total), 29.3% not matched. While building the matcher, random samples of matches were read by eye and the errors found were fixed (a town taken for an institution, two words far apart, primary-name vs former-name collisions such as *Moi University* and *Kampala International University*); `data/logs/stage3_match_sample.csv` holds the hand-checked 60-match sample (59/60 = 98.3% correct).
+- **Networks:** 215 institutions have at least one paper, 201 of them a co-author link; the country network has 169 countries. PageRank computed in Spark agrees with NetworkX (same top 20, values within 2.3·10⁻⁵).
 - **Collaboration:** 5,891 papers cross East African borders, counted two ways with the same result.
-- **TF-IDF:** 62,597 papers (37 with only a very short title and no abstract, such as *Child tears.*, are left out), 50,000 terms of which 32,956 word pairs, 124 terms per paper on average. Sparse vectors take 81 MB; a dense table would take 25 GB.
+- **TF-IDF:** 62,597 papers (37 with only a very short title and no abstract, such as *Child tears.*, are left out), 50,000 terms of which 32,956 word pairs, 124 terms per paper on average. Sparse vectors take 80 MB; a dense table would take 25 GB.
 
 Limits:
-- About 31% of East African affiliations name an institution in neither list (district hospitals, NGOs, small programmes), so institution counts are lower bounds; `data/logs/stage3_unmatched_top.csv` lists the commonest.
+- About 29% of East African affiliations name an institution in neither list (district hospitals, NGOs, small programmes), so institution counts are lower bounds; `data/logs/stage3_unmatched_top.csv` lists the commonest.
 - The institution network only contains East African institutions; partners abroad appear in the country network.
 - Very large consortium papers connect almost every country, so the country network is dense (99 of 169 countries have 160 or more partner countries); its PageRank mostly follows the number of joint papers.
 - An affiliation string that lists several institutions gives all their countries to the author.

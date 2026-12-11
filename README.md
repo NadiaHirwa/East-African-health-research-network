@@ -86,15 +86,15 @@ python src/stage3.py --from network     # start again from one step
 
 Or one step at a time, in this order: `python src/papers.py`, `src/match.py`, `src/collaboration.py`, `src/network.py`, `src/tfidf.py`. Each writes Parquet to `data/silver/` or `data/gold/` and prints its checks. Spark's driver memory is 4 GB; set `SPARK_MEMORY=6g` for more. Add `--pause` to any step to keep Spark running and take screenshots of the Spark UI at http://localhost:4040.
 
-Evidence of scale is written to `data/logs/`: `stage3_timings.csv` (seconds, rows and output size of every step) and `explain/*.txt` (query plans of the heavy steps). `stage3_match_sample.csv` lists 60 random matches to check by hand, and `stage3_unmatched_top.csv` the commonest East African names that were not matched.
+Evidence of scale is written to `data/logs/`: `stage3_timings.csv` (seconds, rows and output size of every step) and `explain/*.txt` (query plans of the heavy steps), with Spark UI screenshots in `docs/spark_ui/`. `stage3_match_sample.csv` lists 60 random matches to check by hand, and `stage3_unmatched_top.csv` the commonest East African names that were not matched.
 
 ---
 
 ## Project status
 
 - [x] **Stage 1 — Collect:** Complete. 55/55 Europe PMC queries collected and verified (175 bronze `.json.gz` files, 123 MB compressed, 69,490 country-year hits / 62,634 unique papers).
-- [x] **Stage 2 — Scrape:** Complete. 5 list pages, 7 category pages and 201 institution pages (214 bronze files, 6.6 MB); reference table of 362 institutions with 625 name variants.
-- [x] **Stage 3 — Process with Spark:** Complete. 69,506 records → 62,634 unique papers; 69% of East African author affiliations matched to an institution; co-authorship networks of 197 institutions and 169 countries with PageRank; collaboration shares by year; TF-IDF of 62,597 titles and abstracts. Full run about 5 minutes.
+- [x] **Stage 2 — Scrape:** Complete. 5 list pages, 8 category pages and 201 institution pages (214 bronze files, 6.6 MB); reference table of 362 institutions with 625 name variants.
+- [x] **Stage 3 — Process with Spark:** Complete. 69,506 records → 62,634 unique papers; 70.7% of East African author affiliations matched to an institution; co-authorship networks of 201 institutions and 169 countries with PageRank; collaboration shares by year; TF-IDF of 62,597 titles and abstracts. Full run ~3.5 minutes on an 8-core laptop.
 - [ ] **Stage 4 — Research questions:** Growth, institutional centrality, and research topics.
 - [ ] **Stage 5 — Collaborator recommender:** TF-IDF + cosine similarity recommender with evidence papers.
 

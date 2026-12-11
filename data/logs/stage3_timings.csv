@@ -1,20 +1,20 @@
 finished_at,step,seconds,rows,output_mb,shuffle_partitions,cores
-2026-12-11T14:56:34+00:00,read bronze,18.1,69506,,16,14
-2026-12-11T14:56:40+00:00,dedupe papers by ID,5.7,62634,,16,14
-2026-12-11T14:56:49+00:00,write papers,9.3,62634,72.91,16,14
-2026-12-11T14:56:53+00:00,write paper_authors,3.9,656523,40.11,16,14
-2026-12-11T14:57:41+00:00,affiliation parts and countries,18.5,1515585,,16,14
-2026-12-11T14:57:43+00:00,exact match,2.8,46826,,16,14
-2026-12-11T14:57:52+00:00,word-based match,9.0,9948,,16,14
-2026-12-11T14:57:58+00:00,write affiliations,5.1,309755,22.23,16,14
-2026-12-11T14:58:03+00:00,write author_affiliations,5.8,781030,37.3,16,14
-2026-12-11T14:58:35+00:00,paper summary,14.8,62634,0.89,16,14
-2026-12-11T14:58:37+00:00,collaboration by year,2.2,11,0.0,16,14
-2026-12-11T14:58:40+00:00,collaboration by country and year,2.4,55,0.01,16,14
-2026-12-11T14:59:05+00:00,institution edges,5.6,2487,0.02,16,14
-2026-12-11T14:59:13+00:00,"institution PageRank, all papers",8.3,197,,16,14
-2026-12-11T14:59:22+00:00,"institution PageRank, East-African-led papers",9.2,190,,16,14
-2026-12-11T14:59:25+00:00,write institution PageRank,2.3,213,0.02,16,14
-2026-12-11T14:59:36+00:00,country edges and PageRank,11.9,13115,0.05,16,14
-2026-12-11T15:00:47+00:00,fit TF-IDF pipeline,53.1,62597,0.69,16,14
-2026-12-11T15:00:55+00:00,write paper TF-IDF vectors,8.3,62597,81.15,16,14
+2026-12-11T14:11:45+00:00,read bronze,8.9,69506,,16,8
+2026-12-11T14:11:50+00:00,dedupe papers by ID,4.4,62634,,16,8
+2026-12-11T14:11:58+00:00,write papers,8.4,62634,73.08,16,8
+2026-12-11T14:12:01+00:00,write paper_authors,2.9,656523,40.11,16,8
+2026-12-11T14:12:22+00:00,affiliation parts and countries,9.5,1515585,,16,8
+2026-12-11T14:12:23+00:00,exact match,1.0,47596,,16,8
+2026-12-11T14:12:27+00:00,word-based match,4.8,10804,,16,8
+2026-12-11T14:12:30+00:00,write affiliations,3.1,309755,22.26,16,8
+2026-12-11T14:12:35+00:00,write author_affiliations,4.5,781030,35.78,16,8
+2026-12-11T14:12:51+00:00,paper summary,6.9,62634,0.86,16,8
+2026-12-11T14:12:52+00:00,collaboration by year,0.8,11,0.0,16,8
+2026-12-11T14:12:52+00:00,collaboration by country and year,0.9,55,0.01,16,8
+2026-12-11T14:13:02+00:00,institution edges,2.3,2608,0.02,16,8
+2026-12-11T14:13:05+00:00,"institution PageRank, all papers",3.0,201,,16,8
+2026-12-11T14:13:10+00:00,"institution PageRank, East-African-led papers",5.0,194,,16,8
+2026-12-11T14:13:11+00:00,write institution PageRank,1.3,215,0.02,16,8
+2026-12-11T14:13:17+00:00,country edges and PageRank,5.9,13115,0.05,16,8
+2026-12-11T14:16:12+00:00,fit TF-IDF pipeline,53.0,62597,0.7,16,8
+2026-12-11T14:16:21+00:00,write paper TF-IDF vectors,9.7,62597,80.22,16,8

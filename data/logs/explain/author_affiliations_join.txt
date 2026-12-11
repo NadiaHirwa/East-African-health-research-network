@@ -17,7 +17,7 @@ AdaptiveSparkPlan (13)
 (1) Scan parquet 
 Output [8]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliations#60]
 Batched: true
-Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/paper_authors]
+Location: InMemoryFileIndex [file:/Users/mac/East-African-health-research-network/data/silver/paper_authors]
 PushedFilters: [IsNotNull(affiliations)]
 ReadSchema: struct<paper_id:string,pub_year:int,author_pos:int,full_name:string,last_name:string,initials:string,orcid:string,affiliations:array<string>>
 
@@ -27,51 +27,51 @@ Condition : ((size(affiliations#60, false) > 0) AND isnotnull(affiliations#60))
 
 (3) Generate
 Input [8]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliations#60]
-Arguments: explode(affiliations#60), [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59], false, [affiliation#4746]
+Arguments: explode(affiliations#60), [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59], false, [affiliation#5165]
 
 (4) Filter
-Input [8]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliation#4746]
-Condition : isnotnull(affiliation#4746)
+Input [8]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliation#5165]
+Condition : isnotnull(affiliation#5165)
 
 (5) Exchange
-Input [8]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliation#4746]
-Arguments: hashpartitioning(affiliation#4746, 16), ENSURE_REQUIREMENTS, [plan_id=4437]
+Input [8]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliation#5165]
+Arguments: hashpartitioning(affiliation#5165, 16), ENSURE_REQUIREMENTS, [plan_id=5731]
 
 (6) Sort
-Input [8]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliation#4746]
-Arguments: [affiliation#4746 ASC NULLS FIRST], false, 0
+Input [8]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliation#5165]
+Arguments: [affiliation#5165 ASC NULLS FIRST], false, 0
 
 (7) Scan parquet 
-Output [7]: [affiliation#4726, countries#4727, institution_ids#4728, match_type#4729, ea_countries#4730, other_africa#4731, outside_africa#4732]
+Output [7]: [affiliation#5145, countries#5146, institution_ids#5147, match_type#5148, ea_countries#5149, other_africa#5150, outside_africa#5151]
 Batched: true
-Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/affiliations]
+Location: InMemoryFileIndex [file:/Users/mac/East-African-health-research-network/data/silver/affiliations]
 PushedFilters: [IsNotNull(affiliation)]
 ReadSchema: struct<affiliation:string,countries:array<string>,institution_ids:array<string>,match_type:string,ea_countries:array<string>,other_africa:boolean,outside_africa:boolean>
 
 (8) Filter
-Input [7]: [affiliation#4726, countries#4727, institution_ids#4728, match_type#4729, ea_countries#4730, other_africa#4731, outside_africa#4732]
-Condition : isnotnull(affiliation#4726)
+Input [7]: [affiliation#5145, countries#5146, institution_ids#5147, match_type#5148, ea_countries#5149, other_africa#5150, outside_africa#5151]
+Condition : isnotnull(affiliation#5145)
 
 (9) Exchange
-Input [7]: [affiliation#4726, countries#4727, institution_ids#4728, match_type#4729, ea_countries#4730, other_africa#4731, outside_africa#4732]
-Arguments: hashpartitioning(affiliation#4726, 16), ENSURE_REQUIREMENTS, [plan_id=4438]
+Input [7]: [affiliation#5145, countries#5146, institution_ids#5147, match_type#5148, ea_countries#5149, other_africa#5150, outside_africa#5151]
+Arguments: hashpartitioning(affiliation#5145, 16), ENSURE_REQUIREMENTS, [plan_id=5732]
 
 (10) Sort
-Input [7]: [affiliation#4726, countries#4727, institution_ids#4728, match_type#4729, ea_countries#4730, other_africa#4731, outside_africa#4732]
-Arguments: [affiliation#4726 ASC NULLS FIRST], false, 0
+Input [7]: [affiliation#5145, countries#5146, institution_ids#5147, match_type#5148, ea_countries#5149, other_africa#5150, outside_africa#5151]
+Arguments: [affiliation#5145 ASC NULLS FIRST], false, 0
 
 (11) SortMergeJoin
-Left keys [1]: [affiliation#4746]
-Right keys [1]: [affiliation#4726]
+Left keys [1]: [affiliation#5165]
+Right keys [1]: [affiliation#5145]
 Join type: Inner
 Join condition: None
 
 (12) Project
-Output [14]: [affiliation#4746, paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, countries#4727, institution_ids#4728, match_type#4729, ea_countries#4730, other_africa#4731, outside_africa#4732]
-Input [15]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliation#4746, affiliation#4726, countries#4727, institution_ids#4728, match_type#4729, ea_countries#4730, other_africa#4731, outside_africa#4732]
+Output [14]: [affiliation#5165, paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, countries#5146, institution_ids#5147, match_type#5148, ea_countries#5149, other_africa#5150, outside_africa#5151]
+Input [15]: [paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, affiliation#5165, affiliation#5145, countries#5146, institution_ids#5147, match_type#5148, ea_countries#5149, other_africa#5150, outside_africa#5151]
 
 (13) AdaptiveSparkPlan
-Output [14]: [affiliation#4746, paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, countries#4727, institution_ids#4728, match_type#4729, ea_countries#4730, other_africa#4731, outside_africa#4732]
+Output [14]: [affiliation#5165, paper_id#52, pub_year#53, author_pos#54, full_name#55, last_name#57, initials#58, orcid#59, countries#5146, institution_ids#5147, match_type#5148, ea_countries#5149, other_africa#5150, outside_africa#5151]
 Arguments: isFinalPlan=false
 
 

@@ -52,7 +52,7 @@ Arguments: [collected_at#0, query_country#3, id#9, source#10, pmid#11, doi#12, t
 (5) Scan json 
 Output [3]: [collected_at#0, payload#1, ingest_date#2]
 Batched: false
-Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/bronze/source=europepmc]
+Location: InMemoryFileIndex [file:/Users/mac/East-African-health-research-network/data/bronze/source=europepmc]
 ReadSchema: struct<collected_at:string,payload:struct<query:string,cursorMark:string,response:struct<hitCount:bigint,resultList:struct<result:array<struct<id:string,source:string,pmid:string,doi:string,title:string,abstractText:string,pubYear:string,firstPublicationDate:string,journalInfo:struct<journal:struct<title:string>>,bookOrReportDetails:struct<publisher:string>,pubTypeList:struct<pubType:array<string>>,keywordList:struct<keyword:array<string>>,grantsList:struct<grant:array<struct<agency:string>>>,authorList:struct<author:array<struct<fullName:string,firstName:string,lastName:string,initials:string,authorId:struct<type:string,value:string>,authorAffiliationDetailsList:struct<authorAffiliation:array<struct<affiliation:string>>>>>>,citedByCount:bigint,isOpenAccess:string>>>>>>
 
 (6) Filter [codegen id : 1]

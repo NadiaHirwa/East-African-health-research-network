@@ -23,93 +23,93 @@ AdaptiveSparkPlan (21)
 
 
 (1) InMemoryTableScan
-Output [6]: [pub_year#352, other_africa#355, outside_africa#356, ea_led#358, ea_countries#360, cross_border#363]
-Arguments: [pub_year#352, other_africa#355, outside_africa#356, ea_led#358, ea_countries#360, cross_border#363], [(size(ea_countries#360, false) > 0), isnotnull(ea_countries#360)]
+Output [6]: [pub_year#264, other_africa#267, outside_africa#268, ea_led#270, ea_countries#272, cross_border#275]
+Arguments: [pub_year#264, other_africa#267, outside_africa#268, ea_led#270, ea_countries#272, cross_border#275], [(size(ea_countries#272, false) > 0), isnotnull(ea_countries#272)]
 
 (2) InMemoryRelation
-Arguments: [paper_id#351, pub_year#352, found_in#353, n_authors#354, other_africa#355, outside_africa#356, institution_ids#357, ea_led#358, first_author_has_aff#359, ea_countries#360, n_ea_countries#361, n_institutions#362, cross_border#363], StorageLevel(disk, memory, deserialized, 1 replicas)
+Arguments: [paper_id#263, pub_year#264, found_in#265, n_authors#266, other_africa#267, outside_africa#268, institution_ids#269, ea_led#270, first_author_has_aff#271, ea_countries#272, n_ea_countries#273, n_institutions#274, cross_border#275], StorageLevel(disk, memory, deserialized, 1 replicas)
 
 (3) Scan parquet 
-Output [13]: [paper_id#351, pub_year#352, found_in#353, n_authors#354, other_africa#355, outside_africa#356, institution_ids#357, ea_led#358, first_author_has_aff#359, ea_countries#360, n_ea_countries#361, n_institutions#362, cross_border#363]
+Output [13]: [paper_id#263, pub_year#264, found_in#265, n_authors#266, other_africa#267, outside_africa#268, institution_ids#269, ea_led#270, first_author_has_aff#271, ea_countries#272, n_ea_countries#273, n_institutions#274, cross_border#275]
 Batched: true
-Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/gold/paper_summary]
+Location: InMemoryFileIndex [file:/Users/mac/East-African-health-research-network/data/gold/paper_summary]
 ReadSchema: struct<paper_id:string,pub_year:int,found_in:array<string>,n_authors:int,other_africa:boolean,outside_africa:boolean,institution_ids:array<string>,ea_led:boolean,first_author_has_aff:boolean,ea_countries:array<string>,n_ea_countries:int,n_institutions:int,cross_border:boolean>
 
 (4) ColumnarToRow [codegen id : 1]
-Input [13]: [paper_id#351, pub_year#352, found_in#353, n_authors#354, other_africa#355, outside_africa#356, institution_ids#357, ea_led#358, first_author_has_aff#359, ea_countries#360, n_ea_countries#361, n_institutions#362, cross_border#363]
+Input [13]: [paper_id#263, pub_year#264, found_in#265, n_authors#266, other_africa#267, outside_africa#268, institution_ids#269, ea_led#270, first_author_has_aff#271, ea_countries#272, n_ea_countries#273, n_institutions#274, cross_border#275]
 
 (5) Filter
-Input [6]: [pub_year#352, other_africa#355, outside_africa#356, ea_led#358, ea_countries#360, cross_border#363]
-Condition : ((size(ea_countries#360, false) > 0) AND isnotnull(ea_countries#360))
+Input [6]: [pub_year#264, other_africa#267, outside_africa#268, ea_led#270, ea_countries#272, cross_border#275]
+Condition : ((size(ea_countries#272, false) > 0) AND isnotnull(ea_countries#272))
 
 (6) Generate
-Input [6]: [pub_year#352, other_africa#355, outside_africa#356, ea_led#358, ea_countries#360, cross_border#363]
-Arguments: explode(ea_countries#360), [pub_year#352, other_africa#355, outside_africa#356, ea_led#358, cross_border#363], false, [country#1545]
+Input [6]: [pub_year#264, other_africa#267, outside_africa#268, ea_led#270, ea_countries#272, cross_border#275]
+Arguments: explode(ea_countries#272), [pub_year#264, other_africa#267, outside_africa#268, ea_led#270, cross_border#275], false, [country#1457]
 
 (7) HashAggregate
-Input [6]: [pub_year#352, other_africa#355, outside_africa#356, ea_led#358, cross_border#363, country#1545]
-Keys [2]: [country#1545, pub_year#352]
-Functions [5]: [partial_count(1), partial_avg(cast(cross_border#363 as int)), partial_avg(cast(other_africa#355 as int)), partial_avg(cast(outside_africa#356 as int)), partial_avg(cast(ea_led#358 as int))]
-Aggregate Attributes [9]: [count#1787L, sum#1788, count#1789L, sum#1790, count#1791L, sum#1792, count#1793L, sum#1794, count#1795L]
-Results [11]: [country#1545, pub_year#352, count#1796L, sum#1797, count#1798L, sum#1799, count#1800L, sum#1801, count#1802L, sum#1803, count#1804L]
+Input [6]: [pub_year#264, other_africa#267, outside_africa#268, ea_led#270, cross_border#275, country#1457]
+Keys [2]: [country#1457, pub_year#264]
+Functions [5]: [partial_count(1), partial_avg(cast(cross_border#275 as int)), partial_avg(cast(other_africa#267 as int)), partial_avg(cast(outside_africa#268 as int)), partial_avg(cast(ea_led#270 as int))]
+Aggregate Attributes [9]: [count#1699L, sum#1700, count#1701L, sum#1702, count#1703L, sum#1704, count#1705L, sum#1706, count#1707L]
+Results [11]: [country#1457, pub_year#264, count#1708L, sum#1709, count#1710L, sum#1711, count#1712L, sum#1713, count#1714L, sum#1715, count#1716L]
 
 (8) Exchange
-Input [11]: [country#1545, pub_year#352, count#1796L, sum#1797, count#1798L, sum#1799, count#1800L, sum#1801, count#1802L, sum#1803, count#1804L]
-Arguments: hashpartitioning(country#1545, pub_year#352, 16), ENSURE_REQUIREMENTS, [plan_id=702]
+Input [11]: [country#1457, pub_year#264, count#1708L, sum#1709, count#1710L, sum#1711, count#1712L, sum#1713, count#1714L, sum#1715, count#1716L]
+Arguments: hashpartitioning(country#1457, pub_year#264, 16), ENSURE_REQUIREMENTS, [plan_id=713]
 
 (9) HashAggregate
-Input [11]: [country#1545, pub_year#352, count#1796L, sum#1797, count#1798L, sum#1799, count#1800L, sum#1801, count#1802L, sum#1803, count#1804L]
-Keys [2]: [country#1545, pub_year#352]
-Functions [5]: [count(1), avg(cast(cross_border#363 as int)), avg(cast(other_africa#355 as int)), avg(cast(outside_africa#356 as int)), avg(cast(ea_led#358 as int))]
-Aggregate Attributes [5]: [count(1)#1565L, avg(cast(cross_border#363 as int))#1566, avg(cast(other_africa#355 as int))#1567, avg(cast(outside_africa#356 as int))#1568, avg(cast(ea_led#358 as int))#1569]
-Results [7]: [country#1545, pub_year#352, count(1)#1565L AS papers#1546L, round(avg(cast(cross_border#363 as int))#1566, 4) AS cross_border_share#1547, round(avg(cast(other_africa#355 as int))#1567, 4) AS other_africa_share#1548, round(avg(cast(outside_africa#356 as int))#1568, 4) AS outside_africa_share#1549, round(avg(cast(ea_led#358 as int))#1569, 4) AS ea_led_share#1550]
+Input [11]: [country#1457, pub_year#264, count#1708L, sum#1709, count#1710L, sum#1711, count#1712L, sum#1713, count#1714L, sum#1715, count#1716L]
+Keys [2]: [country#1457, pub_year#264]
+Functions [5]: [count(1), avg(cast(cross_border#275 as int)), avg(cast(other_africa#267 as int)), avg(cast(outside_africa#268 as int)), avg(cast(ea_led#270 as int))]
+Aggregate Attributes [5]: [count(1)#1477L, avg(cast(cross_border#275 as int))#1478, avg(cast(other_africa#267 as int))#1479, avg(cast(outside_africa#268 as int))#1480, avg(cast(ea_led#270 as int))#1481]
+Results [7]: [country#1457, pub_year#264, count(1)#1477L AS papers#1458L, round(avg(cast(cross_border#275 as int))#1478, 4) AS cross_border_share#1459, round(avg(cast(other_africa#267 as int))#1479, 4) AS other_africa_share#1460, round(avg(cast(outside_africa#268 as int))#1480, 4) AS outside_africa_share#1461, round(avg(cast(ea_led#270 as int))#1481, 4) AS ea_led_share#1462]
 
 (10) Exchange
-Input [7]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550]
-Arguments: hashpartitioning(country#1545, 16), ENSURE_REQUIREMENTS, [plan_id=705]
+Input [7]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462]
+Arguments: hashpartitioning(country#1457, 16), ENSURE_REQUIREMENTS, [plan_id=716]
 
 (11) Sort
-Input [7]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550]
-Arguments: [country#1545 ASC NULLS FIRST, pub_year#352 ASC NULLS FIRST], false, 0
+Input [7]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462]
+Arguments: [country#1457 ASC NULLS FIRST, pub_year#264 ASC NULLS FIRST], false, 0
 
 (12) Window
-Input [7]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550]
-Arguments: [lag(papers#1546L, -1, null) windowspecdefinition(country#1545, pub_year#352 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we0#1571L, sum(papers#1546L) windowspecdefinition(country#1545, pub_year#352 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS papers_cumulative#1572L], [country#1545], [pub_year#352 ASC NULLS FIRST]
+Input [7]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462]
+Arguments: [lag(papers#1458L, -1, null) windowspecdefinition(country#1457, pub_year#264 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -1, -1)) AS _we0#1483L, sum(papers#1458L) windowspecdefinition(country#1457, pub_year#264 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS papers_cumulative#1484L], [country#1457], [pub_year#264 ASC NULLS FIRST]
 
 (13) Project
-Output [9]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, round(((cast(papers#1546L as double) / cast(_we0#1571L as double)) - 1.0), 4) AS papers_growth#1570, papers_cumulative#1572L]
-Input [9]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, _we0#1571L, papers_cumulative#1572L]
+Output [9]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, round(((cast(papers#1458L as double) / cast(_we0#1483L as double)) - 1.0), 4) AS papers_growth#1482, papers_cumulative#1484L]
+Input [9]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, _we0#1483L, papers_cumulative#1484L]
 
 (14) Exchange
-Input [9]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, papers_growth#1570, papers_cumulative#1572L]
-Arguments: hashpartitioning(pub_year#352, 16), ENSURE_REQUIREMENTS, [plan_id=710]
+Input [9]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, papers_growth#1482, papers_cumulative#1484L]
+Arguments: hashpartitioning(pub_year#264, 16), ENSURE_REQUIREMENTS, [plan_id=721]
 
 (15) Sort
-Input [9]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, papers_growth#1570, papers_cumulative#1572L]
-Arguments: [pub_year#352 ASC NULLS FIRST, outside_africa_share#1549 DESC NULLS LAST], false, 0
+Input [9]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, papers_growth#1482, papers_cumulative#1484L]
+Arguments: [pub_year#264 ASC NULLS FIRST, outside_africa_share#1461 DESC NULLS LAST], false, 0
 
 (16) Window
-Input [9]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, papers_growth#1570, papers_cumulative#1572L]
-Arguments: [sum(papers#1546L) windowspecdefinition(pub_year#352, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#1576L], [pub_year#352]
+Input [9]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, papers_growth#1482, papers_cumulative#1484L]
+Arguments: [sum(papers#1458L) windowspecdefinition(pub_year#264, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#1488L], [pub_year#264]
 
 (17) Project
-Output [10]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, papers_growth#1570, papers_cumulative#1572L, round((cast(papers#1546L as double) / cast(_we0#1576L as double)), 4) AS share_of_year#1574]
-Input [10]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, papers_growth#1570, papers_cumulative#1572L, _we0#1576L]
+Output [10]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, papers_growth#1482, papers_cumulative#1484L, round((cast(papers#1458L as double) / cast(_we0#1488L as double)), 4) AS share_of_year#1486]
+Input [10]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, papers_growth#1482, papers_cumulative#1484L, _we0#1488L]
 
 (18) Window
-Input [10]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, papers_growth#1570, papers_cumulative#1572L, share_of_year#1574]
-Arguments: [rank(outside_africa_share#1549) windowspecdefinition(pub_year#352, outside_africa_share#1549 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS outside_africa_rank#1577], [pub_year#352], [outside_africa_share#1549 DESC NULLS LAST]
+Input [10]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, papers_growth#1482, papers_cumulative#1484L, share_of_year#1486]
+Arguments: [rank(outside_africa_share#1461) windowspecdefinition(pub_year#264, outside_africa_share#1461 DESC NULLS LAST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS outside_africa_rank#1489], [pub_year#264], [outside_africa_share#1461 DESC NULLS LAST]
 
 (19) Exchange
-Input [11]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, papers_growth#1570, papers_cumulative#1572L, share_of_year#1574, outside_africa_rank#1577]
-Arguments: rangepartitioning(country#1545 ASC NULLS FIRST, pub_year#352 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=724]
+Input [11]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, papers_growth#1482, papers_cumulative#1484L, share_of_year#1486, outside_africa_rank#1489]
+Arguments: rangepartitioning(country#1457 ASC NULLS FIRST, pub_year#264 ASC NULLS FIRST, 16), ENSURE_REQUIREMENTS, [plan_id=735]
 
 (20) Sort
-Input [11]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, papers_growth#1570, papers_cumulative#1572L, share_of_year#1574, outside_africa_rank#1577]
-Arguments: [country#1545 ASC NULLS FIRST, pub_year#352 ASC NULLS FIRST], true, 0
+Input [11]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, papers_growth#1482, papers_cumulative#1484L, share_of_year#1486, outside_africa_rank#1489]
+Arguments: [country#1457 ASC NULLS FIRST, pub_year#264 ASC NULLS FIRST], true, 0
 
 (21) AdaptiveSparkPlan
-Output [11]: [country#1545, pub_year#352, papers#1546L, cross_border_share#1547, other_africa_share#1548, outside_africa_share#1549, ea_led_share#1550, papers_growth#1570, papers_cumulative#1572L, share_of_year#1574, outside_africa_rank#1577]
+Output [11]: [country#1457, pub_year#264, papers#1458L, cross_border_share#1459, other_africa_share#1460, outside_africa_share#1461, ea_led_share#1462, papers_growth#1482, papers_cumulative#1484L, share_of_year#1486, outside_africa_rank#1489]
 Arguments: isFinalPlan=false
 
 

@@ -18,7 +18,7 @@ AdaptiveSparkPlan (14)
 (1) Scan parquet 
 Output [4]: [paper_id#0, n_authors#12, found_in#15, pub_year#17]
 Batched: true
-Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/papers]
+Location: InMemoryFileIndex [file:/Users/mac/East-African-health-research-network/data/silver/papers]
 ReadSchema: struct<paper_id:string,n_authors:int,found_in:array<string>>
 
 (2) Exchange
@@ -32,7 +32,7 @@ Arguments: [paper_id#0 ASC NULLS FIRST], false, 0
 (4) Scan parquet 
 Output [6]: [paper_id#19, author_pos#21, institution_ids#27, ea_countries#29, other_africa#30, outside_africa#31]
 Batched: true
-Location: InMemoryFileIndex [file:/home/nadia/Desktop/East-African-health-research-network/data/silver/author_affiliations]
+Location: InMemoryFileIndex [file:/Users/mac/East-African-health-research-network/data/silver/author_affiliations]
 PushedFilters: [IsNotNull(paper_id)]
 ReadSchema: struct<paper_id:string,author_pos:int,institution_ids:array<string>,ea_countries:array<string>,other_africa:boolean,outside_africa:boolean>
 
