@@ -1,0 +1,1670 @@
+[
+  {
+    "idea": "climate change rainfall temperature and childhood diarrhoea rotavirus waterborne disease in East Africa",
+    "home_institution": "University of Rwanda",
+    "home_institution_id": "rwa-university-of-rwanda",
+    "home_total_papers": 2820,
+    "home_matching_papers": 14,
+    "papers_considered": 250,
+    "top_matching_papers": [
+      {
+        "paper_id": "MED:29342306",
+        "pub_year": 2018,
+        "cosine": 0.394,
+        "title": "Prevalence and Factors Associated with Diarrhoea among Children between 6 and 59 Months of Age in Mwanza City Tanzania.",
+        "journal": "Journal of tropical pediatrics"
+      },
+      {
+        "paper_id": "MED:37098095",
+        "pub_year": 2023,
+        "cosine": 0.293,
+        "title": "Rotavirus infections and their genotype distribution in Rwanda before and after the introduction of rotavirus vaccination.",
+        "journal": "PloS one"
+      },
+      {
+        "paper_id": "MED:41177557",
+        "pub_year": 2025,
+        "cosine": 0.289,
+        "title": "Climate change: the African child.",
+        "journal": "BMJ paediatrics open"
+      },
+      {
+        "paper_id": "MED:34080010",
+        "pub_year": 2021,
+        "cosine": 0.285,
+        "title": "Rotavirus Diarrhoea among Children Aged <5 Years in Hospital Setting in Dar Es Salaam, Tanzania.",
+        "journal": "Journal of tropical pediatrics"
+      },
+      {
+        "paper_id": "MED:39231835",
+        "pub_year": 2024,
+        "cosine": 0.284,
+        "title": "Patterns of rainfall and temperature and their relationships with potential evapotranspiration rates over the period 1981-2022 in parts of central, western, southern, and southwestern Uganda.",
+        "journal": "Environmental monitoring and assessment"
+      }
+    ],
+    "institutions": [
+      {
+        "institution_id": "ken-kenya-medical-research-institute",
+        "name": "Kenya Medical Research Institute",
+        "country": "Kenya",
+        "kind": "research institute",
+        "score": 6.774,
+        "matching_papers": 40,
+        "max_cosine": 0.262,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 17,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:40716798",
+            "pub_year": 2025,
+            "cosine": 0.262,
+            "title": "Is rotavirus aetiology in young children with acute diarrhoea associated with sociodemographic and clinical factors, including rotavirus vaccination status? A secondary cross-sectional analysis of the ABCD trial.",
+            "journal": "BMJ global health",
+            "pmid": "40716798",
+            "doi": "10.1136/bmjgh-2024-018337"
+          },
+          {
+            "paper_id": "MED:33735293",
+            "pub_year": 2021,
+            "cosine": 0.258,
+            "title": "Impact of recent climate extremes on mosquito-borne disease transmission in Kenya.",
+            "journal": "PLoS neglected tropical diseases",
+            "pmid": "33735293",
+            "doi": "10.1371/journal.pntd.0009182"
+          },
+          {
+            "paper_id": "MED:28451016",
+            "pub_year": 2017,
+            "cosine": 0.241,
+            "title": "Prevalence and genetic diversity of rotavirus infection in children with acute gastroenteritis in a hospital setting, Nairobi Kenya in post vaccination era: a cross-sectional study.",
+            "journal": "The Pan African medical journal",
+            "pmid": "28451016",
+            "doi": "10.11604/pamj.2017.26.38.10312"
+          }
+        ]
+      },
+      {
+        "institution_id": "ken-university-of-nairobi",
+        "name": "University of Nairobi",
+        "country": "Kenya",
+        "kind": "university or college",
+        "score": 4.552,
+        "matching_papers": 26,
+        "max_cosine": 0.268,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 68,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:30309343",
+            "pub_year": 2018,
+            "cosine": 0.268,
+            "title": "Prevalence of rotavirus infection among children with acute diarrhoea after rotavirus vaccine introduction in Kenya, a hospital cross-sectional study.",
+            "journal": "BMC pediatrics",
+            "pmid": "30309343",
+            "doi": "10.1186/s12887-018-1291-8"
+          },
+          {
+            "paper_id": "MED:36146541",
+            "pub_year": 2022,
+            "cosine": 0.247,
+            "title": "Maintaining Momentum for Rotavirus Immunization in Africa during the COVID-19 Era: Report of the 13th African Rotavirus Symposium.",
+            "journal": "Vaccines",
+            "pmid": "36146541",
+            "doi": "10.3390/vaccines10091463"
+          },
+          {
+            "paper_id": "MED:37792381",
+            "pub_year": 2023,
+            "cosine": 0.221,
+            "title": "Climate Change and Mental Health-Time to Act Now.",
+            "journal": "JAMA psychiatry",
+            "pmid": "37792381",
+            "doi": "10.1001/jamapsychiatry.2023.3413"
+          }
+        ]
+      },
+      {
+        "institution_id": "uga-makerere-university",
+        "name": "Makerere University",
+        "country": "Uganda",
+        "kind": "university or college",
+        "score": 2.883,
+        "matching_papers": 18,
+        "max_cosine": 0.214,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 134,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:38312714",
+            "pub_year": 2024,
+            "cosine": 0.214,
+            "title": "Climate Change and Human Health in Africa in Relation to Opportunities to Strengthen Mitigating Potential and Adaptive Capacity: Strategies to Inform an African \"Brains Trust\".",
+            "journal": "Annals of global health",
+            "pmid": "38312714",
+            "doi": "10.5334/aogh.4260"
+          },
+          {
+            "paper_id": "MED:39878913",
+            "pub_year": 2025,
+            "cosine": 0.209,
+            "title": "Assessing the role of education level on climate change belief, concern and action: a multinational survey of healthcare professionals in nephrology.",
+            "journal": "Journal of nephrology",
+            "pmid": "39878913",
+            "doi": "10.1007/s40620-024-02195-0"
+          },
+          {
+            "paper_id": "MED:39578806",
+            "pub_year": 2024,
+            "cosine": 0.196,
+            "title": "Coverage and distributional benefit-cost of rotavirus vaccine in Uganda: an analysis of routine health facility aggregated data.",
+            "journal": "Cost effectiveness and resource allocation : C/E",
+            "pmid": "39578806",
+            "doi": "10.1186/s12962-024-00586-5"
+          }
+        ]
+      },
+      {
+        "institution_id": "tan-university-of-dar-es-salaam",
+        "name": "University of Dar es Salaam",
+        "country": "Tanzania",
+        "kind": "university or college",
+        "score": 2.85,
+        "matching_papers": 18,
+        "max_cosine": 0.216,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 8,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:35195785",
+            "pub_year": 2023,
+            "cosine": 0.216,
+            "title": "Climate Change Vulnerability Assessment for the Rondo Dwarf Galago in Coastal Forests, Tanzania.",
+            "journal": "Environmental management",
+            "pmid": "35195785",
+            "doi": "10.1007/s00267-022-01605-y"
+          },
+          {
+            "paper_id": "MED:40082304",
+            "pub_year": 2025,
+            "cosine": 0.189,
+            "title": "Strengthening Link between National Adaptation Plans (NAPs), Sector Policies and National Development Plans: Implications for Climate Change Governance.",
+            "journal": "Environmental management",
+            "pmid": "40082304",
+            "doi": "10.1007/s00267-025-02141-1"
+          },
+          {
+            "paper_id": "MED:35488120",
+            "pub_year": 2022,
+            "cosine": 0.182,
+            "title": "Climate change will disproportionally affect the most genetically diverse lineages of a widespread African tree species.",
+            "journal": "Scientific reports",
+            "pmid": "35488120",
+            "doi": "10.1038/s41598-022-11182-z"
+          }
+        ]
+      },
+      {
+        "institution_id": "ken-international-livestock-research-institute",
+        "name": "International Livestock Research Institute",
+        "country": "Kenya",
+        "kind": "research institute",
+        "score": 2.769,
+        "matching_papers": 16,
+        "max_cosine": 0.243,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 10,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:39883787",
+            "pub_year": 2025,
+            "cosine": 0.243,
+            "title": "A framework for managing infectious diseases in rural areas in low- and middle-income countries in the face of climate change-East Africa as a case study.",
+            "journal": "PLOS global public health",
+            "pmid": "39883787",
+            "doi": "10.1371/journal.pgph.0003892"
+          },
+          {
+            "paper_id": "MED:37143891",
+            "pub_year": 2023,
+            "cosine": 0.218,
+            "title": "How can climate change and its interaction with other compounding risks be considered in evaluation? Experiences from Vietnam.",
+            "journal": "Evaluation (London, England : 1995)",
+            "pmid": "37143891",
+            "doi": "10.1177/13563890231156954"
+          },
+          {
+            "paper_id": "MED:39674199",
+            "pub_year": 2024,
+            "cosine": 0.209,
+            "title": "Intersections between climate change and antimicrobial resistance: a systematic scoping review.",
+            "journal": "The Lancet. Planetary health",
+            "pmid": "39674199",
+            "doi": "10.1016/s2542-5196(24)00273-0"
+          }
+        ]
+      }
+    ],
+    "researchers": [
+      {
+        "researcher_key": "name_inst:nyangao j@ken-kenya-medical-research-institute",
+        "name": "Nyangao J",
+        "institution": "Kenya Medical Research Institute",
+        "institution_id": "ken-kenya-medical-research-institute",
+        "country": "Kenya",
+        "disambiguation": "name+institution",
+        "score": 1.786,
+        "matching_papers": 10,
+        "max_cosine": 0.241,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:28451016",
+            "pub_year": 2017,
+            "cosine": 0.241,
+            "title": "Prevalence and genetic diversity of rotavirus infection in children with acute gastroenteritis in a hospital setting, Nairobi Kenya in post vaccination era: a cross-sectional study.",
+            "journal": "The Pan African medical journal",
+            "pmid": "28451016",
+            "doi": "10.11604/pamj.2017.26.38.10312"
+          },
+          {
+            "paper_id": "MED:29432666",
+            "pub_year": 2018,
+            "cosine": 0.229,
+            "title": "Impact of rotavirus vaccination on rotavirus hospitalisation rates among a resource-limited rural population in Mbita, Western Kenya.",
+            "journal": "Tropical medicine & international health : TM & IH",
+            "pmid": "29432666",
+            "doi": "10.1111/tmi.13040"
+          },
+          {
+            "paper_id": "MED:30167031",
+            "pub_year": 2017,
+            "cosine": 0.194,
+            "title": "Molecular epidemiology and associated risk factors of rotavirus infection among children < 5 yrs hospitalized for acute gastroenteritis in North Eastern, Kenya, 2012.",
+            "journal": "The Pan African medical journal",
+            "pmid": "30167031",
+            "doi": "10.11604/pamj.supp.2017.28.1.2486"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0003-3702-3030",
+        "name": "Omore R",
+        "institution": "Kenya Medical Research Institute",
+        "institution_id": "ken-kenya-medical-research-institute",
+        "country": "Kenya",
+        "disambiguation": "ORCID",
+        "score": 1.319,
+        "matching_papers": 8,
+        "max_cosine": 0.222,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:31326980",
+            "pub_year": 2020,
+            "cosine": 0.222,
+            "title": "Effectiveness of Monovalent Rotavirus Vaccine Against Hospitalization With Acute Rotavirus Gastroenteritis in Kenyan Children.",
+            "journal": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
+            "pmid": "31326980",
+            "doi": "10.1093/cid/ciz664"
+          },
+          {
+            "paper_id": "MED:30428944",
+            "pub_year": 2018,
+            "cosine": 0.177,
+            "title": "Diarrhoea, enteric pathogen detection and nutritional indicators among controls in the Global Enteric Multicenter Study, Kenya site: an opportunity to understand reference populations in case-control studies of diarrhoea.",
+            "journal": "Epidemiology and infection",
+            "pmid": "30428944",
+            "doi": "10.1017/s0950268818002972"
+          },
+          {
+            "paper_id": "MED:27494517",
+            "pub_year": 2016,
+            "cosine": 0.174,
+            "title": "Epidemiology, Seasonality and Factors Associated with Rotavirus Infection among Children with Moderate-to-Severe Diarrhea in Rural Western Kenya, 2008-2012: The Global Enteric Multicenter Study (GEMS).",
+            "journal": "PloS one",
+            "pmid": "27494517",
+            "doi": "10.1371/journal.pone.0160060"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0002-7069-6408",
+        "name": "Manji K",
+        "institution": "Muhimbili University of Health and Allied Sciences",
+        "institution_id": "tan-muhimbili-university-of-health-and-allied-sciences",
+        "country": "Tanzania",
+        "disambiguation": "ORCID",
+        "score": 1.174,
+        "matching_papers": 6,
+        "max_cosine": 0.285,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 1,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:34080010",
+            "pub_year": 2021,
+            "cosine": 0.285,
+            "title": "Rotavirus Diarrhoea among Children Aged <5 Years in Hospital Setting in Dar Es Salaam, Tanzania.",
+            "journal": "Journal of tropical pediatrics",
+            "pmid": "34080010",
+            "doi": "10.1093/tropej/fmab035"
+          },
+          {
+            "paper_id": "MED:40716798",
+            "pub_year": 2025,
+            "cosine": 0.262,
+            "title": "Is rotavirus aetiology in young children with acute diarrhoea associated with sociodemographic and clinical factors, including rotavirus vaccination status? A secondary cross-sectional analysis of the ABCD trial.",
+            "journal": "BMJ global health",
+            "pmid": "40716798",
+            "doi": "10.1136/bmjgh-2024-018337"
+          },
+          {
+            "paper_id": "MED:39388679",
+            "pub_year": 2024,
+            "cosine": 0.169,
+            "title": "Characteristics and outcomes of children 2-23 months of age with prolonged diarrhoea: A secondary analysis of data from the 'Antibiotics for Children with Diarrhea' trial.",
+            "journal": "Journal of global health",
+            "pmid": "39388679",
+            "doi": "10.7189/jogh.14.04196"
+          }
+        ]
+      },
+      {
+        "researcher_key": "name_inst:ochieng jb@ken-kenya-medical-research-institute",
+        "name": "Ochieng JB",
+        "institution": "Kenya Medical Research Institute",
+        "institution_id": "ken-kenya-medical-research-institute",
+        "country": "Kenya",
+        "disambiguation": "name+institution",
+        "score": 1.165,
+        "matching_papers": 7,
+        "max_cosine": 0.222,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:31326980",
+            "pub_year": 2020,
+            "cosine": 0.222,
+            "title": "Effectiveness of Monovalent Rotavirus Vaccine Against Hospitalization With Acute Rotavirus Gastroenteritis in Kenyan Children.",
+            "journal": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
+            "pmid": "31326980",
+            "doi": "10.1093/cid/ciz664"
+          },
+          {
+            "paper_id": "MED:30428944",
+            "pub_year": 2018,
+            "cosine": 0.177,
+            "title": "Diarrhoea, enteric pathogen detection and nutritional indicators among controls in the Global Enteric Multicenter Study, Kenya site: an opportunity to understand reference populations in case-control studies of diarrhoea.",
+            "journal": "Epidemiology and infection",
+            "pmid": "30428944",
+            "doi": "10.1017/s0950268818002972"
+          },
+          {
+            "paper_id": "MED:27494517",
+            "pub_year": 2016,
+            "cosine": 0.174,
+            "title": "Epidemiology, Seasonality and Factors Associated with Rotavirus Infection among Children with Moderate-to-Severe Diarrhea in Rural Western Kenya, 2008-2012: The Global Enteric Multicenter Study (GEMS).",
+            "journal": "PloS one",
+            "pmid": "27494517",
+            "doi": "10.1371/journal.pone.0160060"
+          }
+        ]
+      },
+      {
+        "researcher_key": "name_country:rugambwa c@Rwanda",
+        "name": "Rugambwa C",
+        "institution": "Unmatched institution (Rwanda)",
+        "institution_id": "",
+        "country": "Rwanda",
+        "disambiguation": "name+country",
+        "score": 0.864,
+        "matching_papers": 4,
+        "max_cosine": 0.262,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:26823214",
+            "pub_year": 2016,
+            "cosine": 0.262,
+            "title": "Effect of pentavalent rotavirus vaccine introduction on hospital admissions for diarrhoea and rotavirus in children in Rwanda: a time-series analysis.",
+            "journal": "The Lancet. Global health",
+            "pmid": "26823214",
+            "doi": "10.1016/s2214-109x(15)00270-3"
+          },
+          {
+            "paper_id": "MED:27059358",
+            "pub_year": 2016,
+            "cosine": 0.22,
+            "title": "Effectiveness of Pentavalent Rotavirus Vaccine Under Conditions of Routine Use in Rwanda.",
+            "journal": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
+            "pmid": "27059358",
+            "doi": "10.1093/cid/civ1016"
+          },
+          {
+            "paper_id": "MED:29754701",
+            "pub_year": 2018,
+            "cosine": 0.199,
+            "title": "Impact of routine rotavirus vaccination on all-cause and rotavirus hospitalizations during the first four years following vaccine introduction in Rwanda.",
+            "journal": "Vaccine",
+            "pmid": "29754701",
+            "doi": "10.1016/j.vaccine.2018.01.072"
+          }
+        ]
+      }
+    ],
+    "internal_experts_preview": [
+      {
+        "researcher_key": "name_inst:kabayiza jc@rwa-university-of-rwanda",
+        "name": "Kabayiza JC",
+        "institution": "University of Rwanda",
+        "institution_id": "rwa-university-of-rwanda",
+        "country": "Rwanda",
+        "disambiguation": "name+institution",
+        "score": 0.794,
+        "matching_papers": 4,
+        "max_cosine": 0.293,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 8,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:37098095",
+            "pub_year": 2023,
+            "cosine": 0.293,
+            "title": "Rotavirus infections and their genotype distribution in Rwanda before and after the introduction of rotavirus vaccination.",
+            "journal": "PloS one",
+            "pmid": "37098095",
+            "doi": "10.1371/journal.pone.0284934"
+          },
+          {
+            "paper_id": "MED:39248312",
+            "pub_year": 2024,
+            "cosine": 0.196,
+            "title": "Shigella and Enterotoxigenic Escherichia coli Have Replaced Rotavirus as Main Causes of Childhood Diarrhea in Rwanda After 10 Years of Rotavirus Vaccination.",
+            "journal": "The Journal of infectious diseases",
+            "pmid": "39248312",
+            "doi": "10.1093/infdis/jiae446"
+          },
+          {
+            "paper_id": "MED:40550361",
+            "pub_year": 2025,
+            "cosine": 0.157,
+            "title": "Acquisition and clearance of enteric pathogens in children under 5 years of age in Kigali and Musanze, Rwanda, 2022: a longitudinal cohort study.",
+            "journal": "Clinical microbiology and infection : the official publication of the European Society of Clinical Microbiology and Infectious Diseases",
+            "pmid": "40550361",
+            "doi": "10.1016/j.cmi.2025.06.018"
+          }
+        ]
+      },
+      {
+        "researcher_key": "name_country:kabayiza jc@Rwanda",
+        "name": "Kabayiza JC",
+        "institution": "Unmatched institution (Rwanda)",
+        "institution_id": "",
+        "country": "Rwanda",
+        "disambiguation": "name+country",
+        "score": 0.637,
+        "matching_papers": 3,
+        "max_cosine": 0.293,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 9,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:37098095",
+            "pub_year": 2023,
+            "cosine": 0.293,
+            "title": "Rotavirus infections and their genotype distribution in Rwanda before and after the introduction of rotavirus vaccination.",
+            "journal": "PloS one",
+            "pmid": "37098095",
+            "doi": "10.1371/journal.pone.0284934"
+          },
+          {
+            "paper_id": "MED:39248312",
+            "pub_year": 2024,
+            "cosine": 0.196,
+            "title": "Shigella and Enterotoxigenic Escherichia coli Have Replaced Rotavirus as Main Causes of Childhood Diarrhea in Rwanda After 10 Years of Rotavirus Vaccination.",
+            "journal": "The Journal of infectious diseases",
+            "pmid": "39248312",
+            "doi": "10.1093/infdis/jiae446"
+          },
+          {
+            "paper_id": "MED:40431244",
+            "pub_year": 2025,
+            "cosine": 0.148,
+            "title": "Non-Secretor Status Due to FUT2 Stop Mutation Is Associated with Reduced Rotavirus Infections but Not with Other Enteric Pathogens in Rwandan Children.",
+            "journal": "Microorganisms",
+            "pmid": "40431244",
+            "doi": "10.3390/microorganisms13051071"
+          }
+        ]
+      },
+      {
+        "researcher_key": "name_country:uwimana j@Rwanda",
+        "name": "Uwimana J",
+        "institution": "Unmatched institution (Rwanda)",
+        "institution_id": "",
+        "country": "Rwanda",
+        "disambiguation": "name+country",
+        "score": 0.511,
+        "matching_papers": 3,
+        "max_cosine": 0.199,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 8,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:29754701",
+            "pub_year": 2018,
+            "cosine": 0.199,
+            "title": "Impact of routine rotavirus vaccination on all-cause and rotavirus hospitalizations during the first four years following vaccine introduction in Rwanda.",
+            "journal": "Vaccine",
+            "pmid": "29754701",
+            "doi": "10.1016/j.vaccine.2018.01.072"
+          },
+          {
+            "paper_id": "MED:39607893",
+            "pub_year": 2025,
+            "cosine": 0.161,
+            "title": "Rotavirus Vaccine Effectiveness Stratified By National-Level Characteristics: An Introduction to the 24-Country MNSSTER-V Project, 2007-2023.",
+            "journal": "The Journal of infectious diseases",
+            "pmid": "39607893",
+            "doi": "10.1093/infdis/jiae597"
+          },
+          {
+            "paper_id": "MED:33445703",
+            "pub_year": 2021,
+            "cosine": 0.151,
+            "title": "Whole-Genome Analyses Identifies Multiple Reassortant Rotavirus Strains in Rwanda Post-Vaccine Introduction.",
+            "journal": "Viruses",
+            "pmid": "33445703",
+            "doi": "10.3390/v13010095"
+          }
+        ]
+      }
+    ],
+    "demo_id": "idea1_climate_diarrhoea",
+    "demo_title": "Climate change and childhood diarrhoea"
+  },
+  {
+    "idea": "antimicrobial resistance multidrug resistant bacteria neonatal sepsis bloodstream infection hospital acquired infection",
+    "home_institution": "University of Rwanda",
+    "home_institution_id": "rwa-university-of-rwanda",
+    "home_total_papers": 2820,
+    "home_matching_papers": 10,
+    "papers_considered": 250,
+    "top_matching_papers": [
+      {
+        "paper_id": "MED:37604175",
+        "pub_year": 2023,
+        "cosine": 0.402,
+        "title": "Neonatal sepsis and antimicrobial resistance in Africa.",
+        "journal": "The Lancet. Child & adolescent health"
+      },
+      {
+        "paper_id": "MED:25722844",
+        "pub_year": 2015,
+        "cosine": 0.374,
+        "title": "A controlled, crossover study of a persistent antiseptic to reduce hospital-acquired infection.",
+        "journal": "African journal of infectious diseases"
+      },
+      {
+        "paper_id": "MED:33782558",
+        "pub_year": 2021,
+        "cosine": 0.369,
+        "title": "Characterization of antimicrobial-resistant Gram-negative bacteria that cause neonatal sepsis in seven low- and middle-income countries.",
+        "journal": "Nature microbiology"
+      },
+      {
+        "paper_id": "MED:32351579",
+        "pub_year": 2020,
+        "cosine": 0.357,
+        "title": "Prevalence of Neonatal Sepsis in Ethiopia: A Systematic Review and Meta-Analysis.",
+        "journal": "International journal of pediatrics"
+      },
+      {
+        "paper_id": "MED:38987637",
+        "pub_year": 2024,
+        "cosine": 0.31,
+        "title": "Factors associated with neonatal sepsis among neonates admitted in Kibungo Referral Hospital, Rwanda.",
+        "journal": "Scientific reports"
+      }
+    ],
+    "institutions": [
+      {
+        "institution_id": "uga-makerere-university",
+        "name": "Makerere University",
+        "country": "Uganda",
+        "kind": "university or college",
+        "score": 9.191,
+        "matching_papers": 53,
+        "max_cosine": 0.309,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 134,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:30424740",
+            "pub_year": 2018,
+            "cosine": 0.309,
+            "title": "Burden and factors associated with clinical neonatal sepsis in urban Uganda: a community cohort study.",
+            "journal": "BMC pediatrics",
+            "pmid": "30424740",
+            "doi": "10.1186/s12887-018-1323-4"
+          },
+          {
+            "paper_id": "MED:39937751",
+            "pub_year": 2025,
+            "cosine": 0.294,
+            "title": "Diagnosis of neonatal and adult sepsis using a Serum Amyloid A lateral flow test.",
+            "journal": "PloS one",
+            "pmid": "39937751",
+            "doi": "10.1371/journal.pone.0314702"
+          },
+          {
+            "paper_id": "MED:32776958",
+            "pub_year": 2020,
+            "cosine": 0.29,
+            "title": "Neonatal sepsis at Mulago national referral hospital in Uganda: Etiology, antimicrobial resistance, associated factors and case fatality risk.",
+            "journal": "PloS one",
+            "pmid": "32776958",
+            "doi": "10.1371/journal.pone.0237085"
+          }
+        ]
+      },
+      {
+        "institution_id": "ken-kenya-medical-research-institute",
+        "name": "Kenya Medical Research Institute",
+        "country": "Kenya",
+        "kind": "research institute",
+        "score": 5.453,
+        "matching_papers": 33,
+        "max_cosine": 0.305,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 17,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:39810921",
+            "pub_year": 2025,
+            "cosine": 0.305,
+            "title": "Predictors of Length of Hospitalization for Neonatal Sepsis at Kenyatta Nation Hospital, Kenya: A Prospective Cross-Sectional Study.",
+            "journal": "Health science reports",
+            "pmid": "39810921",
+            "doi": "10.1002/hsr2.70344"
+          },
+          {
+            "paper_id": "MED:29033034",
+            "pub_year": 2018,
+            "cosine": 0.259,
+            "title": "Antimicrobial resistance among children in sub-Saharan Africa.",
+            "journal": "The Lancet. Infectious diseases",
+            "pmid": "29033034",
+            "doi": "10.1016/s1473-3099(17)30467-x"
+          },
+          {
+            "paper_id": "MED:38729951",
+            "pub_year": 2024,
+            "cosine": 0.253,
+            "title": "Assessment of three antibiotic combination regimens against Gram-negative bacteria causing neonatal sepsis in low- and middle-income countries.",
+            "journal": "Nature communications",
+            "pmid": "38729951",
+            "doi": "10.1038/s41467-024-48296-z"
+          }
+        ]
+      },
+      {
+        "institution_id": "tan-muhimbili-university-of-health-and-allied-sciences",
+        "name": "Muhimbili University of Health and Allied Sciences",
+        "country": "Tanzania",
+        "kind": "university or college",
+        "score": 3.715,
+        "matching_papers": 22,
+        "max_cosine": 0.291,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 51,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:37107129",
+            "pub_year": 2023,
+            "cosine": 0.291,
+            "title": "Bacterial Aetiology of Neonatal Sepsis and Antimicrobial Resistance Pattern at the Regional Referral Hospital, Dar es Salam, Tanzania; A Call to Strengthening Antibiotic Stewardship Program.",
+            "journal": "Antibiotics (Basel, Switzerland)",
+            "pmid": "37107129",
+            "doi": "10.3390/antibiotics12040767"
+          },
+          {
+            "paper_id": "MED:40455875",
+            "pub_year": 2025,
+            "cosine": 0.275,
+            "title": "A study protocol for neonatal sepsis and gut microbiomics among preterm infants admitted at Muhimbili National Hospital, Tanzania.",
+            "journal": "PloS one",
+            "pmid": "40455875",
+            "doi": "10.1371/journal.pone.0325099"
+          },
+          {
+            "paper_id": "MED:25884316",
+            "pub_year": 2015,
+            "cosine": 0.262,
+            "title": "Genetic relatedness and risk factor analysis of ampicillin-resistant and high-level gentamicin-resistant enterococci causing bloodstream infections in Tanzanian children.",
+            "journal": "BMC infectious diseases",
+            "pmid": "25884316",
+            "doi": "10.1186/s12879-015-0845-8"
+          }
+        ]
+      },
+      {
+        "institution_id": "ken-university-of-nairobi",
+        "name": "University of Nairobi",
+        "country": "Kenya",
+        "kind": "university or college",
+        "score": 2.523,
+        "matching_papers": 16,
+        "max_cosine": 0.22,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 68,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:31448106",
+            "pub_year": 2019,
+            "cosine": 0.22,
+            "title": "Association between umbilical cord hygiene and neonatal sepsis among neonates presenting to a primary care facility in Nairobi County, Kenya: a case-control study.",
+            "journal": "F1000Research",
+            "pmid": "31448106",
+            "doi": "10.12688/f1000research.19544.2"
+          },
+          {
+            "paper_id": "MED:37406050",
+            "pub_year": 2023,
+            "cosine": 0.189,
+            "title": "Risk Factors for Colonization With Multidrug-Resistant Bacteria in Urban and Rural Communities in Kenya: An Antimicrobial Resistance in Communities and Hospitals (ARCH) Study.",
+            "journal": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
+            "pmid": "37406050",
+            "doi": "10.1093/cid/ciad223"
+          },
+          {
+            "paper_id": "MED:34308157",
+            "pub_year": 2017,
+            "cosine": 0.185,
+            "title": "Multidrug-Resistant Bacterial Isolates Recovered from Herbal Medicinal Products Sold in Nairobi, Kenya.",
+            "journal": "The East African health research journal",
+            "pmid": "34308157",
+            "doi": "10.24248/eahrj-d-17-00027"
+          }
+        ]
+      },
+      {
+        "institution_id": "tan-catholic-university-of-health-and-allied-sciences",
+        "name": "Catholic University of Health and Allied Sciences",
+        "country": "Tanzania",
+        "kind": "university or college",
+        "score": 2.305,
+        "matching_papers": 15,
+        "max_cosine": 0.216,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 7,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:38820392",
+            "pub_year": 2024,
+            "cosine": 0.216,
+            "title": "Protocol for surveillance of antimicrobial-resistant bacteria causing community-acquired urinary tract infections in low-income countries.",
+            "journal": "PloS one",
+            "pmid": "38820392",
+            "doi": "10.1371/journal.pone.0304388"
+          },
+          {
+            "paper_id": "MED:36353252",
+            "pub_year": 2022,
+            "cosine": 0.165,
+            "title": "Antimicrobial use in cattle and poultry production on occurrence of multidrug resistant Escherichia coli . A systematic review with focus on sub-Saharan Africa.",
+            "journal": "Frontiers in veterinary science",
+            "pmid": "36353252",
+            "doi": "10.3389/fvets.2022.1000457"
+          },
+          {
+            "paper_id": "MED:38094984",
+            "pub_year": 2023,
+            "cosine": 0.162,
+            "title": "Antibacterial activity of soil-isolated Bacillus altitudinis/pumilus complex against methicillin-resistant Staphylococcus aureus from Mwanza, Tanzania.",
+            "journal": "African journal of laboratory medicine",
+            "pmid": "38094984",
+            "doi": "10.4102/ajlm.v12i1.2167"
+          }
+        ]
+      }
+    ],
+    "researchers": [
+      {
+        "researcher_key": "orcid:0000-0002-7526-6271",
+        "name": "Mshana SE",
+        "institution": "Catholic University of Health and Allied Sciences",
+        "institution_id": "tan-catholic-university-of-health-and-allied-sciences",
+        "country": "Tanzania",
+        "disambiguation": "ORCID",
+        "score": 2.004,
+        "matching_papers": 13,
+        "max_cosine": 0.216,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:38820392",
+            "pub_year": 2024,
+            "cosine": 0.216,
+            "title": "Protocol for surveillance of antimicrobial-resistant bacteria causing community-acquired urinary tract infections in low-income countries.",
+            "journal": "PloS one",
+            "pmid": "38820392",
+            "doi": "10.1371/journal.pone.0304388"
+          },
+          {
+            "paper_id": "MED:36353252",
+            "pub_year": 2022,
+            "cosine": 0.165,
+            "title": "Antimicrobial use in cattle and poultry production on occurrence of multidrug resistant Escherichia coli . A systematic review with focus on sub-Saharan Africa.",
+            "journal": "Frontiers in veterinary science",
+            "pmid": "36353252",
+            "doi": "10.3389/fvets.2022.1000457"
+          },
+          {
+            "paper_id": "MED:32122406",
+            "pub_year": 2020,
+            "cosine": 0.161,
+            "title": "Antimicrobial use and resistance in food-producing animals and the environment: an African perspective.",
+            "journal": "Antimicrobial resistance and infection control",
+            "pmid": "32122406",
+            "doi": "10.1186/s13756-020-0697-x"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0003-3209-9503",
+        "name": "Kariuki S",
+        "institution": "Kenya Medical Research Institute",
+        "institution_id": "ken-kenya-medical-research-institute",
+        "country": "Kenya",
+        "disambiguation": "ORCID",
+        "score": 1.638,
+        "matching_papers": 10,
+        "max_cosine": 0.224,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 5,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:33482919",
+            "pub_year": 2021,
+            "cosine": 0.224,
+            "title": "Carriage of antimicrobial-resistant bacteria in a high-density informal settlement in Kenya is associated with environmental risk-factors.",
+            "journal": "Antimicrobial resistance and infection control",
+            "pmid": "33482919",
+            "doi": "10.1186/s13756-021-00886-y"
+          },
+          {
+            "paper_id": "MED:37406050",
+            "pub_year": 2023,
+            "cosine": 0.189,
+            "title": "Risk Factors for Colonization With Multidrug-Resistant Bacteria in Urban and Rural Communities in Kenya: An Antimicrobial Resistance in Communities and Hospitals (ARCH) Study.",
+            "journal": "Clinical infectious diseases : an official publication of the Infectious Diseases Society of America",
+            "pmid": "37406050",
+            "doi": "10.1093/cid/ciad223"
+          },
+          {
+            "paper_id": "MED:32059790",
+            "pub_year": 2020,
+            "cosine": 0.176,
+            "title": "The Lancet Infectious Diseases Commission on antimicrobial resistance: 6 years later.",
+            "journal": "The Lancet. Infectious diseases",
+            "pmid": "32059790",
+            "doi": "10.1016/s1473-3099(20)30003-7"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0003-3726-2816",
+        "name": "Majigo MV",
+        "institution": "Muhimbili University of Health and Allied Sciences",
+        "institution_id": "tan-muhimbili-university-of-health-and-allied-sciences",
+        "country": "Tanzania",
+        "disambiguation": "ORCID",
+        "score": 1.452,
+        "matching_papers": 8,
+        "max_cosine": 0.291,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 1,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:37107129",
+            "pub_year": 2023,
+            "cosine": 0.291,
+            "title": "Bacterial Aetiology of Neonatal Sepsis and Antimicrobial Resistance Pattern at the Regional Referral Hospital, Dar es Salam, Tanzania; A Call to Strengthening Antibiotic Stewardship Program.",
+            "journal": "Antibiotics (Basel, Switzerland)",
+            "pmid": "37107129",
+            "doi": "10.3390/antibiotics12040767"
+          },
+          {
+            "paper_id": "MED:40377269",
+            "pub_year": 2025,
+            "cosine": 0.229,
+            "title": "Clinical and laboratory indicators predicting coagulase-negative staphylococci as a cause of bloodstream infection among children below five years of age admitted at a tertiary hospital in Dar es Salaam, Tanzania.",
+            "journal": "Annals of medicine",
+            "pmid": "40377269",
+            "doi": "10.1080/07853890.2025.2506507"
+          },
+          {
+            "paper_id": "MED:38820392",
+            "pub_year": 2024,
+            "cosine": 0.216,
+            "title": "Protocol for surveillance of antimicrobial-resistant bacteria causing community-acquired urinary tract infections in low-income countries.",
+            "journal": "PloS one",
+            "pmid": "38820392",
+            "doi": "10.1371/journal.pone.0304388"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0002-1236-849X",
+        "name": "Berkley JA",
+        "institution": "Kenya Medical Research Institute",
+        "institution_id": "ken-kenya-medical-research-institute",
+        "country": "Kenya",
+        "disambiguation": "ORCID",
+        "score": 1.288,
+        "matching_papers": 7,
+        "max_cosine": 0.259,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:29033034",
+            "pub_year": 2018,
+            "cosine": 0.259,
+            "title": "Antimicrobial resistance among children in sub-Saharan Africa.",
+            "journal": "The Lancet. Infectious diseases",
+            "pmid": "29033034",
+            "doi": "10.1016/s1473-3099(17)30467-x"
+          },
+          {
+            "paper_id": "MED:38729951",
+            "pub_year": 2024,
+            "cosine": 0.253,
+            "title": "Assessment of three antibiotic combination regimens against Gram-negative bacteria causing neonatal sepsis in low- and middle-income countries.",
+            "journal": "Nature communications",
+            "pmid": "38729951",
+            "doi": "10.1038/s41467-024-48296-z"
+          },
+          {
+            "paper_id": "MED:37289666",
+            "pub_year": 2023,
+            "cosine": 0.24,
+            "title": "Patterns of antibiotic use, pathogens, and prediction of mortality in hospitalized neonates and young infants with sepsis: A global neonatal sepsis observational cohort study (NeoOBS).",
+            "journal": "PLoS medicine",
+            "pmid": "37289666",
+            "doi": "10.1371/journal.pmed.1004179"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0002-1024-8072",
+        "name": "Joachim A",
+        "institution": "Muhimbili University of Health and Allied Sciences",
+        "institution_id": "tan-muhimbili-university-of-health-and-allied-sciences",
+        "country": "Tanzania",
+        "disambiguation": "ORCID",
+        "score": 1.087,
+        "matching_papers": 5,
+        "max_cosine": 0.291,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:37107129",
+            "pub_year": 2023,
+            "cosine": 0.291,
+            "title": "Bacterial Aetiology of Neonatal Sepsis and Antimicrobial Resistance Pattern at the Regional Referral Hospital, Dar es Salam, Tanzania; A Call to Strengthening Antibiotic Stewardship Program.",
+            "journal": "Antibiotics (Basel, Switzerland)",
+            "pmid": "37107129",
+            "doi": "10.3390/antibiotics12040767"
+          },
+          {
+            "paper_id": "MED:40455875",
+            "pub_year": 2025,
+            "cosine": 0.275,
+            "title": "A study protocol for neonatal sepsis and gut microbiomics among preterm infants admitted at Muhimbili National Hospital, Tanzania.",
+            "journal": "PloS one",
+            "pmid": "40455875",
+            "doi": "10.1371/journal.pone.0325099"
+          },
+          {
+            "paper_id": "MED:40377269",
+            "pub_year": 2025,
+            "cosine": 0.229,
+            "title": "Clinical and laboratory indicators predicting coagulase-negative staphylococci as a cause of bloodstream infection among children below five years of age admitted at a tertiary hospital in Dar es Salaam, Tanzania.",
+            "journal": "Annals of medicine",
+            "pmid": "40377269",
+            "doi": "10.1080/07853890.2025.2506507"
+          }
+        ]
+      }
+    ],
+    "internal_experts_preview": [
+      {
+        "researcher_key": "name_inst:nkuranga jb@rwa-university-of-rwanda",
+        "name": "Nkuranga JB",
+        "institution": "University of Rwanda",
+        "institution_id": "rwa-university-of-rwanda",
+        "country": "Rwanda",
+        "disambiguation": "name+institution",
+        "score": 0.402,
+        "matching_papers": 1,
+        "max_cosine": 0.402,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 4,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:37604175",
+            "pub_year": 2023,
+            "cosine": 0.402,
+            "title": "Neonatal sepsis and antimicrobial resistance in Africa.",
+            "journal": "The Lancet. Child & adolescent health",
+            "pmid": "37604175",
+            "doi": "10.1016/s2352-4642(23)00167-0"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0003-4180-442X",
+        "name": "Muvunyi CM",
+        "institution": "University of Rwanda",
+        "institution_id": "rwa-university-of-rwanda",
+        "country": "Rwanda",
+        "disambiguation": "ORCID",
+        "score": 0.359,
+        "matching_papers": 2,
+        "max_cosine": 0.217,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 55,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:31443107",
+            "pub_year": 2019,
+            "cosine": 0.217,
+            "title": "Widespread antimicrobial resistance among bacterial infections in a Rwandan referral hospital.",
+            "journal": "PloS one",
+            "pmid": "31443107",
+            "doi": "10.1371/journal.pone.0221121"
+          },
+          {
+            "paper_id": "MED:32337049",
+            "pub_year": 2020,
+            "cosine": 0.141,
+            "title": "Knowledge and attitudes towards antibiotic use and resistance among undergraduate healthcare students at University of Rwanda.",
+            "journal": "Journal of pharmaceutical policy and practice",
+            "pmid": "32337049",
+            "doi": "10.1186/s40545-020-00207-5"
+          }
+        ]
+      },
+      {
+        "researcher_key": "name_country:niyoyita jc@Rwanda",
+        "name": "Niyoyita JC",
+        "institution": "Unmatched institution (Rwanda)",
+        "institution_id": "",
+        "country": "Rwanda",
+        "disambiguation": "name+country",
+        "score": 0.31,
+        "matching_papers": 1,
+        "max_cosine": 0.31,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 4,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:38987637",
+            "pub_year": 2024,
+            "cosine": 0.31,
+            "title": "Factors associated with neonatal sepsis among neonates admitted in Kibungo Referral Hospital, Rwanda.",
+            "journal": "Scientific reports",
+            "pmid": "38987637",
+            "doi": "10.1038/s41598-024-66818-z"
+          }
+        ]
+      }
+    ],
+    "demo_id": "idea2_neonatal_amr",
+    "demo_title": "Antimicrobial resistance in neonatal sepsis"
+  },
+  {
+    "idea": "malaria vector control anopheles mosquito insecticide resistance pyrethroid treated bed nets indoor residual spraying",
+    "home_institution": "University of Rwanda",
+    "home_institution_id": "rwa-university-of-rwanda",
+    "home_total_papers": 2820,
+    "home_matching_papers": 2,
+    "papers_considered": 250,
+    "top_matching_papers": [
+      {
+        "paper_id": "MED:40075381",
+        "pub_year": 2025,
+        "cosine": 0.463,
+        "title": "Household predictors of malaria episode in northern Uganda: its implication for future malaria control.",
+        "journal": "BMC public health"
+      },
+      {
+        "paper_id": "MED:28594568",
+        "pub_year": 2017,
+        "cosine": 0.375,
+        "title": "Repellents and New \"Spaces of Concern\" in Global Health.",
+        "journal": "Medical anthropology"
+      },
+      {
+        "paper_id": "MED:29615240",
+        "pub_year": 2018,
+        "cosine": 0.373,
+        "title": "Rapid improvements to rural Ugandan housing and their association with malaria from intense to reduced transmission: a cohort study.",
+        "journal": "The Lancet. Planetary health"
+      },
+      {
+        "paper_id": "MED:26194648",
+        "pub_year": 2015,
+        "cosine": 0.36,
+        "title": "Design of a study to determine the impact of insecticide resistance on malaria vector control: a multi-country investigation.",
+        "journal": "Malaria journal"
+      },
+      {
+        "paper_id": "MED:40598204",
+        "pub_year": 2025,
+        "cosine": 0.358,
+        "title": "Sibling species composition and feeding pattern of malaria vectors in indoor-sprayed and non-sprayed districts of Lira and Kole, northern Uganda.",
+        "journal": "Malaria journal"
+      }
+    ],
+    "institutions": [
+      {
+        "institution_id": "tan-ifakara-health-institute",
+        "name": "Ifakara Health Institute",
+        "country": "Tanzania",
+        "kind": "research institute",
+        "score": 12.247,
+        "matching_papers": 55,
+        "max_cosine": 0.375,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 9,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:28594568",
+            "pub_year": 2017,
+            "cosine": 0.375,
+            "title": "Repellents and New \"Spaces of Concern\" in Global Health.",
+            "journal": "Medical anthropology",
+            "pmid": "28594568",
+            "doi": "10.1080/01459740.2017.1327957"
+          },
+          {
+            "paper_id": "MED:27515306",
+            "pub_year": 2016,
+            "cosine": 0.325,
+            "title": "Eave tubes for malaria control in Africa: an introduction.",
+            "journal": "Malaria journal",
+            "pmid": "27515306",
+            "doi": "10.1186/s12936-016-1452-x"
+          },
+          {
+            "paper_id": "MED:39709444",
+            "pub_year": 2024,
+            "cosine": 0.313,
+            "title": "Pyrethroid-resistant malaria vector Anopheles gambiae restored susceptibility after pre-exposure to piperonyl-butoxide: results from country-wide insecticide resistance monitoring in Tanzania, 2023.",
+            "journal": "Malaria journal",
+            "pmid": "39709444",
+            "doi": "10.1186/s12936-024-05211-7"
+          }
+        ]
+      },
+      {
+        "institution_id": "ken-kenya-medical-research-institute",
+        "name": "Kenya Medical Research Institute",
+        "country": "Kenya",
+        "kind": "research institute",
+        "score": 11.707,
+        "matching_papers": 50,
+        "max_cosine": 0.36,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 17,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:26194648",
+            "pub_year": 2015,
+            "cosine": 0.36,
+            "title": "Design of a study to determine the impact of insecticide resistance on malaria vector control: a multi-country investigation.",
+            "journal": "Malaria journal",
+            "pmid": "26194648",
+            "doi": "10.1186/s12936-015-0782-4"
+          },
+          {
+            "paper_id": "MED:40087723",
+            "pub_year": 2025,
+            "cosine": 0.337,
+            "title": "Multiple insecticide resistance in Anopheles funestus from Mopeia, Central Mozambique.",
+            "journal": "Malaria journal",
+            "pmid": "40087723",
+            "doi": "10.1186/s12936-025-05321-w"
+          },
+          {
+            "paper_id": "MED:26082138",
+            "pub_year": 2015,
+            "cosine": 0.331,
+            "title": "Surveillance of malaria vector population density and biting behaviour in western Kenya.",
+            "journal": "Malaria journal",
+            "pmid": "26082138",
+            "doi": "10.1186/s12936-015-0763-7"
+          }
+        ]
+      },
+      {
+        "institution_id": "tan-national-institute-for-medical-research",
+        "name": "National Institute for Medical Research (Tanzania)",
+        "country": "Tanzania",
+        "kind": "research institute",
+        "score": 8.869,
+        "matching_papers": 38,
+        "max_cosine": 0.336,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 6,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:29655496",
+            "pub_year": 2018,
+            "cosine": 0.336,
+            "title": "Effectiveness of a long-lasting piperonyl butoxide-treated insecticidal net and indoor residual spray interventions, separately and together, against malaria transmitted by pyrethroid-resistant mosquitoes: a cluster, randomised controlled, two-by-two factorial design trial.",
+            "journal": "Lancet (London, England)",
+            "pmid": "29655496",
+            "doi": "10.1016/s0140-6736(18)30427-6"
+          },
+          {
+            "paper_id": "MED:36932400",
+            "pub_year": 2023,
+            "cosine": 0.328,
+            "title": "Trends of insecticide resistance monitoring in mainland Tanzania, 2004-2020.",
+            "journal": "Malaria journal",
+            "pmid": "36932400",
+            "doi": "10.1186/s12936-023-04508-3"
+          },
+          {
+            "paper_id": "MED:40301570",
+            "pub_year": 2025,
+            "cosine": 0.321,
+            "title": "A noninferiority cluster randomised evaluation of a broflanilide indoor residual spraying insecticide, VECTRON T500, for malaria vector control in Tanzania.",
+            "journal": "Scientific reports",
+            "pmid": "40301570",
+            "doi": "10.1038/s41598-025-99809-9"
+          }
+        ]
+      },
+      {
+        "institution_id": "tan-kcmc-university",
+        "name": "KCMC University",
+        "country": "Tanzania",
+        "kind": "university or college",
+        "score": 7.233,
+        "matching_papers": 31,
+        "max_cosine": 0.336,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 6,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:29655496",
+            "pub_year": 2018,
+            "cosine": 0.336,
+            "title": "Effectiveness of a long-lasting piperonyl butoxide-treated insecticidal net and indoor residual spray interventions, separately and together, against malaria transmitted by pyrethroid-resistant mosquitoes: a cluster, randomised controlled, two-by-two factorial design trial.",
+            "journal": "Lancet (London, England)",
+            "pmid": "29655496",
+            "doi": "10.1016/s0140-6736(18)30427-6"
+          },
+          {
+            "paper_id": "MED:29229808",
+            "pub_year": 2017,
+            "cosine": 0.33,
+            "title": "Impact of insecticide resistance in Anopheles arabiensis on malaria incidence and prevalence in Sudan and the costs of mitigation.",
+            "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+            "pmid": "29229808",
+            "doi": "10.1073/pnas.1713814114"
+          },
+          {
+            "paper_id": "MED:40301570",
+            "pub_year": 2025,
+            "cosine": 0.321,
+            "title": "A noninferiority cluster randomised evaluation of a broflanilide indoor residual spraying insecticide, VECTRON T500, for malaria vector control in Tanzania.",
+            "journal": "Scientific reports",
+            "pmid": "40301570",
+            "doi": "10.1038/s41598-025-99809-9"
+          }
+        ]
+      },
+      {
+        "institution_id": "uga-makerere-university",
+        "name": "Makerere University",
+        "country": "Uganda",
+        "kind": "university or college",
+        "score": 6.283,
+        "matching_papers": 28,
+        "max_cosine": 0.373,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 134,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:29615240",
+            "pub_year": 2018,
+            "cosine": 0.373,
+            "title": "Rapid improvements to rural Ugandan housing and their association with malaria from intense to reduced transmission: a cohort study.",
+            "journal": "The Lancet. Planetary health",
+            "pmid": "29615240",
+            "doi": "10.1016/s2542-5196(18)30010-x"
+          },
+          {
+            "paper_id": "MED:40566250",
+            "pub_year": 2025,
+            "cosine": 0.354,
+            "title": "The Effectiveness of Indoor Residual Spraying for Malaria Control in Sub-Saharan Africa: A Systematic Protocol Review and Meta-Analysis.",
+            "journal": "International journal of environmental research and public health",
+            "pmid": "40566250",
+            "doi": "10.3390/ijerph22060822"
+          },
+          {
+            "paper_id": "MED:36461059",
+            "pub_year": 2022,
+            "cosine": 0.323,
+            "title": "Factors influencing consistent use of bed nets for the control of malaria among children under 5 years in Soroti District, North Eastern Uganda.",
+            "journal": "Malaria journal",
+            "pmid": "36461059",
+            "doi": "10.1186/s12936-022-04396-z"
+          }
+        ]
+      }
+    ],
+    "researchers": [
+      {
+        "researcher_key": "orcid:0000-0002-4042-4970",
+        "name": "Ochomo E",
+        "institution": "Kenya Medical Research Institute",
+        "institution_id": "ken-kenya-medical-research-institute",
+        "country": "Kenya",
+        "disambiguation": "ORCID",
+        "score": 6.071,
+        "matching_papers": 26,
+        "max_cosine": 0.36,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:26194648",
+            "pub_year": 2015,
+            "cosine": 0.36,
+            "title": "Design of a study to determine the impact of insecticide resistance on malaria vector control: a multi-country investigation.",
+            "journal": "Malaria journal",
+            "pmid": "26194648",
+            "doi": "10.1186/s12936-015-0782-4"
+          },
+          {
+            "paper_id": "MED:41318479",
+            "pub_year": 2025,
+            "cosine": 0.309,
+            "title": "Community evaluation of VECTRON™ T500 (broflanilide) for indoor residual spraying for malaria vector control in Siaya county, Kenya.",
+            "journal": "Malaria journal",
+            "pmid": "41318479",
+            "doi": "10.1186/s12936-025-05688-w"
+          },
+          {
+            "paper_id": "MED:40206848",
+            "pub_year": 2025,
+            "cosine": 0.295,
+            "title": "Insecticide resistance intensity in Anopheles gambiae (s.l.) from five malaria epidemiological zones in Kenya.",
+            "journal": "Current research in parasitology & vector-borne diseases",
+            "pmid": "40206848",
+            "doi": "10.1016/j.crpvbd.2025.100252"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0003-2731-5654",
+        "name": "Okumu FO",
+        "institution": "Ifakara Health Institute",
+        "institution_id": "tan-ifakara-health-institute",
+        "country": "Tanzania",
+        "disambiguation": "ORCID",
+        "score": 5.54,
+        "matching_papers": 26,
+        "max_cosine": 0.301,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:38303659",
+            "pub_year": 2024,
+            "cosine": 0.301,
+            "title": "Distribution and insecticide resistance profile of the major malaria vector Anopheles funestus group across the African continent.",
+            "journal": "Medical and veterinary entomology",
+            "pmid": "38303659",
+            "doi": "10.1111/mve.12706"
+          },
+          {
+            "paper_id": "MED:41257745",
+            "pub_year": 2025,
+            "cosine": 0.291,
+            "title": "Modelling the impact of different intervention packages for malaria control under varying intensities of pyrethroid resistance.",
+            "journal": "Malaria journal",
+            "pmid": "41257745",
+            "doi": "10.1186/s12936-025-05633-x"
+          },
+          {
+            "paper_id": "MED:40393438",
+            "pub_year": 2025,
+            "cosine": 0.278,
+            "title": "Modeling Insecticide Susceptibility and Resistance in Anopheles spp. Populations in Tanzania, 2022.",
+            "journal": "The American journal of tropical medicine and hygiene",
+            "pmid": "40393438",
+            "doi": "10.4269/ajtmh.24-0821"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0002-8411-5029",
+        "name": "Mosha FW",
+        "institution": "KCMC University",
+        "institution_id": "tan-kcmc-university",
+        "country": "Tanzania",
+        "disambiguation": "ORCID",
+        "score": 5.238,
+        "matching_papers": 23,
+        "max_cosine": 0.336,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:29655496",
+            "pub_year": 2018,
+            "cosine": 0.336,
+            "title": "Effectiveness of a long-lasting piperonyl butoxide-treated insecticidal net and indoor residual spray interventions, separately and together, against malaria transmitted by pyrethroid-resistant mosquitoes: a cluster, randomised controlled, two-by-two factorial design trial.",
+            "journal": "Lancet (London, England)",
+            "pmid": "29655496",
+            "doi": "10.1016/s0140-6736(18)30427-6"
+          },
+          {
+            "paper_id": "MED:40301570",
+            "pub_year": 2025,
+            "cosine": 0.321,
+            "title": "A noninferiority cluster randomised evaluation of a broflanilide indoor residual spraying insecticide, VECTRON T500, for malaria vector control in Tanzania.",
+            "journal": "Scientific reports",
+            "pmid": "40301570",
+            "doi": "10.1038/s41598-025-99809-9"
+          },
+          {
+            "paper_id": "MED:40595098",
+            "pub_year": 2025,
+            "cosine": 0.296,
+            "title": "Assessments of Anopheles arabiensis behaviour around bed nets using partial adhesive treatments.",
+            "journal": "Scientific reports",
+            "pmid": "40595098",
+            "doi": "10.1038/s41598-025-06510-y"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0001-7073-186X",
+        "name": "Kisinza WN",
+        "institution": "National Institute for Medical Research (Tanzania)",
+        "institution_id": "tan-national-institute-for-medical-research",
+        "country": "Tanzania",
+        "disambiguation": "ORCID",
+        "score": 4.593,
+        "matching_papers": 19,
+        "max_cosine": 0.336,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 1,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:29655496",
+            "pub_year": 2018,
+            "cosine": 0.336,
+            "title": "Effectiveness of a long-lasting piperonyl butoxide-treated insecticidal net and indoor residual spray interventions, separately and together, against malaria transmitted by pyrethroid-resistant mosquitoes: a cluster, randomised controlled, two-by-two factorial design trial.",
+            "journal": "Lancet (London, England)",
+            "pmid": "29655496",
+            "doi": "10.1016/s0140-6736(18)30427-6"
+          },
+          {
+            "paper_id": "MED:36932400",
+            "pub_year": 2023,
+            "cosine": 0.328,
+            "title": "Trends of insecticide resistance monitoring in mainland Tanzania, 2004-2020.",
+            "journal": "Malaria journal",
+            "pmid": "36932400",
+            "doi": "10.1186/s12936-023-04508-3"
+          },
+          {
+            "paper_id": "MED:40301570",
+            "pub_year": 2025,
+            "cosine": 0.321,
+            "title": "A noninferiority cluster randomised evaluation of a broflanilide indoor residual spraying insecticide, VECTRON T500, for malaria vector control in Tanzania.",
+            "journal": "Scientific reports",
+            "pmid": "40301570",
+            "doi": "10.1038/s41598-025-99809-9"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0001-9106-4234",
+        "name": "Kamya MR",
+        "institution": "Makerere University",
+        "institution_id": "uga-makerere-university",
+        "country": "Uganda",
+        "disambiguation": "ORCID",
+        "score": 4.183,
+        "matching_papers": 20,
+        "max_cosine": 0.373,
+        "is_new_contact": true,
+        "prior_joint_papers_with_home": 0,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:29615240",
+            "pub_year": 2018,
+            "cosine": 0.373,
+            "title": "Rapid improvements to rural Ugandan housing and their association with malaria from intense to reduced transmission: a cohort study.",
+            "journal": "The Lancet. Planetary health",
+            "pmid": "29615240",
+            "doi": "10.1016/s2542-5196(18)30010-x"
+          },
+          {
+            "paper_id": "MED:33976132",
+            "pub_year": 2021,
+            "cosine": 0.275,
+            "title": "The impact of stopping and starting indoor residual spraying on malaria burden in Uganda.",
+            "journal": "Nature communications",
+            "pmid": "33976132",
+            "doi": "10.1038/s41467-021-22896-5"
+          },
+          {
+            "paper_id": "MED:27955677",
+            "pub_year": 2016,
+            "cosine": 0.269,
+            "title": "Spatio-temporal analysis of malaria vector density from baseline through intervention in a high transmission setting.",
+            "journal": "Parasites & vectors",
+            "pmid": "27955677",
+            "doi": "10.1186/s13071-016-1917-3"
+          }
+        ]
+      }
+    ],
+    "internal_experts_preview": [
+      {
+        "researcher_key": "orcid:0000-0003-4180-442X",
+        "name": "Muvunyi CM",
+        "institution": "Ministry of Health (Rwanda)",
+        "institution_id": "rwa-ministry-of-health",
+        "country": "Rwanda",
+        "disambiguation": "ORCID",
+        "score": 0.214,
+        "matching_papers": 1,
+        "max_cosine": 0.214,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 55,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:39289705",
+            "pub_year": 2024,
+            "cosine": 0.214,
+            "title": "The impact of Bacillus thuringiensis var. israelensis (Vectobac ® WDG) larvicide sprayed with drones on the bio-control of malaria vectors in rice fields of sub-urban Kigali, Rwanda.",
+            "journal": "Malaria journal",
+            "pmid": "39289705",
+            "doi": "10.1186/s12936-024-05104-9"
+          }
+        ]
+      },
+      {
+        "researcher_key": "name_country:rutayisire e@Rwanda",
+        "name": "Rutayisire E",
+        "institution": "Unmatched institution (Rwanda)",
+        "institution_id": "",
+        "country": "Rwanda",
+        "disambiguation": "name+country",
+        "score": 0.214,
+        "matching_papers": 1,
+        "max_cosine": 0.214,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 12,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:39289705",
+            "pub_year": 2024,
+            "cosine": 0.214,
+            "title": "The impact of Bacillus thuringiensis var. israelensis (Vectobac ® WDG) larvicide sprayed with drones on the bio-control of malaria vectors in rice fields of sub-urban Kigali, Rwanda.",
+            "journal": "Malaria journal",
+            "pmid": "39289705",
+            "doi": "10.1186/s12936-024-05104-9"
+          }
+        ]
+      },
+      {
+        "researcher_key": "orcid:0000-0002-0759-4062",
+        "name": "Uwimana A",
+        "institution": "Ministry of Health (Rwanda)",
+        "institution_id": "rwa-ministry-of-health",
+        "country": "Rwanda",
+        "disambiguation": "ORCID",
+        "score": 0.211,
+        "matching_papers": 1,
+        "max_cosine": 0.211,
+        "is_new_contact": false,
+        "prior_joint_papers_with_home": 9,
+        "evidence_papers": [
+          {
+            "paper_id": "MED:35012559",
+            "pub_year": 2022,
+            "cosine": 0.211,
+            "title": "Design and methods for a quasi-experimental pilot study to evaluate the impact of dual active ingredient insecticide-treated nets on malaria burden in five regions in sub-Saharan Africa.",
+            "journal": "Malaria journal",
+            "pmid": "35012559",
+            "doi": "10.1186/s12936-021-04026-0"
+          }
+        ]
+      }
+    ],
+    "demo_id": "idea3_malaria_vectors",
+    "demo_title": "Malaria vector control and insecticide resistance"
+  }
+]

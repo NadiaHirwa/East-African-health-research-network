@@ -1,0 +1,56 @@
+country,theme,papers,total_papers,share_pct
+Kenya,HIV / AIDS,4256,27267,15.61
+Kenya,Malaria,2010,27267,7.37
+Kenya,Maternal & child health,3377,27267,12.38
+Kenya,Nutrition & food security,1703,27267,6.25
+Kenya,Tuberculosis,658,27267,2.41
+Kenya,"NCDs (cancer, CVD, diabetes)",2312,27267,8.48
+Kenya,Mental health,1388,27267,5.09
+Kenya,Antimicrobial resistance,764,27267,2.8
+Kenya,Climate & health,886,27267,3.25
+Kenya,Digital health & AI,560,27267,2.05
+Kenya,COVID-19,1720,27267,6.31
+Uganda,HIV / AIDS,4976,20663,24.08
+Uganda,Malaria,1548,20663,7.49
+Uganda,Maternal & child health,2823,20663,13.66
+Uganda,Nutrition & food security,1211,20663,5.86
+Uganda,Tuberculosis,1249,20663,6.04
+Uganda,"NCDs (cancer, CVD, diabetes)",2241,20663,10.85
+Uganda,Mental health,1449,20663,7.01
+Uganda,Antimicrobial resistance,585,20663,2.83
+Uganda,Climate & health,271,20663,1.31
+Uganda,Digital health & AI,462,20663,2.24
+Uganda,COVID-19,1226,20663,5.93
+Tanzania,HIV / AIDS,2283,15489,14.74
+Tanzania,Malaria,1442,15489,9.31
+Tanzania,Maternal & child health,2169,15489,14.0
+Tanzania,Nutrition & food security,995,15489,6.42
+Tanzania,Tuberculosis,655,15489,4.23
+Tanzania,"NCDs (cancer, CVD, diabetes)",1701,15489,10.98
+Tanzania,Mental health,620,15489,4.0
+Tanzania,Antimicrobial resistance,540,15489,3.49
+Tanzania,Climate & health,257,15489,1.66
+Tanzania,Digital health & AI,298,15489,1.92
+Tanzania,COVID-19,625,15489,4.04
+Rwanda,HIV / AIDS,626,5579,11.22
+Rwanda,Malaria,225,5579,4.03
+Rwanda,Maternal & child health,714,5579,12.8
+Rwanda,Nutrition & food security,260,5579,4.66
+Rwanda,Tuberculosis,101,5579,1.81
+Rwanda,"NCDs (cancer, CVD, diabetes)",714,5579,12.8
+Rwanda,Mental health,335,5579,6.0
+Rwanda,Antimicrobial resistance,142,5579,2.55
+Rwanda,Climate & health,99,5579,1.77
+Rwanda,Digital health & AI,175,5579,3.14
+Rwanda,COVID-19,420,5579,7.53
+Burundi,HIV / AIDS,72,570,12.63
+Burundi,Malaria,32,570,5.61
+Burundi,Maternal & child health,65,570,11.4
+Burundi,Nutrition & food security,31,570,5.44
+Burundi,Tuberculosis,19,570,3.33
+Burundi,"NCDs (cancer, CVD, diabetes)",53,570,9.3
+Burundi,Mental health,19,570,3.33
+Burundi,Antimicrobial resistance,22,570,3.86
+Burundi,Climate & health,9,570,1.58
+Burundi,Digital health & AI,9,570,1.58
+Burundi,COVID-19,36,570,6.32

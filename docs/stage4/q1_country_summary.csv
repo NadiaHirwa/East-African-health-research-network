@@ -1,0 +1,7 @@
+country,papers_2015,papers_2025,fold_change,cagr_pct,total_papers,cross_border_share,other_africa_share,outside_africa_share,ea_led_share
+Kenya,1367,3487,2.55,9.8,27267,0.1638,0.3426,0.8038,0.4603
+Uganda,986,3259,3.31,12.7,20663,0.1908,0.3089,0.7767,0.5076
+Tanzania,792,2190,2.77,10.7,15489,0.1877,0.281,0.7531,0.5221
+Rwanda,205,1083,5.28,18.1,5579,0.2352,0.3854,0.7765,0.5263
+Burundi,25,88,3.52,13.4,570,0.3474,0.4895,0.8123,0.4421
+East Africa (deduplicated),3158,9036,2.86,11.1,62634,0.0941,0.2978,0.7775,0.4988

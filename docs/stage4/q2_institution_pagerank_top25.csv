@@ -1,0 +1,26 @@
+rank_all,rank_ea_led,rank_shift,institution_id,name,country,kind,source,papers,partners,pagerank_all,pagerank_ea_led
+1,1,0,uga-makerere-university,Makerere University,Uganda,university or college,wikipedia,10464,123,0.08362,0.07866
+2,2,0,ken-kenya-medical-research-institute,Kenya Medical Research Institute,Kenya,research institute,wikipedia,6127,110,0.06314,0.05725
+3,3,0,ken-university-of-nairobi,University of Nairobi,Kenya,university or college,wikipedia,4419,116,0.05004,0.04816
+4,4,0,tan-muhimbili-university-of-health-and-allied-sciences,Muhimbili University of Health and Allied Sciences,Tanzania,university or college,wikipedia,3230,80,0.03051,0.03124
+5,6,-1,rwa-university-of-rwanda,University of Rwanda,Rwanda,university or college,wikipedia,2820,100,0.02538,0.02572
+6,5,1,ken-jomo-kenyatta-university-of-agriculture-and-technology,Jomo Kenyatta University of Agriculture and Technology,Kenya,university or college,wikipedia,1442,88,0.02465,0.02778
+7,7,0,uga-mbarara-university,Mbarara University,Uganda,university or college,wikipedia,2167,79,0.02265,0.02321
+8,8,0,tan-kcmc-university,KCMC University,Tanzania,university or college,wikipedia,1433,51,0.0193,0.01944
+9,10,-1,tan-national-institute-for-medical-research,National Institute for Medical Research (Tanzania),Tanzania,research institute,manual,1477,76,0.01821,0.01682
+10,14,-4,ken-moi-university,Moi University,Kenya,university or college,wikipedia,1459,87,0.01765,0.01436
+11,9,2,ken-kenyatta-university,Kenyatta University,Kenya,university or college,wikipedia,1089,88,0.01716,0.0191
+12,11,1,tan-kilimanjaro-christian-medical-centre,Kilimanjaro Christian Medical Centre,Tanzania,hospital,manual,1283,47,0.01684,0.01587
+13,13,0,uga-mulago-national-referral-hospital,Mulago National Referral Hospital,Uganda,hospital,manual,1102,57,0.01654,0.015
+14,12,2,uga-ministry-of-health,Ministry of Health (Uganda),Uganda,government,manual,1175,61,0.0162,0.01563
+15,16,-1,ken-aga-khan-university,Aga Khan University,Kenya,university or college,wikipedia,1736,84,0.01577,0.01342
+16,15,1,ken-ministry-of-health,Ministry of Health (Kenya),Kenya,government,manual,976,76,0.01494,0.01416
+17,31,-14,ken-kenyatta-national-hospital,Kenyatta National Hospital,Kenya,hospital,manual,934,53,0.01378,0.0109
+18,26,-8,tan-ifakara-health-institute,Ifakara Health Institute,Tanzania,research institute,wikipedia,1461,62,0.01357,0.01186
+19,27,-8,uga-uganda-virus-research-institute,Uganda Virus Research Institute,Uganda,research institute,wikipedia,1100,70,0.01328,0.01175
+20,18,2,ken-international-livestock-research-institute,International Livestock Research Institute,Kenya,research institute,wikipedia,1454,70,0.01274,0.01296
+21,19,2,tan-university-of-dar-es-salaam,University of Dar es Salaam,Tanzania,university or college,wikipedia,1037,66,0.01231,0.01272
+22,24,-2,rwa-rwanda-biomedical-centre,Rwanda Biomedical Centre,Rwanda,government,manual,661,49,0.01165,0.01217
+23,17,6,uga-gulu-university,Gulu University,Uganda,university or college,wikipedia,796,61,0.01146,0.01336
+24,28,-4,tan-ministry-of-health,Ministry of Health (Tanzania),Tanzania,government,manual,719,59,0.01133,0.01158
+25,20,5,tan-catholic-university-of-health-and-allied-sciences,Catholic University of Health and Allied Sciences,Tanzania,university or college,wikipedia,798,62,0.01125,0.01255

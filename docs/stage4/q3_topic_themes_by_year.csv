@@ -1,0 +1,122 @@
+pub_year,theme,papers,total_papers,share_pct
+2015,HIV / AIDS,785,3158,24.86
+2015,Malaria,385,3158,12.19
+2015,Maternal & child health,496,3158,15.71
+2015,Nutrition & food security,188,3158,5.95
+2015,Tuberculosis,158,3158,5.0
+2015,"NCDs (cancer, CVD, diabetes)",225,3158,7.12
+2015,Mental health,123,3158,3.89
+2015,Antimicrobial resistance,59,3158,1.87
+2015,Climate & health,33,3158,1.04
+2015,Digital health & AI,13,3158,0.41
+2015,COVID-19,0,3158,0.0
+2016,HIV / AIDS,795,3406,23.34
+2016,Malaria,401,3406,11.77
+2016,Maternal & child health,498,3406,14.62
+2016,Nutrition & food security,228,3406,6.69
+2016,Tuberculosis,159,3406,4.67
+2016,"NCDs (cancer, CVD, diabetes)",276,3406,8.1
+2016,Mental health,144,3406,4.23
+2016,Antimicrobial resistance,75,3406,2.2
+2016,Climate & health,49,3406,1.44
+2016,Digital health & AI,11,3406,0.32
+2016,COVID-19,0,3406,0.0
+2017,HIV / AIDS,850,3826,22.22
+2017,Malaria,386,3826,10.09
+2017,Maternal & child health,550,3826,14.38
+2017,Nutrition & food security,255,3826,6.66
+2017,Tuberculosis,148,3826,3.87
+2017,"NCDs (cancer, CVD, diabetes)",279,3826,7.29
+2017,Mental health,164,3826,4.29
+2017,Antimicrobial resistance,74,3826,1.93
+2017,Climate & health,66,3826,1.73
+2017,Digital health & AI,28,3826,0.73
+2017,COVID-19,0,3826,0.0
+2018,HIV / AIDS,879,4132,21.27
+2018,Malaria,363,4132,8.79
+2018,Maternal & child health,596,4132,14.42
+2018,Nutrition & food security,265,4132,6.41
+2018,Tuberculosis,177,4132,4.28
+2018,"NCDs (cancer, CVD, diabetes)",361,4132,8.74
+2018,Mental health,202,4132,4.89
+2018,Antimicrobial resistance,97,4132,2.35
+2018,Climate & health,67,4132,1.62
+2018,Digital health & AI,38,4132,0.92
+2018,COVID-19,0,4132,0.0
+2019,HIV / AIDS,947,4708,20.11
+2019,Malaria,372,4708,7.9
+2019,Maternal & child health,653,4708,13.87
+2019,Nutrition & food security,316,4708,6.71
+2019,Tuberculosis,223,4708,4.74
+2019,"NCDs (cancer, CVD, diabetes)",440,4708,9.35
+2019,Mental health,218,4708,4.63
+2019,Antimicrobial resistance,107,4708,2.27
+2019,Climate & health,89,4708,1.89
+2019,Digital health & AI,66,4708,1.4
+2019,COVID-19,0,4708,0.0
+2020,HIV / AIDS,1004,5693,17.64
+2020,Malaria,407,5693,7.15
+2020,Maternal & child health,826,5693,14.51
+2020,Nutrition & food security,372,5693,6.53
+2020,Tuberculosis,221,5693,3.88
+2020,"NCDs (cancer, CVD, diabetes)",514,5693,9.03
+2020,Mental health,274,5693,4.81
+2020,Antimicrobial resistance,152,5693,2.67
+2020,Climate & health,88,5693,1.55
+2020,Digital health & AI,92,5693,1.62
+2020,COVID-19,406,5693,7.13
+2021,HIV / AIDS,1151,6874,16.74
+2021,Malaria,442,6874,6.43
+2021,Maternal & child health,890,6874,12.95
+2021,Nutrition & food security,404,6874,5.88
+2021,Tuberculosis,258,6874,3.75
+2021,"NCDs (cancer, CVD, diabetes)",677,6874,9.85
+2021,Mental health,402,6874,5.85
+2021,Antimicrobial resistance,210,6874,3.05
+2021,Climate & health,145,6874,2.11
+2021,Digital health & AI,120,6874,1.75
+2021,COVID-19,750,6874,10.91
+2022,HIV / AIDS,1148,7101,16.17
+2022,Malaria,469,7101,6.6
+2022,Maternal & child health,846,7101,11.91
+2022,Nutrition & food security,362,7101,5.1
+2022,Tuberculosis,246,7101,3.46
+2022,"NCDs (cancer, CVD, diabetes)",712,7101,10.03
+2022,Mental health,441,7101,6.21
+2022,Antimicrobial resistance,229,7101,3.22
+2022,Climate & health,160,7101,2.25
+2022,Digital health & AI,171,7101,2.41
+2022,COVID-19,801,7101,11.28
+2023,HIV / AIDS,1075,7142,15.05
+2023,Malaria,416,7142,5.82
+2023,Maternal & child health,915,7142,12.81
+2023,Nutrition & food security,395,7142,5.53
+2023,Tuberculosis,268,7142,3.75
+2023,"NCDs (cancer, CVD, diabetes)",788,7142,11.03
+2023,Mental health,465,7142,6.51
+2023,Antimicrobial resistance,240,7142,3.36
+2023,Climate & health,190,7142,2.66
+2023,Digital health & AI,189,7142,2.65
+2023,COVID-19,666,7142,9.33
+2024,HIV / AIDS,1089,7558,14.41
+2024,Malaria,479,7558,6.34
+2024,Maternal & child health,940,7558,12.44
+2024,Nutrition & food security,455,7558,6.02
+2024,Tuberculosis,265,7558,3.51
+2024,"NCDs (cancer, CVD, diabetes)",866,7558,11.46
+2024,Mental health,465,7558,6.15
+2024,Antimicrobial resistance,235,7558,3.11
+2024,Climate & health,202,7558,2.67
+2024,Digital health & AI,249,7558,3.29
+2024,COVID-19,463,7558,6.13
+2025,HIV / AIDS,1202,9036,13.3
+2025,Malaria,568,9036,6.29
+2025,Maternal & child health,1154,9036,12.77
+2025,Nutrition & food security,536,9036,5.93
+2025,Tuberculosis,317,9036,3.51
+2025,"NCDs (cancer, CVD, diabetes)",1097,9036,12.14
+2025,Mental health,626,9036,6.93
+2025,Antimicrobial resistance,313,9036,3.46
+2025,Climate & health,266,9036,2.94
+2025,Digital health & AI,398,9036,4.4
+2025,COVID-19,417,9036,4.61

@@ -4,3 +4,7 @@ pyspark==4.3.0
 numpy==2.4.6
 scipy==1.18.1
 networkx==3.6.1
+matplotlib==3.11.2
+pandas==3.1.2
+pyarrow==26.0.1
+ipykernel==7.4.0
